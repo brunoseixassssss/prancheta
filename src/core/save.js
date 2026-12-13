@@ -5,7 +5,7 @@ import { SAVE_KEY } from './constants.js';
 export function save() {
   if (!G) return;
   G.t = Date.now();
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch { /* armazenamento cheio ou bloqueado */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch { /* armazenamento cheio, bloqueado ou fora do navegador */ }
 }
 
 export function loadLocal() {
@@ -16,23 +16,31 @@ export function clearSave() {
   try { localStorage.removeItem(SAVE_KEY); } catch { /* ignora */ }
 }
 
-export const valid = (o) => !!(o && Array.isArray(o.teams) && o.pl && Array.isArray(o.fx) && typeof o.my === 'number');
+/** Save da versão atual (v3). @param {any} o */
+export const valid = (o) => !!(o && o.v === 3 && Array.isArray(o.teams) && o.pl && Array.isArray(o.cal) && typeof o.my === 'number');
 
-/** Baixa o save como arquivo .json. */
-export function exportSave() {
-  const blob = new Blob([JSON.stringify(G)], { type: 'application/json' });
+/** Há um save de versão anterior, incompatível? */
+export function hasOldSave() {
+  try { return !!(localStorage.getItem('prancheta-carreira-v1')); } catch { return false; }
+}
+
+/** Baixa um objeto como arquivo .json. @param {any} obj @param {string} name */
+export function download(obj, name) {
+  const blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `prancheta-${G.teams[G.my].s.toLowerCase()}-${G.season}-r${G.r + 1}.json`;
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/** Aceita o JSON do save ou o código em base64 da versão antiga (artefato). */
+export const exportSave = () => download(G, `prancheta-${G.teams[G.my].s.toLowerCase()}-${G.season}-r${G.lp + 1}.json`);
+
+/** Aceita o JSON do save (ou o código em base64). @param {string} text */
 export function parseSave(text) {
   text = text.trim();
   let o;
   try { o = JSON.parse(text); } catch { o = JSON.parse(decodeURIComponent(escape(atob(text)))); }
-  if (!valid(o)) throw new Error('save inválido');
+  if (!valid(o)) throw new Error(o && o.v !== 3 ? 'versão antiga' : 'save inválido');
   return o;
 }

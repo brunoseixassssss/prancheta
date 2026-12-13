@@ -13,6 +13,7 @@ render();
 if (G && G.fired) showFired();
 
 // PWA: só no build de produção (no modo dev o cache atrapalharia).
-if ('serviceWorker' in navigator && import.meta.env && import.meta.env.PROD) {
+const env = /** @type {any} */ (import.meta).env;
+if ('serviceWorker' in navigator && env && env.PROD) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }

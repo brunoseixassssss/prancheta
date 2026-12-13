@@ -1,9 +1,29 @@
 {
-  "name": "Série A",
-  "season": 2027,
-  "source": "Elencos da Wikipédia (set–dez/2026; Fortaleza: dez/2025). Notas e idades estimadas.",
-  "clubs": [
-    {"n": "Flamengo", "c": "Rio de Janeiro", "s": "FLA", "c1": "#c8102e", "c2": "#111111", "rep": 90, "players": [
+ "name": "Brasileirão",
+ "season": 2027,
+ "source": "Elencos reais da Wikipédia (set–dez/2026; Fortaleza: dez/2025). Notas e idades estimadas; na Série B, só os destaques têm nota definida e os demais são estimados. Maringá e São Bernardo têm elencos gerados. Clubes estrangeiros reais com elencos gerados.",
+ "libertadores": [
+  "Flamengo",
+  "Palmeiras",
+  "Cruzeiro",
+  "Fluminense",
+  "Bahia",
+  "Athletico-PR",
+  "Santos"
+ ],
+ "divisions": [
+  {
+   "name": "Série A",
+   "div": "A",
+   "clubs": [
+    {
+     "n": "Flamengo",
+     "c": "Rio de Janeiro",
+     "s": "FLA",
+     "c1": "#c8102e",
+     "c2": "#111111",
+     "rep": 90,
+     "players": [
       {"n": "Agustín Rossi", "pos": "GOL", "age": 31, "ovr": 82},
       {"n": "Andrew", "pos": "GOL", "age": 26, "ovr": 72},
       {"n": "Dyogo Alves", "pos": "GOL", "age": 21, "ovr": 64, "pot": 74},
@@ -31,8 +51,16 @@
       {"n": "Bruno Henrique", "pos": "ATA", "age": 36, "ovr": 76},
       {"n": "Anthony Valencia", "pos": "ATA", "age": 23, "ovr": 73, "pot": 80},
       {"n": "Joaquín Freitas", "pos": "ATA", "age": 20, "ovr": 65, "pot": 77}
-    ]},
-    {"n": "Palmeiras", "c": "São Paulo", "s": "PAL", "c1": "#006437", "c2": "#ffffff", "rep": 89, "players": [
+     ]
+    },
+    {
+     "n": "Palmeiras",
+     "c": "São Paulo",
+     "s": "PAL",
+     "c1": "#006437",
+     "c2": "#ffffff",
+     "rep": 89,
+     "players": [
       {"n": "Carlos Miguel", "pos": "GOL", "age": 28, "ovr": 80},
       {"n": "Marcelo Lomba", "pos": "GOL", "age": 40, "ovr": 70},
       {"n": "Bruno Bertinato", "pos": "GOL", "age": 22, "ovr": 62, "pot": 72},
@@ -60,8 +88,16 @@
       {"n": "José Manuel López", "pos": "ATA", "age": 26, "ovr": 79},
       {"n": "Ramón Sosa", "pos": "ATA", "age": 27, "ovr": 77},
       {"n": "Heittor", "pos": "ATA", "age": 19, "ovr": 62, "pot": 78}
-    ]},
-    {"n": "Cruzeiro", "c": "Belo Horizonte", "s": "CRU", "c1": "#003da5", "c2": "#ffffff", "rep": 84, "players": [
+     ]
+    },
+    {
+     "n": "Cruzeiro",
+     "c": "Belo Horizonte",
+     "s": "CRU",
+     "c1": "#003da5",
+     "c2": "#ffffff",
+     "rep": 84,
+     "players": [
       {"n": "Cássio", "pos": "GOL", "age": 40, "ovr": 74},
       {"n": "Léo Aragão", "pos": "GOL", "age": 27, "ovr": 68},
       {"n": "Marcelo Eráclito", "pos": "GOL", "age": 23, "ovr": 62, "pot": 70},
@@ -89,8 +125,16 @@
       {"n": "Wanderson", "pos": "ATA", "age": 32, "ovr": 74},
       {"n": "Kaique Kenji", "pos": "ATA", "age": 23, "ovr": 70, "pot": 76},
       {"n": "Rayan Lelis", "pos": "ATA", "age": 20, "ovr": 66, "pot": 78}
-    ]},
-    {"n": "Fluminense", "c": "Rio de Janeiro", "s": "FLU", "c1": "#7a1e3c", "c2": "#ffffff", "rep": 82, "players": [
+     ]
+    },
+    {
+     "n": "Fluminense",
+     "c": "Rio de Janeiro",
+     "s": "FLU",
+     "c1": "#7a1e3c",
+     "c2": "#ffffff",
+     "rep": 82,
+     "players": [
       {"n": "Fábio", "pos": "GOL", "age": 46, "ovr": 72},
       {"n": "Marcelo Pitaluga", "pos": "GOL", "age": 24, "ovr": 68},
       {"n": "Vitor Eudes", "pos": "GOL", "age": 32, "ovr": 70},
@@ -121,8 +165,16 @@
       {"n": "Rodrigo Castillo", "pos": "ATA", "age": 27, "ovr": 74},
       {"n": "Germán Cano", "pos": "ATA", "age": 39, "ovr": 72},
       {"n": "Riquelme", "pos": "ATA", "age": 21, "ovr": 70, "pot": 79}
-    ]},
-    {"n": "Bahia", "c": "Salvador", "s": "BAH", "c1": "#0055a4", "c2": "#ffffff", "rep": 79, "players": [
+     ]
+    },
+    {
+     "n": "Bahia",
+     "c": "Salvador",
+     "s": "BAH",
+     "c1": "#0055a4",
+     "c2": "#ffffff",
+     "rep": 79,
+     "players": [
       {"n": "Ronaldo", "pos": "GOL", "age": 30, "ovr": 74},
       {"n": "Guido Herrera", "pos": "GOL", "age": 34, "ovr": 72},
       {"n": "Léo Vieira", "pos": "GOL", "age": 28, "ovr": 70},
@@ -151,8 +203,16 @@
       {"n": "Everaldo", "pos": "ATA", "age": 35, "ovr": 70},
       {"n": "Ruan Pablo", "pos": "ATA", "age": 22, "ovr": 68, "pot": 77},
       {"n": "Dell", "pos": "ATA", "age": 21, "ovr": 66, "pot": 77}
-    ]},
-    {"n": "Atlético-MG", "c": "Belo Horizonte", "s": "CAM", "c1": "#1a1a1a", "c2": "#ffffff", "rep": 80, "players": [
+     ]
+    },
+    {
+     "n": "Atlético-MG",
+     "c": "Belo Horizonte",
+     "s": "CAM",
+     "c1": "#1a1a1a",
+     "c2": "#ffffff",
+     "rep": 80,
+     "players": [
       {"n": "Everson", "pos": "GOL", "age": 37, "ovr": 75},
       {"n": "Gabriel Delfim", "pos": "GOL", "age": 23, "ovr": 72, "pot": 77},
       {"n": "Robert", "pos": "GOL", "age": 22, "ovr": 62, "pot": 71},
@@ -180,8 +240,16 @@
       {"n": "Thiago Borbas", "pos": "ATA", "age": 25, "ovr": 74},
       {"n": "Dudu", "pos": "ATA", "age": 35, "ovr": 72},
       {"n": "Cauã Soares", "pos": "ATA", "age": 20, "ovr": 66, "pot": 77}
-    ]},
-    {"n": "São Paulo", "c": "São Paulo", "s": "SAO", "c1": "#ffffff", "c2": "#d50000", "rep": 80, "players": [
+     ]
+    },
+    {
+     "n": "São Paulo",
+     "c": "São Paulo",
+     "s": "SAO",
+     "c1": "#ffffff",
+     "c2": "#d50000",
+     "rep": 80,
+     "players": [
       {"n": "Rafael", "pos": "GOL", "age": 37, "ovr": 75},
       {"n": "Carlos Coronel", "pos": "GOL", "age": 30, "ovr": 72},
       {"n": "Young", "pos": "GOL", "age": 21, "ovr": 60, "pot": 70},
@@ -209,8 +277,16 @@
       {"n": "André Silva", "pos": "ATA", "age": 29, "ovr": 73},
       {"n": "Victor Sá", "pos": "ATA", "age": 32, "ovr": 73},
       {"n": "Ryan Francisco", "pos": "ATA", "age": 20, "ovr": 68, "pot": 80}
-    ]},
-    {"n": "Corinthians", "c": "São Paulo", "s": "COR", "c1": "#f4f4f4", "c2": "#111111", "rep": 80, "players": [
+     ]
+    },
+    {
+     "n": "Corinthians",
+     "c": "São Paulo",
+     "s": "COR",
+     "c1": "#f4f4f4",
+     "c2": "#111111",
+     "rep": 80,
+     "players": [
       {"n": "Hugo Souza", "pos": "GOL", "age": 28, "ovr": 79},
       {"n": "Felipe Longo", "pos": "GOL", "age": 23, "ovr": 66, "pot": 73},
       {"n": "Kauê", "pos": "GOL", "age": 21, "ovr": 60, "pot": 70},
@@ -239,8 +315,16 @@
       {"n": "Kaio César", "pos": "ATA", "age": 23, "ovr": 72, "pot": 77},
       {"n": "Gui Negão", "pos": "ATA", "age": 21, "ovr": 66, "pot": 78},
       {"n": "Kayke", "pos": "ATA", "age": 20, "ovr": 66, "pot": 77}
-    ]},
-    {"n": "Santos", "c": "Santos", "s": "SAN", "c1": "#ffffff", "c2": "#111111", "rep": 77, "players": [
+     ]
+    },
+    {
+     "n": "Santos",
+     "c": "Santos",
+     "s": "SAN",
+     "c1": "#ffffff",
+     "c2": "#111111",
+     "rep": 77,
+     "players": [
       {"n": "Gabriel Brazão", "pos": "GOL", "age": 26, "ovr": 75},
       {"n": "Diógenes", "pos": "GOL", "age": 23, "ovr": 68, "pot": 75},
       {"n": "João Paulo", "pos": "GOL", "age": 31, "ovr": 70},
@@ -271,8 +355,16 @@
       {"n": "Gustavo Caballero", "pos": "ATA", "age": 26, "ovr": 73},
       {"n": "Rony", "pos": "ATA", "age": 32, "ovr": 73},
       {"n": "Moisés", "pos": "ATA", "age": 30, "ovr": 72}
-    ]},
-    {"n": "Grêmio", "c": "Porto Alegre", "s": "GRE", "c1": "#0d80bf", "c2": "#111111", "rep": 76, "players": [
+     ]
+    },
+    {
+     "n": "Grêmio",
+     "c": "Porto Alegre",
+     "s": "GRE",
+     "c1": "#0d80bf",
+     "c2": "#111111",
+     "rep": 76,
+     "players": [
       {"n": "Weverton", "pos": "GOL", "age": 39, "ovr": 76},
       {"n": "Gabriel Grando", "pos": "GOL", "age": 26, "ovr": 70},
       {"n": "Thiago Beltrame", "pos": "GOL", "age": 23, "ovr": 62, "pot": 70},
@@ -301,8 +393,16 @@
       {"n": "José Enamorado", "pos": "ATA", "age": 27, "ovr": 74},
       {"n": "Jovane Cabral", "pos": "ATA", "age": 29, "ovr": 71},
       {"n": "Matheus Nascimento", "pos": "ATA", "age": 23, "ovr": 71, "pot": 76}
-    ]},
-    {"n": "Vasco da Gama", "c": "Rio de Janeiro", "s": "VAS", "c1": "#1a1a1a", "c2": "#f2f2f2", "rep": 76, "players": [
+     ]
+    },
+    {
+     "n": "Vasco da Gama",
+     "c": "Rio de Janeiro",
+     "s": "VAS",
+     "c1": "#1a1a1a",
+     "c2": "#f2f2f2",
+     "rep": 76,
+     "players": [
       {"n": "Léo Jardim", "pos": "GOL", "age": 32, "ovr": 77},
       {"n": "Daniel Fuzato", "pos": "GOL", "age": 29, "ovr": 69},
       {"n": "Pablo", "pos": "GOL", "age": 24, "ovr": 64, "pot": 71},
@@ -327,8 +427,16 @@
       {"n": "Adson", "pos": "ATA", "age": 26, "ovr": 73},
       {"n": "Claudio Spinelli", "pos": "ATA", "age": 29, "ovr": 73},
       {"n": "Brenner", "pos": "ATA", "age": 27, "ovr": 72}
-    ]},
-    {"n": "Athletico-PR", "c": "Curitiba", "s": "CAP", "c1": "#c8102e", "c2": "#111111", "rep": 75, "players": [
+     ]
+    },
+    {
+     "n": "Athletico-PR",
+     "c": "Curitiba",
+     "s": "CAP",
+     "c1": "#c8102e",
+     "c2": "#111111",
+     "rep": 75,
+     "players": [
       {"n": "Mycael", "pos": "GOL", "age": 23, "ovr": 74, "pot": 80},
       {"n": "Santos", "pos": "GOL", "age": 37, "ovr": 72},
       {"n": "Matheus Soares", "pos": "GOL", "age": 23, "ovr": 64, "pot": 71},
@@ -356,8 +464,16 @@
       {"n": "Leozinho", "pos": "ATA", "age": 22, "ovr": 69, "pot": 76},
       {"n": "Jorge Rivaldo", "pos": "ATA", "age": 22, "ovr": 68, "pot": 75},
       {"n": "Renan Peixoto", "pos": "ATA", "age": 31, "ovr": 70}
-    ]},
-    {"n": "Red Bull Bragantino", "c": "Bragança Paulista", "s": "RBB", "c1": "#ffffff", "c2": "#c8102e", "rep": 72, "players": [
+     ]
+    },
+    {
+     "n": "Red Bull Bragantino",
+     "c": "Bragança Paulista",
+     "s": "RBB",
+     "c1": "#ffffff",
+     "c2": "#c8102e",
+     "rep": 72,
+     "players": [
       {"n": "Cleiton", "pos": "GOL", "age": 29, "ovr": 75},
       {"n": "Tiago Volpi", "pos": "GOL", "age": 36, "ovr": 71},
       {"n": "Fabrício", "pos": "GOL", "age": 24, "ovr": 63, "pot": 70},
@@ -386,8 +502,16 @@
       {"n": "Fernando", "pos": "ATA", "age": 20, "ovr": 68, "pot": 78},
       {"n": "Wallace Yan", "pos": "ATA", "age": 21, "ovr": 68, "pot": 77},
       {"n": "Davi Gomes", "pos": "ATA", "age": 20, "ovr": 66, "pot": 77}
-    ]},
-    {"n": "Vitória", "c": "Salvador", "s": "VIT", "c1": "#d6001c", "c2": "#111111", "rep": 68, "players": [
+     ]
+    },
+    {
+     "n": "Vitória",
+     "c": "Salvador",
+     "s": "VIT",
+     "c1": "#d6001c",
+     "c2": "#111111",
+     "rep": 68,
+     "players": [
       {"n": "Lucas Arcanjo", "pos": "GOL", "age": 28, "ovr": 74},
       {"n": "Yuri Sena", "pos": "GOL", "age": 32, "ovr": 67},
       {"n": "Fintelman", "pos": "GOL", "age": 25, "ovr": 64, "pot": 70},
@@ -416,8 +540,16 @@
       {"n": "Erick", "pos": "ATA", "age": 28, "ovr": 71},
       {"n": "Marinho", "pos": "ATA", "age": 37, "ovr": 71},
       {"n": "Osvaldo", "pos": "ATA", "age": 39, "ovr": 68}
-    ]},
-    {"n": "Fortaleza", "c": "Fortaleza", "s": "FOR", "c1": "#0033a0", "c2": "#ffffff", "rep": 68, "players": [
+     ]
+    },
+    {
+     "n": "Fortaleza",
+     "c": "Fortaleza",
+     "s": "FOR",
+     "c1": "#0033a0",
+     "c2": "#ffffff",
+     "rep": 68,
+     "players": [
       {"n": "João Ricardo", "pos": "GOL", "age": 38, "ovr": 75},
       {"n": "Vinícius Silvestre", "pos": "GOL", "age": 32, "ovr": 70},
       {"n": "Magrão", "pos": "GOL", "age": 32, "ovr": 69},
@@ -444,8 +576,16 @@
       {"n": "Pedro Henrique", "pos": "ATA", "age": 37, "ovr": 70},
       {"n": "Nathan Fogaça", "pos": "ATA", "age": 27, "ovr": 69},
       {"n": "Luiz Fernando", "pos": "ATA", "age": 31, "ovr": 69}
-    ]},
-    {"n": "Coritiba", "c": "Curitiba", "s": "CFC", "c1": "#00613c", "c2": "#ffffff", "rep": 67, "players": [
+     ]
+    },
+    {
+     "n": "Coritiba",
+     "c": "Curitiba",
+     "s": "CFC",
+     "c1": "#00613c",
+     "c2": "#ffffff",
+     "rep": 67,
+     "players": [
       {"n": "Pedro Morisco", "pos": "GOL", "age": 23, "ovr": 73, "pot": 80},
       {"n": "Keiller", "pos": "GOL", "age": 29, "ovr": 70},
       {"n": "Benassi", "pos": "GOL", "age": 24, "ovr": 64, "pot": 70},
@@ -473,8 +613,16 @@
       {"n": "Renato Marques", "pos": "ATA", "age": 25, "ovr": 70},
       {"n": "Rodrigo Rodrigues", "pos": "ATA", "age": 26, "ovr": 70},
       {"n": "Keno", "pos": "ATA", "age": 37, "ovr": 70}
-    ]},
-    {"n": "Mirassol", "c": "Mirassol", "s": "MIR", "c1": "#ffd100", "c2": "#0a7a3a", "rep": 66, "players": [
+     ]
+    },
+    {
+     "n": "Mirassol",
+     "c": "Mirassol",
+     "s": "MIR",
+     "c1": "#ffd100",
+     "c2": "#0a7a3a",
+     "rep": 66,
+     "players": [
       {"n": "Walter", "pos": "GOL", "age": 39, "ovr": 71},
       {"n": "Alex Muralha", "pos": "GOL", "age": 37, "ovr": 70},
       {"n": "Thomazella", "pos": "GOL", "age": 30, "ovr": 68},
@@ -503,8 +651,16 @@
       {"n": "Fernandinho", "pos": "ATA", "age": 28, "ovr": 72},
       {"n": "Edson Carioca", "pos": "ATA", "age": 30, "ovr": 72},
       {"n": "Carlos Eduardo", "pos": "ATA", "age": 31, "ovr": 72}
-    ]},
-    {"n": "Juventude", "c": "Caxias do Sul", "s": "JUV", "c1": "#00843d", "c2": "#ffffff", "rep": 61, "players": [
+     ]
+    },
+    {
+     "n": "Juventude",
+     "c": "Caxias do Sul",
+     "s": "JUV",
+     "c1": "#00843d",
+     "c2": "#ffffff",
+     "rep": 61,
+     "players": [
       {"n": "Jandrei", "pos": "GOL", "age": 33, "ovr": 72},
       {"n": "Ruan Carneiro", "pos": "GOL", "age": 27, "ovr": 69},
       {"n": "Pedro Rocha", "pos": "GOL", "age": 26, "ovr": 68},
@@ -533,8 +689,16 @@
       {"n": "Allanzinho", "pos": "ATA", "age": 26, "ovr": 69},
       {"n": "Fábio Lima", "pos": "ATA", "age": 33, "ovr": 69},
       {"n": "Alan Kardec", "pos": "ATA", "age": 38, "ovr": 68}
-    ]},
-    {"n": "Novorizontino", "c": "Novo Horizonte", "s": "NOV", "c1": "#ffd100", "c2": "#111111", "rep": 60, "players": [
+     ]
+    },
+    {
+     "n": "Novorizontino",
+     "c": "Novo Horizonte",
+     "s": "NOV",
+     "c1": "#ffd100",
+     "c2": "#111111",
+     "rep": 60,
+     "players": [
       {"n": "Jordi", "pos": "GOL", "age": 33, "ovr": 72},
       {"n": "João Scapin", "pos": "GOL", "age": 25, "ovr": 68},
       {"n": "Lucas Ribeiro", "pos": "GOL", "age": 24, "ovr": 67, "pot": 73},
@@ -561,8 +725,16 @@
       {"n": "Vinícius Paiva", "pos": "ATA", "age": 24, "ovr": 70, "pot": 75},
       {"n": "Nicolas Careca", "pos": "ATA", "age": 23, "ovr": 68, "pot": 74},
       {"n": "Hélio Borges", "pos": "ATA", "age": 24, "ovr": 68}
-    ]},
-    {"n": "Vila Nova", "c": "Goiânia", "s": "VIL", "c1": "#c8102e", "c2": "#ffffff", "rep": 57, "players": [
+     ]
+    },
+    {
+     "n": "Vila Nova",
+     "c": "Goiânia",
+     "s": "VIL",
+     "c1": "#c8102e",
+     "c2": "#ffffff",
+     "rep": 57,
+     "players": [
       {"n": "Helton Leite", "pos": "GOL", "age": 36, "ovr": 73},
       {"n": "Dalberson", "pos": "GOL", "age": 27, "ovr": 68},
       {"n": "Gabriel Átila", "pos": "GOL", "age": 22, "ovr": 65, "pot": 73},
@@ -589,6 +761,1147 @@
       {"n": "Dellatorre", "pos": "ATA", "age": 34, "ovr": 69},
       {"n": "Ryan", "pos": "ATA", "age": 21, "ovr": 67, "pot": 76},
       {"n": "Bruno Xavier", "pos": "ATA", "age": 25, "ovr": 68}
-    ]}
-  ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Série B",
+   "div": "B",
+   "clubs": [
+    {
+     "n": "Botafogo",
+     "c": "Rio de Janeiro",
+     "s": "BOT",
+     "c1": "#111111",
+     "c2": "#ffffff",
+     "rep": 76,
+     "players": [
+      {"n": "Vitinho", "pos": "LAT", "ovr": 72, "age": 27},
+      {"n": "Arthur Chaves", "pos": "ZAG"},
+      {"n": "Mateo Ponte", "pos": "LAT", "ovr": 72, "age": 23},
+      {"n": "Nahuel Ferraresi", "pos": "ZAG"},
+      {"n": "Cristian Medina", "pos": "VOL", "ovr": 76, "age": 25},
+      {"n": "Júnior Santos", "pos": "ATA", "ovr": 74, "age": 32},
+      {"n": "Danilo Santos", "pos": "MEI", "ovr": 76, "age": 26},
+      {"n": "Tiquinho Soares", "pos": "ATA", "ovr": 71, "age": 36},
+      {"n": "Álvaro Montoro", "pos": "MEI", "ovr": 74, "age": 20},
+      {"n": "Matheus Martins", "pos": "ATA", "ovr": 73, "age": 24},
+      {"n": "Gabriel Batista", "pos": "GOL", "ovr": 70, "age": 28},
+      {"n": "Alex Telles", "pos": "LAT", "ovr": 76, "age": 34},
+      {"n": "Jordan Barrera", "pos": "MEI", "ovr": 74, "age": 21},
+      {"n": "Warleson", "pos": "GOL"},
+      {"n": "Arthur Cabral", "pos": "ATA", "ovr": 75, "age": 29},
+      {"n": "Marçal", "pos": "LAT", "ovr": 68, "age": 38},
+      {"n": "Hakim Ziyech", "pos": "ATA", "ovr": 76, "age": 34},
+      {"n": "Allan", "pos": "VOL", "ovr": 73, "age": 36},
+      {"n": "Anthony", "pos": "LAT"},
+      {"n": "Kaio Pantaleão", "pos": "ZAG"},
+      {"n": "Lucas Monzón", "pos": "ZAG"},
+      {"n": "Kadir Barría", "pos": "ATA", "ovr": 70, "age": 25},
+      {"n": "Kauan Toledo", "pos": "ATA"},
+      {"n": "Huguinho", "pos": "MEI"},
+      {"n": "Lucas Villalba", "pos": "ATA"},
+      {"n": "Domingos Andrade", "pos": "MEI"}
+     ]
+    },
+    {
+     "n": "Internacional",
+     "c": "Porto Alegre",
+     "s": "INT",
+     "c1": "#d50000",
+     "c2": "#ffffff",
+     "rep": 75,
+     "players": [
+      {"n": "Sergio Rochet", "pos": "GOL", "ovr": 77, "age": 34},
+      {"n": "Guillermo Maripán", "pos": "ZAG", "ovr": 75, "age": 33},
+      {"n": "Matheus Bahia", "pos": "LAT", "ovr": 70, "age": 26},
+      {"n": "Johan Carbonero", "pos": "ATA", "ovr": 75, "age": 27},
+      {"n": "Bruno Henrique", "pos": "VOL", "ovr": 74, "age": 37},
+      {"n": "Alan Patrick", "pos": "MEI", "ovr": 77, "age": 36},
+      {"n": "Anthoni", "pos": "GOL"},
+      {"n": "Bruno Gomes", "pos": "ZAG"},
+      {"n": "Ronaldo", "pos": "MEI", "ovr": 70, "age": 29},
+      {"n": "Juninho", "pos": "LAT"},
+      {"n": "Gabriel Mercado", "pos": "ZAG", "ovr": 69, "age": 40},
+      {"n": "Alexandro Bernabei", "pos": "LAT", "ovr": 75, "age": 27},
+      {"n": "Paulinho", "pos": "VOL"},
+      {"n": "Vitinho", "pos": "ATA", "ovr": 72, "age": 27},
+      {"n": "Thiago Maia", "pos": "MEI", "ovr": 74, "age": 30},
+      {"n": "Diego Esser", "pos": "GOL"},
+      {"n": "Braian Aguirre", "pos": "LAT", "ovr": 74, "age": 27},
+      {"n": "Victor Gabriel", "pos": "ZAG", "ovr": 69, "age": 22}
+     ]
+    },
+    {
+     "n": "Remo",
+     "c": "Belém",
+     "s": "REM",
+     "c1": "#0d1f5c",
+     "c2": "#ffffff",
+     "rep": 62,
+     "players": [
+      {"n": "Marcelo Rangel", "pos": "GOL", "ovr": 68, "age": 38},
+      {"n": "Matheus Alexandre", "pos": "LAT"},
+      {"n": "Matheus Felipe", "pos": "ZAG"},
+      {"n": "Léo Andrade", "pos": "LAT"},
+      {"n": "Marlon", "pos": "ZAG"},
+      {"n": "Jajá", "pos": "ATA"},
+      {"n": "Patrick", "pos": "VOL"},
+      {"n": "Gabriel Poveda", "pos": "ATA"},
+      {"n": "Jáderson", "pos": "MEI"},
+      {"n": "Marllon", "pos": "LAT"},
+      {"n": "Leonel Picco", "pos": "MEI", "ovr": 69, "age": 27},
+      {"n": "Vitor Bueno", "pos": "MEI"},
+      {"n": "Cristian Tassano", "pos": "ZAG"},
+      {"n": "Gabriel Taliari", "pos": "ATA"},
+      {"n": "Antonio Galeano", "pos": "ATA"},
+      {"n": "Yago Pikachu", "pos": "ATA", "ovr": 70, "age": 35},
+      {"n": "Franco Catarozzi", "pos": "MEI"},
+      {"n": "Zé Ivaldo", "pos": "ZAG"},
+      {"n": "Zé Welison", "pos": "VOL"},
+      {"n": "João Victor", "pos": "GOL"},
+      {"n": "Eduardo Melo", "pos": "ATA"},
+      {"n": "Zé Ricardo", "pos": "MEI"},
+      {"n": "Mayk", "pos": "LAT"},
+      {"n": "Ygor Vinhas", "pos": "GOL"},
+      {"n": "João Lucas", "pos": "LAT"},
+      {"n": "Andrés González", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Chapecoense",
+     "c": "Chapecó",
+     "s": "CHA",
+     "c1": "#2e7d32",
+     "c2": "#ffffff",
+     "rep": 62,
+     "players": [
+      {"n": "Rafael Santos", "pos": "GOL"},
+      {"n": "Eduardo Doma", "pos": "LAT"},
+      {"n": "João Paulo", "pos": "ZAG"},
+      {"n": "Heitor", "pos": "ZAG"},
+      {"n": "Mancha", "pos": "LAT"},
+      {"n": "Marcinho", "pos": "ATA"},
+      {"n": "Robert Santos", "pos": "VOL"},
+      {"n": "Túlio Eduardo", "pos": "ATA"},
+      {"n": "Giovanni Augusto", "pos": "MEI"},
+      {"n": "Yannick Bolasie", "pos": "ATA", "ovr": 67, "age": 38},
+      {"n": "Rafael Thyere", "pos": "LAT", "ovr": 68, "age": 33},
+      {"n": "Bruno Matias", "pos": "MEI"},
+      {"n": "Vinicius Balieiro", "pos": "VOL"},
+      {"n": "Neto Pessoa", "pos": "ATA"},
+      {"n": "David Antunes", "pos": "MEI"},
+      {"n": "Bruno Tubarão", "pos": "ZAG"},
+      {"n": "Max Alves", "pos": "MEI"},
+      {"n": "Victor Caetano", "pos": "ZAG"},
+      {"n": "Camilo", "pos": "MEI"},
+      {"n": "Franco Rossi", "pos": "ATA"},
+      {"n": "Matheus Aurélio", "pos": "GOL"},
+      {"n": "Maurício Garcez", "pos": "ATA"},
+      {"n": "Bruno Pacheco", "pos": "LAT"},
+      {"n": "Kevin Ramírez", "pos": "ATA"},
+      {"n": "Anderson", "pos": "GOL"},
+      {"n": "Dylan Borrero", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Maringá",
+     "c": "Maringá",
+     "s": "MAR",
+     "c1": "#b71c1c",
+     "c2": "#ffffff",
+     "rep": 57,
+     "players": []
+    },
+    {
+     "n": "Santa Cruz",
+     "c": "Recife",
+     "s": "STC",
+     "c1": "#d50000",
+     "c2": "#111111",
+     "rep": 58,
+     "players": [
+      {"n": "Thiago Coelho", "pos": "GOL"},
+      {"n": "Thiago Ennes", "pos": "LAT"},
+      {"n": "Eurico", "pos": "ZAG"},
+      {"n": "William Alves", "pos": "ZAG"},
+      {"n": "Pedro Favela", "pos": "VOL"},
+      {"n": "Alex Ruan", "pos": "LAT"},
+      {"n": "Fabinho", "pos": "MEI"},
+      {"n": "Arilson", "pos": "MEI"},
+      {"n": "Cassiano Bouzon", "pos": "ATA"},
+      {"n": "Matheus Melo", "pos": "MEI"},
+      {"n": "Rokenedy", "pos": "GOL"},
+      {"n": "Matheus Vinícius", "pos": "LAT"},
+      {"n": "Andrey", "pos": "VOL"},
+      {"n": "Ronald", "pos": "ATA"},
+      {"n": "Renato", "pos": "ATA"},
+      {"n": "Patrick Allan", "pos": "MEI"},
+      {"n": "Tiago Marques", "pos": "ATA"},
+      {"n": "Gabriel Souza", "pos": "GOL"},
+      {"n": "Silva", "pos": "VOL"},
+      {"n": "Eron", "pos": "ATA"},
+      {"n": "Alex Sandro", "pos": "ATA"},
+      {"n": "Zé Mário", "pos": "ZAG"},
+      {"n": "João Pedro", "pos": "MEI"},
+      {"n": "Everaldo", "pos": "ATA"},
+      {"n": "Rodrigues", "pos": "ZAG"}
+     ]
+    },
+    {
+     "n": "Ferroviária",
+     "c": "Araraquara",
+     "s": "FER",
+     "c1": "#7b1f3a",
+     "c2": "#ffffff",
+     "rep": 57,
+     "players": [
+      {"n": "Léo Wall", "pos": "GOL"},
+      {"n": "Lucas Rodrigues", "pos": "LAT"},
+      {"n": "Erik", "pos": "ZAG"},
+      {"n": "Guilherme Ferreira", "pos": "ZAG"},
+      {"n": "Ricardinho", "pos": "VOL"},
+      {"n": "Rhuan", "pos": "LAT"},
+      {"n": "Fábio Soares", "pos": "ATA"},
+      {"n": "Alencar", "pos": "MEI"},
+      {"n": "Denilson Silva", "pos": "ATA"},
+      {"n": "Albano", "pos": "MEI"},
+      {"n": "Vitor Barreto", "pos": "ATA"},
+      {"n": "Gustavo Medina", "pos": "ZAG"},
+      {"n": "Jhonatan Garcia", "pos": "VOL"},
+      {"n": "Fernandinho", "pos": "MEI"},
+      {"n": "Vinícius Meireles", "pos": "MEI"},
+      {"n": "Mateus Cantarelli", "pos": "ATA"},
+      {"n": "Rafael Carrilho", "pos": "VOL"},
+      {"n": "Thiago", "pos": "ATA"},
+      {"n": "David Souza", "pos": "MEI"},
+      {"n": "Felipe Rodrigues", "pos": "ZAG"},
+      {"n": "Igor", "pos": "GOL"},
+      {"n": "Vinícius Faria", "pos": "ATA"},
+      {"n": "Nicolas", "pos": "LAT"},
+      {"n": "Eduardo Oliveira", "pos": "ZAG"},
+      {"n": "Raoni", "pos": "VOL"},
+      {"n": "Denis Júnior", "pos": "GOL"}
+     ]
+    },
+    {
+     "n": "Inter de Limeira",
+     "c": "Limeira",
+     "s": "ILI",
+     "c1": "#111111",
+     "c2": "#ffffff",
+     "rep": 57,
+     "players": [
+      {"n": "Saulo", "pos": "GOL"},
+      {"n": "Yan Silva", "pos": "LAT"},
+      {"n": "Lucas Santos", "pos": "ZAG"},
+      {"n": "Ronaldo Henrique", "pos": "VOL"},
+      {"n": "João Victor", "pos": "ZAG"},
+      {"n": "Rafael Oller", "pos": "ATA"},
+      {"n": "Luiz Guilherme", "pos": "MEI"},
+      {"n": "Miguel Bianconi", "pos": "ATA"},
+      {"n": "Claudinho", "pos": "MEI"},
+      {"n": "Gustavo Bochecha", "pos": "MEI"},
+      {"n": "Pedro Nagel", "pos": "GOL"},
+      {"n": "Nassom", "pos": "LAT"},
+      {"n": "Robinho", "pos": "ATA"},
+      {"n": "Vitor Leque", "pos": "ATA"},
+      {"n": "Fabricio Dias", "pos": "MEI"},
+      {"n": "Gabriel Dias", "pos": "ZAG"},
+      {"n": "Juan Tavares", "pos": "LAT"},
+      {"n": "Emerson Junior", "pos": "GOL"},
+      {"n": "Lucas Buchecha", "pos": "VOL"},
+      {"n": "Marco Antônio", "pos": "MEI"},
+      {"n": "Cristiano Vidal", "pos": "ZAG"},
+      {"n": "Heitor Roca", "pos": "LAT"},
+      {"n": "Richard", "pos": "ATA"},
+      {"n": "Léo Paraíso", "pos": "LAT"},
+      {"n": "Romarinho", "pos": "MEI"},
+      {"n": "Getúlio", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Ceará",
+     "c": "Fortaleza",
+     "s": "CEA",
+     "c1": "#111111",
+     "c2": "#ffffff",
+     "rep": 66,
+     "players": [
+      {"n": "Richard Costa", "pos": "GOL", "ovr": 69, "age": 34},
+      {"n": "Rafael Ramos", "pos": "LAT", "ovr": 70, "age": 31},
+      {"n": "Luizão", "pos": "ZAG"},
+      {"n": "Sávio", "pos": "ZAG"},
+      {"n": "Renzo López", "pos": "ATA"},
+      {"n": "Matheus Araújo", "pos": "VOL"},
+      {"n": "Lucas Mugni", "pos": "MEI", "ovr": 72, "age": 35},
+      {"n": "Sanchez", "pos": "LAT"},
+      {"n": "Luiz Otávio", "pos": "ZAG"},
+      {"n": "Rian Santana", "pos": "ATA"},
+      {"n": "Júlio César", "pos": "ZAG"},
+      {"n": "Giovanni Pavani", "pos": "MEI"},
+      {"n": "Vinicius Zanocelo", "pos": "MEI"},
+      {"n": "Richardson", "pos": "VOL", "ovr": 70, "age": 35},
+      {"n": "Vina", "pos": "MEI", "ovr": 72, "age": 36},
+      {"n": "Bryan Borges", "pos": "LAT"},
+      {"n": "Éder", "pos": "LAT"},
+      {"n": "Melk", "pos": "MEI"},
+      {"n": "Pedro Gilmar", "pos": "LAT"},
+      {"n": "Saulo Mineiro", "pos": "ATA"},
+      {"n": "João Gabriel", "pos": "VOL"},
+      {"n": "Kauã Ziegler", "pos": "ATA"},
+      {"n": "Lucca", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Sport",
+     "c": "Recife",
+     "s": "SPT",
+     "c1": "#d50000",
+     "c2": "#111111",
+     "rep": 66,
+     "players": [
+      {"n": "Denis", "pos": "GOL"},
+      {"n": "Thiago Couto", "pos": "GOL"},
+      {"n": "Marcelo Ajul", "pos": "ZAG"},
+      {"n": "Marcelo Benevenuto", "pos": "ZAG"},
+      {"n": "Claudinho", "pos": "LAT"},
+      {"n": "Habraão", "pos": "ZAG"},
+      {"n": "Biel", "pos": "MEI"},
+      {"n": "Patrick de Paula", "pos": "VOL", "ovr": 70, "age": 27},
+      {"n": "Juan Alano", "pos": "MEI"},
+      {"n": "Carlos de Pena", "pos": "MEI", "ovr": 72, "age": 35},
+      {"n": "Zé Gabriel", "pos": "MEI"},
+      {"n": "Pedro Perotti", "pos": "ATA"},
+      {"n": "Neto Pessoa", "pos": "ATA"},
+      {"n": "Diego Hernández", "pos": "ATA", "ovr": 71, "age": 26},
+      {"n": "Clayson", "pos": "ATA", "ovr": 68, "age": 32},
+      {"n": "Adriano", "pos": "GOL"},
+      {"n": "Kayky Almeida", "pos": "ZAG"},
+      {"n": "Willian Oliveira", "pos": "VOL"},
+      {"n": "Chrystian Barletta", "pos": "ATA"},
+      {"n": "Marlon Douglas", "pos": "ATA"},
+      {"n": "Fábio Matheus", "pos": "MEI"},
+      {"n": "Felipinho", "pos": "LAT"},
+      {"n": "Rafinha", "pos": "LAT"},
+      {"n": "Raí Lopes", "pos": "LAT"},
+      {"n": "Kervin Andrade", "pos": "MEI"},
+      {"n": "Fernando Sobral", "pos": "MEI"}
+     ]
+    },
+    {
+     "n": "Náutico",
+     "c": "Recife",
+     "s": "NAU",
+     "c1": "#d50000",
+     "c2": "#ffffff",
+     "rep": 59,
+     "players": [
+      {"n": "Muriel", "pos": "GOL"},
+      {"n": "Arnaldo", "pos": "LAT"},
+      {"n": "Betão", "pos": "ZAG"},
+      {"n": "Auremir", "pos": "VOL"},
+      {"n": "Ryan Carlos", "pos": "ZAG"},
+      {"n": "Vinícius", "pos": "ATA"},
+      {"n": "Wenderson", "pos": "MEI"},
+      {"n": "Paulo Sérgio", "pos": "ATA"},
+      {"n": "Jean Carlos", "pos": "MEI"},
+      {"n": "Victor Andrade", "pos": "ATA"},
+      {"n": "Índio", "pos": "LAT"},
+      {"n": "Matheus Ribeiro", "pos": "ZAG"},
+      {"n": "Léo Oliveira", "pos": "VOL"},
+      {"n": "Kauã Maranhão", "pos": "ATA"},
+      {"n": "Felipe Redaelli", "pos": "MEI"},
+      {"n": "Patricio Núñez", "pos": "MEI"},
+      {"n": "Igor Fernandes", "pos": "LAT"},
+      {"n": "Mateus Silva", "pos": "ZAG"},
+      {"n": "Luiz Felipe", "pos": "VOL"},
+      {"n": "Júnior Todinho", "pos": "ATA"},
+      {"n": "Wanderson", "pos": "LAT"},
+      {"n": "Gastón Guruceaga", "pos": "GOL"},
+      {"n": "Luiz Paulo", "pos": "ZAG"},
+      {"n": "Juninho", "pos": "MEI"},
+      {"n": "Reginaldo", "pos": "ZAG"},
+      {"n": "Danielzinho", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "São Bernardo",
+     "c": "São Bernardo do Campo",
+     "s": "SBE",
+     "c1": "#ffd100",
+     "c2": "#111111",
+     "rep": 58,
+     "players": []
+    },
+    {
+     "n": "Criciúma",
+     "c": "Criciúma",
+     "s": "CRI",
+     "c1": "#ffd100",
+     "c2": "#111111",
+     "rep": 63,
+     "players": [
+      {"n": "Alisson", "pos": "GOL"},
+      {"n": "Léo Mana", "pos": "ZAG"},
+      {"n": "Rodrigo", "pos": "ZAG"},
+      {"n": "Luciano Castán", "pos": "LAT"},
+      {"n": "Eduardo", "pos": "VOL"},
+      {"n": "Marcinho", "pos": "ZAG"},
+      {"n": "Fellipe Mateus", "pos": "MEI"},
+      {"n": "Gui Lobo", "pos": "MEI"},
+      {"n": "Nicolas", "pos": "ATA"},
+      {"n": "Jhonata Robert", "pos": "VOL"},
+      {"n": "Romarinho", "pos": "ATA"},
+      {"n": "Waguininho", "pos": "ATA"},
+      {"n": "Steven Nufour", "pos": "MEI"},
+      {"n": "João Carlos", "pos": "ATA"},
+      {"n": "Marcelo Hermes", "pos": "LAT", "ovr": 67, "age": 32},
+      {"n": "Octávio", "pos": "ZAG"},
+      {"n": "Hiago Alves", "pos": "LAT"},
+      {"n": "Airton", "pos": "GOL"},
+      {"n": "Bruno Alves", "pos": "ZAG"},
+      {"n": "Thales", "pos": "ATA"},
+      {"n": "Jean Irmer", "pos": "VOL"},
+      {"n": "Thiaguinho", "pos": "MEI"},
+      {"n": "Pedro Santos", "pos": "GOL"},
+      {"n": "Diego Gonçalves", "pos": "ATA"},
+      {"n": "Yuri Tanque", "pos": "ATA"},
+      {"n": "Rómulo Otero", "pos": "ATA", "ovr": 69, "age": 34},
+      {"n": "Willean Lepo", "pos": "LAT"},
+      {"n": "Ronald", "pos": "VOL"}
+     ]
+    },
+    {
+     "n": "Goiás",
+     "c": "Goiânia",
+     "s": "GOI",
+     "c1": "#00843d",
+     "c2": "#ffffff",
+     "rep": 63,
+     "players": [
+      {"n": "Thiago Rodrigues", "pos": "GOL", "ovr": 68, "age": 38},
+      {"n": "Rodrigo Soares", "pos": "LAT"},
+      {"n": "Luiz Felipe", "pos": "ZAG"},
+      {"n": "Nicolas Vichiatto", "pos": "LAT"},
+      {"n": "Filipe Machado", "pos": "VOL"},
+      {"n": "Juninho", "pos": "MEI"},
+      {"n": "Anselmo Ramon", "pos": "ATA", "ovr": 67, "age": 38},
+      {"n": "Lucas Lima", "pos": "MEI", "ovr": 70, "age": 37},
+      {"n": "Lucas Ribeiro", "pos": "ZAG"},
+      {"n": "Esli García", "pos": "ATA"},
+      {"n": "Pedrinho", "pos": "ATA"},
+      {"n": "Jean Carlos", "pos": "ATA"},
+      {"n": "Tadeu", "pos": "GOL"},
+      {"n": "Gegê", "pos": "MEI"},
+      {"n": "Murilo Câmara", "pos": "LAT"},
+      {"n": "Lucas Rodrigues", "pos": "MEI"},
+      {"n": "Kadu Sousa", "pos": "ATA"},
+      {"n": "Ezequiel Ribeiro", "pos": "GOL"},
+      {"n": "Djalma Silva", "pos": "LAT"},
+      {"n": "Baldória", "pos": "VOL"},
+      {"n": "Marcos Vinícius", "pos": "ZAG"},
+      {"n": "Danilo Cunha", "pos": "LAT"},
+      {"n": "Halerrandrio", "pos": "ATA"},
+      {"n": "Brayann", "pos": "MEI"},
+      {"n": "Lourenço", "pos": "MEI"}
+     ]
+    },
+    {
+     "n": "CRB",
+     "c": "Maceió",
+     "s": "CRB",
+     "c1": "#d50000",
+     "c2": "#ffffff",
+     "rep": 58,
+     "players": [
+      {"n": "Vitor Caetano", "pos": "GOL"},
+      {"n": "Kevin", "pos": "LAT"},
+      {"n": "Douglas Baggio", "pos": "ATA"},
+      {"n": "Crystopher", "pos": "MEI"},
+      {"n": "João Neto", "pos": "ATA"},
+      {"n": "Danielzinho", "pos": "MEI"},
+      {"n": "Guilherme Pato", "pos": "ATA"},
+      {"n": "Matheus Albino", "pos": "GOL"},
+      {"n": "Guilherme Estrella", "pos": "MEI"},
+      {"n": "David Braw", "pos": "MEI"},
+      {"n": "Thiaguinho", "pos": "ATA"},
+      {"n": "Geovane", "pos": "VOL"},
+      {"n": "Luiz Phellype", "pos": "ATA"},
+      {"n": "Vinícius Nunes", "pos": "ATA"},
+      {"n": "Pedro Castro", "pos": "MEI"},
+      {"n": "Bressan", "pos": "ZAG"},
+      {"n": "Fábio Henrique", "pos": "GOL"},
+      {"n": "Fábio Alemão", "pos": "ZAG"},
+      {"n": "Mikael", "pos": "ATA"},
+      {"n": "Ruy", "pos": "LAT"},
+      {"n": "Hereda", "pos": "LAT"},
+      {"n": "Lyncon", "pos": "ZAG"},
+      {"n": "Lucas Lovat", "pos": "LAT"},
+      {"n": "Henri", "pos": "ZAG"},
+      {"n": "Patrick de Lucca", "pos": "MEI"},
+      {"n": "Luizão", "pos": "MEI"},
+      {"n": "Wallace", "pos": "LAT"}
+     ]
+    },
+    {
+     "n": "Cuiabá",
+     "c": "Cuiabá",
+     "s": "CUI",
+     "c1": "#0a7a3a",
+     "c2": "#ffd100",
+     "rep": 62,
+     "players": [
+      {"n": "João Carlos", "pos": "GOL"},
+      {"n": "Igor Inocêncio", "pos": "LAT"},
+      {"n": "Vitor Mendes", "pos": "ZAG"},
+      {"n": "Calebe", "pos": "MEI"},
+      {"n": "Ramon", "pos": "ATA"},
+      {"n": "Pepê", "pos": "MEI"},
+      {"n": "Eliel", "pos": "ATA"},
+      {"n": "Gustavo Busatto", "pos": "GOL"},
+      {"n": "João Basso", "pos": "ZAG"},
+      {"n": "Eric Melo", "pos": "LAT"},
+      {"n": "David Miguel", "pos": "VOL"},
+      {"n": "Marcos Júnior", "pos": "MEI"},
+      {"n": "Rodrigo Rodrigues", "pos": "ATA"},
+      {"n": "Vinícius Peixoto", "pos": "ATA"},
+      {"n": "Raul", "pos": "MEI"},
+      {"n": "Marcelo Carné", "pos": "GOL"},
+      {"n": "Alan Empereur", "pos": "ZAG"},
+      {"n": "Lorenzo", "pos": "ZAG"},
+      {"n": "Raylan", "pos": "LAT"},
+      {"n": "Kauan Cristtyan", "pos": "ATA"},
+      {"n": "Weverson", "pos": "MEI"},
+      {"n": "Tarcísio", "pos": "LAT"},
+      {"n": "Wesley Dias", "pos": "VOL"},
+      {"n": "Jean Dias", "pos": "ATA"},
+      {"n": "Fábio Gomes", "pos": "ATA"},
+      {"n": "Luis Soares", "pos": "ZAG"},
+      {"n": "Luiz Otávio", "pos": "MEI"}
+     ]
+    },
+    {
+     "n": "Atlético-GO",
+     "c": "Goiânia",
+     "s": "ACG",
+     "c1": "#d50000",
+     "c2": "#111111",
+     "rep": 62,
+     "players": [
+      {"n": "Léo Rosa", "pos": "GOL"},
+      {"n": "Paulo Vítor", "pos": "GOL"},
+      {"n": "Vladimir", "pos": "GOL"},
+      {"n": "Adriano Martins", "pos": "ZAG"},
+      {"n": "Junior Barreto", "pos": "ZAG"},
+      {"n": "Matheus Bebeto", "pos": "LAT"},
+      {"n": "Natã Felipe", "pos": "ZAG"},
+      {"n": "Tito", "pos": "ZAG"},
+      {"n": "Ewerthon", "pos": "LAT"},
+      {"n": "Felipe Guimarães", "pos": "LAT"},
+      {"n": "Guilherme Lopes", "pos": "LAT"},
+      {"n": "Jampierre", "pos": "ZAG"},
+      {"n": "Cristiano", "pos": "VOL"},
+      {"n": "Daniel Peixoto", "pos": "MEI"},
+      {"n": "Geovane", "pos": "VOL"},
+      {"n": "Henrique Freitas", "pos": "MEI"},
+      {"n": "Igor Henrique", "pos": "MEI"},
+      {"n": "Klebert", "pos": "MEI"},
+      {"n": "Leandro Vilela", "pos": "VOL"},
+      {"n": "Netinho", "pos": "MEI"},
+      {"n": "Guilherme Marques", "pos": "MEI"},
+      {"n": "Brenno", "pos": "ATA"},
+      {"n": "Bruno José", "pos": "ATA"},
+      {"n": "Gabriel Paé", "pos": "ATA"},
+      {"n": "Gustavo Coutinho", "pos": "ATA"},
+      {"n": "Kahiser Lenis", "pos": "ATA"},
+      {"n": "Marrony", "pos": "ATA"},
+      {"n": "Matheusinho", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Operário-PR",
+     "c": "Ponta Grossa",
+     "s": "OPE",
+     "c1": "#111111",
+     "c2": "#ffffff",
+     "rep": 58,
+     "players": [
+      {"n": "Elias Curzel", "pos": "GOL"},
+      {"n": "Mikael Doka", "pos": "LAT"},
+      {"n": "Charles Almeida", "pos": "ZAG"},
+      {"n": "André Dantas", "pos": "ZAG"},
+      {"n": "Índio", "pos": "VOL"},
+      {"n": "Moraes Júnior", "pos": "LAT"},
+      {"n": "Felipe Augusto", "pos": "ATA"},
+      {"n": "Juan Zuluaga", "pos": "MEI"},
+      {"n": "Vinícius Mingotti", "pos": "ATA"},
+      {"n": "Gabriel Boschilia", "pos": "MEI"},
+      {"n": "Aylon", "pos": "ATA"},
+      {"n": "Talles", "pos": "GOL"},
+      {"n": "Hildeberto Pereira", "pos": "ATA"},
+      {"n": "Miranda", "pos": "ZAG"},
+      {"n": "Matheus Galdino", "pos": "ATA"},
+      {"n": "Jhan Pool Torres", "pos": "ZAG"},
+      {"n": "Vinícius Diniz", "pos": "MEI"},
+      {"n": "Henrique", "pos": "VOL"},
+      {"n": "José Cuenú", "pos": "LAT"},
+      {"n": "Caio Dantas", "pos": "ATA"},
+      {"n": "Gabriel Feliciano", "pos": "LAT"},
+      {"n": "Dudu Mosconi", "pos": "MEI"},
+      {"n": "Edwin Torres", "pos": "ATA"},
+      {"n": "Pedro Vilhena", "pos": "VOL"},
+      {"n": "Vagner", "pos": "GOL"},
+      {"n": "Matheus Trindade", "pos": "MEI"},
+      {"n": "Neto Paraíba", "pos": "MEI"}
+     ]
+    },
+    {
+     "n": "Athletic-MG",
+     "c": "São João del-Rei",
+     "s": "ATH",
+     "c1": "#111111",
+     "c2": "#ffffff",
+     "rep": 58,
+     "players": [
+      {"n": "Luan Polli", "pos": "GOL"},
+      {"n": "Glauco", "pos": "GOL"},
+      {"n": "Jhonatan Luiz", "pos": "GOL"},
+      {"n": "Gabriel Índio", "pos": "ZAG"},
+      {"n": "Jhonatan Silva", "pos": "ZAG"},
+      {"n": "Kazim", "pos": "LAT"},
+      {"n": "Lucas Belezi", "pos": "ZAG"},
+      {"n": "Philipe Sampaio", "pos": "ZAG"},
+      {"n": "Sidimar", "pos": "LAT"},
+      {"n": "Diogo Batista", "pos": "LAT"},
+      {"n": "Douglas Pelé", "pos": "ZAG"},
+      {"n": "Zeca", "pos": "LAT"},
+      {"n": "Alexandre Pena", "pos": "VOL"},
+      {"n": "Fabrício Isidoro", "pos": "MEI"},
+      {"n": "Gian Cabezas", "pos": "VOL"},
+      {"n": "Gustavinho", "pos": "MEI"},
+      {"n": "Ian Luccas", "pos": "MEI"},
+      {"n": "João Miguel", "pos": "MEI"},
+      {"n": "Jota", "pos": "MEI"},
+      {"n": "Pedro Oliveira", "pos": "VOL"},
+      {"n": "Bruninho", "pos": "ATA"},
+      {"n": "Dixon Vera", "pos": "ATA"},
+      {"n": "Gabriel Moysés", "pos": "ATA"},
+      {"n": "Leandro Alves", "pos": "ATA"},
+      {"n": "Léo Chú", "pos": "ATA"},
+      {"n": "Ronaldo Tavares", "pos": "ATA"},
+      {"n": "Samuel Otusanya", "pos": "ATA"}
+     ]
+    },
+    {
+     "n": "Botafogo-SP",
+     "c": "Ribeirão Preto",
+     "s": "BSP",
+     "c1": "#d50000",
+     "c2": "#111111",
+     "rep": 58,
+     "players": [
+      {"n": "Victor Souza", "pos": "GOL"},
+      {"n": "Jordan", "pos": "GOL"},
+      {"n": "Brenno", "pos": "GOL"},
+      {"n": "Badaró", "pos": "ZAG"},
+      {"n": "Carlos Eduardo", "pos": "ZAG"},
+      {"n": "Ericson", "pos": "LAT"},
+      {"n": "Gui Mariano", "pos": "LAT"},
+      {"n": "Gustavo Vilar", "pos": "ZAG"},
+      {"n": "Wallace", "pos": "ZAG"},
+      {"n": "Gabriel Inocêncio", "pos": "LAT"},
+      {"n": "Patrick Brey", "pos": "LAT"},
+      {"n": "Pedrinho", "pos": "LAT"},
+      {"n": "Erik", "pos": "MEI"},
+      {"n": "Everton Morelli", "pos": "VOL"},
+      {"n": "Leandro Maciel", "pos": "MEI"},
+      {"n": "Marquinho", "pos": "MEI"},
+      {"n": "Matheus Sales", "pos": "VOL"},
+      {"n": "Penha", "pos": "MEI"},
+      {"n": "Rafael Gava", "pos": "MEI"},
+      {"n": "Thiago Moraes", "pos": "MEI"},
+      {"n": "Hygor", "pos": "ATA"},
+      {"n": "Jefferson Nem", "pos": "ATA"},
+      {"n": "Kelvin", "pos": "ATA"},
+      {"n": "Luizão", "pos": "ATA"},
+      {"n": "Márcio Maranhão", "pos": "ATA"},
+      {"n": "Thalles", "pos": "ATA"},
+      {"n": "Zé Hugo", "pos": "ATA"}
+     ]
+    }
+   ]
+  }
+ ],
+ "foreign": [
+  {
+   "n": "River Plate",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "RIV",
+   "c1": "#ffffff",
+   "c2": "#d50000",
+   "rep": 86
+  },
+  {
+   "n": "Boca Juniors",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "BOC",
+   "c1": "#0033a0",
+   "c2": "#ffd100",
+   "rep": 85
+  },
+  {
+   "n": "Racing Club",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "RAC",
+   "c1": "#6ec6ff",
+   "c2": "#ffffff",
+   "rep": 81
+  },
+  {
+   "n": "Estudiantes",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "EST",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 79
+  },
+  {
+   "n": "Vélez Sarsfield",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "VEL",
+   "c1": "#ffffff",
+   "c2": "#1a3d8f",
+   "rep": 78
+  },
+  {
+   "n": "Independiente",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "IND",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 77
+  },
+  {
+   "n": "Talleres",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "TAL",
+   "c1": "#0d1f5c",
+   "c2": "#ffffff",
+   "rep": 77
+  },
+  {
+   "n": "San Lorenzo",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "SLO",
+   "c1": "#0d1f5c",
+   "c2": "#d50000",
+   "rep": 76
+  },
+  {
+   "n": "Lanús",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "LAN",
+   "c1": "#7b1f3a",
+   "c2": "#ffffff",
+   "rep": 76
+  },
+  {
+   "n": "Rosario Central",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "ROS",
+   "c1": "#1a3d8f",
+   "c2": "#ffd100",
+   "rep": 75
+  },
+  {
+   "n": "Argentinos Juniors",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "ARJ",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 74
+  },
+  {
+   "n": "Huracán",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "HUR",
+   "c1": "#ffffff",
+   "c2": "#d50000",
+   "rep": 73
+  },
+  {
+   "n": "Newell's Old Boys",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "NOB",
+   "c1": "#d50000",
+   "c2": "#111111",
+   "rep": 73
+  },
+  {
+   "n": "Belgrano",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "BEL",
+   "c1": "#4fc3f7",
+   "c2": "#111111",
+   "rep": 72
+  },
+  {
+   "n": "Defensa y Justicia",
+   "c": "Argentina",
+   "cc": "ARG",
+   "s": "DYJ",
+   "c1": "#2e7d32",
+   "c2": "#ffd100",
+   "rep": 72
+  },
+  {
+   "n": "Peñarol",
+   "c": "Uruguai",
+   "cc": "URU",
+   "s": "PEN",
+   "c1": "#ffd100",
+   "c2": "#111111",
+   "rep": 79
+  },
+  {
+   "n": "Nacional",
+   "c": "Uruguai",
+   "cc": "URU",
+   "s": "NAC",
+   "c1": "#ffffff",
+   "c2": "#0033a0",
+   "rep": 78
+  },
+  {
+   "n": "Defensor Sporting",
+   "c": "Uruguai",
+   "cc": "URU",
+   "s": "DEF",
+   "c1": "#5e35b1",
+   "c2": "#ffffff",
+   "rep": 70
+  },
+  {
+   "n": "Liverpool",
+   "c": "Uruguai",
+   "cc": "URU",
+   "s": "LIV",
+   "c1": "#111111",
+   "c2": "#1a3d8f",
+   "rep": 69
+  },
+  {
+   "n": "Olimpia",
+   "c": "Paraguai",
+   "cc": "PAR",
+   "s": "OLI",
+   "c1": "#ffffff",
+   "c2": "#111111",
+   "rep": 77
+  },
+  {
+   "n": "Cerro Porteño",
+   "c": "Paraguai",
+   "cc": "PAR",
+   "s": "CER",
+   "c1": "#d50000",
+   "c2": "#0033a0",
+   "rep": 76
+  },
+  {
+   "n": "Libertad",
+   "c": "Paraguai",
+   "cc": "PAR",
+   "s": "LIB",
+   "c1": "#111111",
+   "c2": "#ffffff",
+   "rep": 75
+  },
+  {
+   "n": "Guaraní",
+   "c": "Paraguai",
+   "cc": "PAR",
+   "s": "GUA",
+   "c1": "#ffd100",
+   "c2": "#111111",
+   "rep": 70
+  },
+  {
+   "n": "Colo-Colo",
+   "c": "Chile",
+   "cc": "CHI",
+   "s": "COL",
+   "c1": "#ffffff",
+   "c2": "#111111",
+   "rep": 76
+  },
+  {
+   "n": "Universidad de Chile",
+   "c": "Chile",
+   "cc": "CHI",
+   "s": "UCH",
+   "c1": "#0033a0",
+   "c2": "#d50000",
+   "rep": 75
+  },
+  {
+   "n": "Universidad Católica",
+   "c": "Chile",
+   "cc": "CHI",
+   "s": "UCA",
+   "c1": "#ffffff",
+   "c2": "#0055a4",
+   "rep": 74
+  },
+  {
+   "n": "Audax Italiano",
+   "c": "Chile",
+   "cc": "CHI",
+   "s": "AUD",
+   "c1": "#2e7d32",
+   "c2": "#ffffff",
+   "rep": 68
+  },
+  {
+   "n": "Palestino",
+   "c": "Chile",
+   "cc": "CHI",
+   "s": "PAL",
+   "c1": "#2e7d32",
+   "c2": "#d50000",
+   "rep": 68
+  },
+  {
+   "n": "Atlético Nacional",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "ATN",
+   "c1": "#2e7d32",
+   "c2": "#ffffff",
+   "rep": 78
+  },
+  {
+   "n": "Millonarios",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "MIL",
+   "c1": "#0033a0",
+   "c2": "#ffffff",
+   "rep": 75
+  },
+  {
+   "n": "América de Cali",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "AME",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 74
+  },
+  {
+   "n": "Junior",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "JUN",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 74
+  },
+  {
+   "n": "Independiente Medellín",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "DIM",
+   "c1": "#d50000",
+   "c2": "#0033a0",
+   "rep": 72
+  },
+  {
+   "n": "Santa Fe",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "SFE",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 72
+  },
+  {
+   "n": "Deportes Tolima",
+   "c": "Colômbia",
+   "cc": "COL",
+   "s": "TOL",
+   "c1": "#7b1f3a",
+   "c2": "#ffd100",
+   "rep": 71
+  },
+  {
+   "n": "Independiente del Valle",
+   "c": "Equador",
+   "cc": "ECU",
+   "s": "IDV",
+   "c1": "#111111",
+   "c2": "#0033a0",
+   "rep": 79
+  },
+  {
+   "n": "LDU Quito",
+   "c": "Equador",
+   "cc": "ECU",
+   "s": "LDU",
+   "c1": "#ffffff",
+   "c2": "#0033a0",
+   "rep": 78
+  },
+  {
+   "n": "Barcelona SC",
+   "c": "Equador",
+   "cc": "ECU",
+   "s": "BSC",
+   "c1": "#ffd100",
+   "c2": "#111111",
+   "rep": 75
+  },
+  {
+   "n": "Emelec",
+   "c": "Equador",
+   "cc": "ECU",
+   "s": "EME",
+   "c1": "#0033a0",
+   "c2": "#ffffff",
+   "rep": 72
+  },
+  {
+   "n": "Aucas",
+   "c": "Equador",
+   "cc": "ECU",
+   "s": "AUC",
+   "c1": "#ffd100",
+   "c2": "#d50000",
+   "rep": 69
+  },
+  {
+   "n": "Universitario",
+   "c": "Peru",
+   "cc": "PER",
+   "s": "UNI",
+   "c1": "#f5f0dc",
+   "c2": "#7b1f3a",
+   "rep": 72
+  },
+  {
+   "n": "Alianza Lima",
+   "c": "Peru",
+   "cc": "PER",
+   "s": "ALI",
+   "c1": "#0033a0",
+   "c2": "#ffffff",
+   "rep": 72
+  },
+  {
+   "n": "Sporting Cristal",
+   "c": "Peru",
+   "cc": "PER",
+   "s": "SCR",
+   "c1": "#4fc3f7",
+   "c2": "#ffffff",
+   "rep": 71
+  },
+  {
+   "n": "Melgar",
+   "c": "Peru",
+   "cc": "PER",
+   "s": "MEL",
+   "c1": "#d50000",
+   "c2": "#111111",
+   "rep": 68
+  },
+  {
+   "n": "Cienciano",
+   "c": "Peru",
+   "cc": "PER",
+   "s": "CIE",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 66
+  },
+  {
+   "n": "Bolívar",
+   "c": "Bolívia",
+   "cc": "BOL",
+   "s": "BOL",
+   "c1": "#4fc3f7",
+   "c2": "#ffffff",
+   "rep": 70
+  },
+  {
+   "n": "The Strongest",
+   "c": "Bolívia",
+   "cc": "BOL",
+   "s": "STR",
+   "c1": "#ffd100",
+   "c2": "#111111",
+   "rep": 68
+  },
+  {
+   "n": "Always Ready",
+   "c": "Bolívia",
+   "cc": "BOL",
+   "s": "ARE",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 64
+  },
+  {
+   "n": "Wilstermann",
+   "c": "Bolívia",
+   "cc": "BOL",
+   "s": "WIL",
+   "c1": "#d50000",
+   "c2": "#4fc3f7",
+   "rep": 64
+  },
+  {
+   "n": "Caracas",
+   "c": "Venezuela",
+   "cc": "VEN",
+   "s": "CAR",
+   "c1": "#d50000",
+   "c2": "#ffffff",
+   "rep": 64
+  },
+  {
+   "n": "Deportivo Táchira",
+   "c": "Venezuela",
+   "cc": "VEN",
+   "s": "TAC",
+   "c1": "#ffd100",
+   "c2": "#111111",
+   "rep": 64
+  },
+  {
+   "n": "Deportivo La Guaira",
+   "c": "Venezuela",
+   "cc": "VEN",
+   "s": "DLG",
+   "c1": "#ff6f00",
+   "c2": "#111111",
+   "rep": 63
+  }
+ ]
 }

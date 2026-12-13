@@ -1,9 +1,9 @@
 // Service worker: funciona offline guardando em cache o que já foi carregado.
 // Páginas: rede primeiro (pega atualizações). Demais arquivos: cache primeiro.
-const CACHE = 'prancheta-v1';
+const CACHE = 'prancheta-v3';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'manifest.webmanifest', 'data/serie-a-2027.json'])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'manifest.webmanifest', 'data/brasil-2027.json'])));
   self.skipWaiting();
 });
 

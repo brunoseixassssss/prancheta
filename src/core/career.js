@@ -1,78 +1,181 @@
-// Carreira: criação, rodadas, semana, diretoria e virada de temporada.
-import { G, setG, P, squad, wageBill, winOpen, msg, table, posOf } from './state.js';
-import { F, POS, TR, TGT, ROUNDS } from './constants.js';
+// Carreira: criação, avanço do calendário, semana, diretoria e virada de temporada.
+import { G, setG, P, squad, wageBill, winOpen, msg, table, posOf, fxOf, myDiv, seasonOver } from './state.js';
+import { F, POS, TR, TGT, COMP, PRIZE } from './constants.js';
 import { rnd, ri, clamp, pick, money } from './util.js';
-import { value, addPlayer, genPlayer, bestXI, fixXI } from './players.js';
-import { simulate, finalize } from './engine.js';
+import { value, addPlayer, genPlayer, bestXI, fixXI, shiftAttrs } from './players.js';
+import { newMatch, step, simulate, finalize } from './engine.js';
+import { buildSeason, afterCupDate, nextQualifiers, teamsIn } from './competitions.js';
+import { scoutTick, sawTeam } from './scouting.js';
+import { afterMyMatch, moodTick, leaderBoost } from './people.js';
+import { makeAIOffer, aiMarket, returnLoans } from './transfers.js';
 import { save } from './save.js';
+/** @typedef {import('./types.js').Player} Player */
 
-export function newGame(mgr, my, ds) {
-  setG({ v: 2, league: ds.name || 'Liga', mgr, my, season: ds.season || 2027, r: 0, nid: 1, teams: [], pl: {}, fx: [], cash: 0, wcap: 0, conf: 60, tgt: 10, train: 'normal', inbox: [], offers: [], fin: [], hist: [], gains: {}, mid: 1, fired: 0 });
-  ds.clubs.forEach((c, i) => {
-    G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, form: pick(Object.keys(F)), ment: 'eq', xi: null });
-    c.players.forEach((p) => addPlayer(p, i));
-  });
-  for (let i = 0; i < 45; i++) genPlayer(pick(POS), ri(52, 68), -1, ri(19, 33)).c = 0;
-  G.teams.forEach((t, i) => { if (i !== my) t.xi = bestXI(i, t.form); });
-  const t = G.teams[my];
-  t.form = '4-3-3';
-  t.xi = bestXI(my, t.form);
-  G.cash = Math.round((t.rep * t.rep * 2200) / 100000) * 100000;
-  G.wcap = Math.round((wageBill() * 1.12) / 1000) * 1000;
-  genFixtures();
-  setTarget();
-  msg('Bem-vindo ao ' + t.n, `A diretoria do ${t.n} dá as boas-vindas a ${G.mgr}. O objetivo para a temporada é: ${TGT[G.tgt].toLowerCase()}. Você tem ${money(G.cash)} em caixa e teto salarial de ${money(G.wcap)} por semana. A janela de transferências está aberta até a rodada 3.`);
-  const star = squad(my).sort((a, b) => b.ovr - a.ovr)[0];
-  const kid = squad(my).filter((p) => p.age <= 20).sort((a, b) => b.pot - a.pot)[0];
-  msg('Relatório do auxiliar técnico', `O destaque do elenco é ${star.n} (${star.pos}, ${star.ovr}).` + (kid ? ` Fique de olho em ${kid.n}, de ${kid.age} anos: tem potencial para chegar a ${kid.pot}.` : '') + ' Revise a escalação na aba Tática antes da estreia.');
-  save();
-}
+const MIN_POS = { GOL: 3, ZAG: 4, LAT: 3, VOL: 3, MEI: 3, ATA: 3 };
 
-/** Objetivo da diretoria conforme a reputação do clube entre os demais. */
-export function setTarget() {
-  const order = G.teams.map((t, i) => [t.rep, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
-  const rk = order.indexOf(G.my) + 1;
-  G.tgt = rk <= 3 ? 3 : rk <= 6 ? 6 : rk <= 12 ? 10 : rk <= 16 ? 14 : 16;
-}
-
-/** Turno e returno pelo método do círculo. */
-export function genFixtures() {
-  const arr = G.teams.map((_, i) => i).sort(() => rnd() - 0.5);
-  const n = arr.length;
-  const rounds = [];
-  for (let r = 0; r < n - 1; r++) {
-    const rd = [];
-    for (let i = 0; i < n / 2; i++) {
-      let h = arr[i], a = arr[n - 1 - i];
-      if ((i === 0 && r % 2) || (i > 0 && (r + i) % 2)) [h, a] = [a, h];
-      rd.push({ h, a });
-    }
-    rounds.push(rd);
-    arr.splice(1, 0, arr.pop());
+/** Completa elencos curtos com jogadores gerados. @param {number} tid @param {number} size @param {string} nat */
+function fillSquad(tid, size, nat) {
+  const rep = G.teams[tid].rep;
+  for (const pos of POS) {
+    const n = squad(tid).filter((p) => p.pos === pos).length;
+    for (let k = n; k < MIN_POS[/** @type {keyof typeof MIN_POS} */ (pos)]; k++) genPlayer(pos, 46 + rep * 0.3, tid, undefined, nat);
   }
-  G.fx = [...rounds, ...rounds.map((rd) => rd.map((f) => ({ h: f.a, a: f.h })))];
+  while (squad(tid).length < size) genPlayer(pick(POS), 46 + rep * 0.3 - 3, tid, ri(18, 30), nat);
 }
+
+/** @param {Player} p */
+const maybeClause = (p) => { if (rnd() < 0.4) p.cl = Math.round((value(p) * ri(15, 30)) / 10 / 100000) * 100000; };
 
 /**
- * Encerra a rodada depois da partida do usuário: simula os outros jogos,
- * processa a semana e a diretoria. Devolve { r, res, fired }.
+ * @param {string} mgr @param {number} my índice do clube (Série A primeiro, depois Série B)
+ * @param {any} ds base de dados no formato v2 (ver datasets.js)
  */
-export function finishRound(m) {
-  finalize(m);
-  const me = m.sides.find((s) => s.tid === G.my), op = m.sides.find((s) => s.tid !== G.my);
-  const res = me.g > op.g ? 'W' : me.g < op.g ? 'D' : 'E';
-  G.fx[G.r].forEach((f) => { if (f !== m.fx) simulate(f); });
-  weekly();
-  const fired = boardUpdate(res);
-  const r = G.r;
-  G.r++;
-  if (G.teams[G.my].xi) fixXI();
+export function newGame(mgr, my, ds) {
+  setG(/** @type {any} */ ({
+    v: 3, league: ds.name || 'Brasileirão', mgr, my, season: ds.season || 2027, nid: 1, mid: 1, teams: [], pl: {}, cal: [], d: 0, lp: 0,
+    cups: null, qual: { lib: [], sul: [] }, cash: 0, wcap: 0, conf: 60, tgt: 10, train: 'normal', inbox: [], offers: [], fin: [], hist: [], gains: {},
+    known: {}, scout: [], scoutLvl: 0, news: [], press: { pre: -1, post: -1, risk: 0 }, fired: 0,
+  }));
+  for (const dv of ds.divisions) {
+    for (const c of dv.clubs) {
+      const i = G.teams.length;
+      G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, div: dv.div, form: pick(Object.keys(F)), ment: 'eq', xi: null });
+      (c.players || []).forEach((/** @type {any} */ p) => addPlayer(p, i, c.rep));
+      fillSquad(i, 22, 'BRA');
+    }
+  }
+  for (const c of ds.foreign || []) {
+    const i = G.teams.length;
+    G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, div: 'F', cc: c.cc || 'ARG', form: pick(Object.keys(F)), ment: 'eq', xi: null });
+    fillSquad(i, 22, c.cc || 'ARG');
+  }
+  for (let i = 0; i < 45; i++) genPlayer(pick(POS), ri(52, 68), -1, ri(19, 33)).c = 0;
+  Object.values(G.pl).forEach((p) => { if (p.t >= 0 && p.t !== my) maybeClause(p); });
+  /** @param {string[]|undefined} names @param {number} n @param {number[]} skip */
+  const pickQ = (names, n, skip) => {
+    const byName = (names || []).map((x) => G.teams.findIndex((t) => t.n === x && t.div === 'A')).filter((i) => i >= 0);
+    const rest = teamsIn('A').filter((i) => !byName.includes(i) && !skip.includes(i)).sort((a, b) => G.teams[b].rep - G.teams[a].rep);
+    return [...byName, ...rest].slice(0, n);
+  };
+  G.qual.lib = pickQ(ds.libertadores, 7, []);
+  G.qual.sul = pickQ(ds.sulamericana, 6, G.qual.lib);
+  G.teams.forEach((t, i) => { if (i !== my) t.xi = bestXI(i); });
+  const t = G.teams[my];
+  t.form = '4-3-3';
+  t.roles = undefined;
+  t.xi = bestXI(my);
+  G.cash = Math.round((t.rep * t.rep * 2200) / 100000) * 100000;
+  G.wcap = Math.round((wageBill() * 1.12) / 1000) * 1000;
+  buildSeason();
+  setTarget();
+  cupEntryPrizes();
+  msg('Bem-vindo ao ' + t.n, `A diretoria do ${t.n} dá as boas-vindas a ${G.mgr}. Objetivo na ${COMP[/** @type {'A'|'B'} */ (t.div)]}: ${tgtText().toLowerCase()}. Você tem ${money(G.cash)} em caixa e teto salarial de ${money(G.wcap)} por semana. A janela de transferências está aberta até a 3ª rodada.`);
+  const star = squad(my).sort((a, b) => b.ovr - a.ovr)[0];
+  const kid = squad(my).filter((p) => p.age <= 20).sort((a, b) => b.pot - a.pot)[0];
+  msg('Relatório do auxiliar técnico', `O destaque do elenco é ${star.n} (${star.pos}, ${star.ovr}).` + (kid ? ` Fique de olho em ${kid.n}, de ${kid.age} anos: tem potencial para chegar a ${kid.pot}.` : '') + ' Revise a escalação e as funções táticas na aba Tática antes da estreia.');
   save();
-  return { r, res, fired };
 }
 
-export function weekly() {
-  const tr = TR[G.train] || TR.normal;
+/** Prêmio de participação nas copas em que o usuário entra. */
+function cupEntryPrizes() {
+  for (const k of /** @type {('cdb'|'lib'|'sul')[]} */ (['cdb', 'lib', 'sul'])) {
+    if (!G.cups[k].teams.includes(G.my)) continue;
+    G.cash += PRIZE[k][0];
+    msg(`${COMP[k]} ${G.season}`, `O ${G.teams[G.my].n} está na ${COMP[k]}. Cota de participação: ${money(PRIZE[k][0])}. Acompanhe na aba Copas.`);
+  }
+}
+
+export const tgtText = () => /** @type {any} */ (TGT)[myDiv()][G.tgt] || '';
+
+/** Objetivo da diretoria conforme a reputação do clube na sua divisão. */
+export function setTarget() {
+  const div = myDiv();
+  const order = teamsIn(div).sort((a, b) => G.teams[b].rep - G.teams[a].rep);
+  const rk = order.indexOf(G.my) + 1;
+  G.tgt = div === 'A' ? (rk <= 3 ? 3 : rk <= 6 ? 6 : rk <= 12 ? 10 : rk <= 16 ? 14 : 16) : (rk <= 4 ? 4 : rk <= 10 ? 8 : rk <= 16 ? 12 : 16);
+}
+
+/* ---------- avanço do calendário ---------- */
+
+/** Simula as datas em que o usuário não joga, até chegar a um jogo dele. Devolve os nomes das datas puladas. */
+export function advanceToMyMatch() {
+  /** @type {string[]} */
+  const skipped = [];
+  while (!seasonOver() && !fxOf(G.d) && !G.fired) {
+    skipped.push(G.cal[G.d].label);
+    closeDate(null);
+  }
+  return skipped;
+}
+
+/** Cria a partida do usuário na data atual (chame advanceToMyMatch antes). */
+export function myMatch() {
+  const f = fxOf(G.d);
+  if (!f) return null;
+  leaderBoost();
+  const m = newMatch(f);
+  const tie = aggInfo(f);
+  if (tie) { m.sides[0].agg = tie[0]; m.sides[1].agg = tie[1]; }
+  return m;
+}
+
+/** Placar da ida num jogo de volta, do ponto de vista do mandante da volta. @param {any} f @param {number} [d] */
+export function aggInfo(f, d = G.d) {
+  const c = /** @type {any} */ (G.cal[d]);
+  if (!c || c.t !== 'C' || c.leg !== 2) return null;
+  const st = c.st;
+  const d1 = G.cal.find((/** @type {any} */ x) => x.comp === c.comp && x.st === st && x.leg === 1);
+  const f1 = d1 && d1.fx.find((/** @type {any} */ x) => x.comp === f.comp && x.h === f.a && x.a === f.h);
+  return f1 && f1.done ? [f1.ag, f1.hg] : null;
+}
+
+/** Fecha a data atual depois do jogo do usuário. Devolve { d, res, fired }. @param {any} m */
+export function finishMyDate(m) {
+  finalize(m);
+  afterMyMatch(m);
+  const opp = m.sides.find((/** @type {any} */ s) => s.tid !== G.my);
+  sawTeam(opp.tid);
+  const me = m.sides.find((/** @type {any} */ s) => s.tid === G.my);
+  const res = me.g > opp.g ? 'W' : me.g < opp.g ? 'D' : 'E';
+  const d = G.d;
+  const fired = closeDate(res);
+  return { d, res, fired };
+}
+
+/** Simula o jogo do usuário sem assistir. */
+export function quickMyDate() {
+  const m = myMatch();
+  if (!m) return null;
+  m.auto = true;
+  while (!m.end) step(m);
+  return { m, ...finishMyDate(m) };
+}
+
+/** Simula os outros jogos da data e processa a semana. Devolve true se o técnico foi demitido. @param {string|null} res */
+function closeDate(res) {
+  const c = G.cal[G.d];
+  c.fx.forEach((f) => { if (!f.done) simulate(f); });
+  let fired = false;
+  if (c.t === 'L') {
+    G.lp++;
+    weekly();
+    if (res) fired = boardUpdate(res);
+  } else {
+    midweek();
+    afterCupDate(c);
+  }
+  G.d++;
+  if (G.teams[G.my].xi) fixXI();
+  save();
+  return fired;
+}
+
+function midweek() {
+  for (const p of Object.values(G.pl)) p.fit = Math.min(100, p.fit + 9);
+}
+
+function weekly() {
+  const tr = TR[/** @type {keyof typeof TR} */ (G.train)] || TR.normal;
   const my = G.my;
   for (const p of Object.values(G.pl)) {
     const mine = p.t === my;
@@ -80,115 +183,123 @@ export function weekly() {
     p.fit = Math.min(100, p.fit + t.rec);
     if (p.inj > 0) p.inj--;
     if (p.t < 0) continue;
-    if (p.age <= 24 && p.ovr < p.pot && rnd() < ((p.pot - p.ovr) / 45) * t.g * (p.age <= 20 ? 1.3 : 1)) {
-      p.ovr++;
-      if (mine) G.gains[p.id] = (G.gains[p.id] || 0) + 1;
+    const loaned = p.loan && p.loan.from === my ? 1.3 : 1;
+    if (p.age <= 24 && p.ovr < p.pot && rnd() < ((p.pot - p.ovr) / 45) * t.g * loaned * (p.age <= 20 ? 1.3 : 1)) {
+      const before = p.ovr;
+      shiftAttrs(p, 3);
+      if (p.ovr > p.pot) p.pot = p.ovr;
+      if (mine && p.ovr > before) G.gains[p.id] = (G.gains[p.id] || 0) + (p.ovr - before);
     }
-    if (p.age >= 31 && rnd() < (p.age >= 33 ? 0.05 : 0.025)) { p.ovr--; if (p.pot > p.ovr) p.pot = Math.max(p.ovr, p.pot - 1); }
+    if (p.age >= 31 && rnd() < (p.age >= 33 ? 0.05 : 0.025)) { shiftAttrs(p, -3); if (p.pot > p.ovr) p.pot = Math.max(p.ovr, p.pot - 1); }
     if (mine && G.train === 'intensa' && !p.inj && rnd() < 0.006) {
       p.inj = ri(1, 3);
       msg('Lesão no treino', `${p.n} se machucou no treino intenso e desfalca o time por ${p.inj} rodada(s).`);
     }
     p.mor += (65 - p.mor) * 0.05;
   }
-  // finanças: TV, patrocínio e bilheteria (já somada em G.wk) contra salários
-  const t = G.teams[my];
+  // finanças: TV, patrocínio e bilheteria (somada em G.wk) contra salários
+  const tm = G.teams[my];
   const wages = wageBill();
-  const tv = 220000, sp = t.rep * 2500;
+  const tv = tm.div === 'A' ? 220000 : 90000, sp = tm.rep * (tm.div === 'A' ? 2500 : 1500);
   G.cash += tv + sp - wages;
-  G.fin.push({ r: G.r, s: G.season, i: tv + sp + (G.wk || 0), o: wages });
-  if (G.fin.length > 40) G.fin.shift();
+  G.fin.push({ d: G.d, lp: G.lp, s: G.season, i: tv + sp + (G.wk || 0), o: wages });
+  if (G.fin.length > 50) G.fin.shift();
   G.wk = 0;
-  if ((G.r + 1) % 6 === 0) {
+  scoutTick();
+  moodTick();
+  if (G.lp % 6 === 0) {
     const gs = Object.entries(G.gains).map(([id, v]) => (P(id) && P(id).t === my ? `${P(id).n} (+${v})` : null)).filter(Boolean);
     msg('Relatório de treinos', gs.length ? 'Evoluíram nas últimas semanas: ' + gs.join(', ') + '.' : 'Nenhum jogador evoluiu de forma visível nas últimas semanas. Treinos mais intensos aceleram a evolução dos jovens, mas cansam o elenco.');
     G.gains = {};
   }
-  // propostas pelos jogadores do usuário e contratações da IA
-  G.offers = G.offers.filter((o) => o.exp > G.r && P(o.pid) && P(o.pid).t === my);
+  G.offers = G.offers.filter((o) => o.exp > G.lp && P(o.pid) && P(o.pid).t === my);
   if (winOpen()) {
-    const mine = squad(my);
+    const mine = squad(my).filter((p) => !p.loan);
     mine.filter((p) => p.lst).forEach((p) => { if (rnd() < 0.4) makeAIOffer(p, 0.75 + rnd() * 0.45); });
     if (rnd() < 0.18) { const p = pick(mine.filter((x) => x.ovr >= 64 && !x.lst)); if (p) makeAIOffer(p, 1.05 + rnd() * 0.4); }
-    G.teams.forEach((tm, i) => {
-      if (i === my || squad(i).length >= 24 || rnd() >= 0.3) return;
-      const fa = Object.values(G.pl).filter((p) => p.t < 0).sort((a, b) => b.ovr - a.ovr)[ri(0, 4)];
-      if (fa) { fa.t = i; fa.c = ri(1, 3); }
-    });
+    const news = aiMarket();
+    if (news.length) { G.news.unshift(...news); G.news.length = Math.min(G.news.length, 40); msg('Mercado da bola', news.join('. ') + '.'); }
   }
-  if (G.r === 16) msg('Janela de transferências aberta', 'A janela do meio da temporada abriu e vai até a rodada 22. Bom momento para reforçar o elenco ou fazer caixa.');
-  if (G.r === 1) msg('Janela fecha em breve', 'A janela de transferências fecha depois da próxima rodada.');
-  if (G.r === 29) {
-    const ex = squad(my).filter((p) => p.c <= 1);
+  if (G.lp === 17) msg('Janela de transferências aberta', 'A janela do meio da temporada abriu e vai até a 22ª rodada. Bom momento para reforçar o elenco, emprestar jovens ou fazer caixa.');
+  if (G.lp === 2) msg('Janela fecha em breve', 'A janela de transferências fecha depois da próxima rodada.');
+  if (G.lp === 30) {
+    const ex = squad(my).filter((p) => p.c <= 1 && !p.loan);
     if (ex.length) msg('Contratos terminando', `Estes jogadores ficam livres no fim da temporada se não renovarem: ${ex.map((p) => p.n).join(', ')}. Renove pela ficha do jogador no Elenco.`);
   }
 }
 
-function makeAIOffer(p, mult) {
-  if (G.offers.some((o) => o.pid === p.id)) return;
-  const cands = G.teams.map((t, i) => i).filter((i) => i !== G.my && Math.abs(G.teams[i].rep - G.teams[G.my].rep) < 20);
-  if (!cands.length) return;
-  const from = pick(cands);
-  const amt = Math.round((value(p) * mult) / 10000) * 10000;
-  const o = { id: G.mid, pid: p.id, from, amt, exp: G.r + 3 };
-  G.offers.push(o);
-  msg(`Proposta por ${p.n}`, `O ${G.teams[from].n} ofereceu ${money(amt)} por ${p.n} (valor de mercado ${money(value(p))}). Responda em até 3 rodadas, pela caixa de entrada ou pelo Mercado.`, { offer: o.id });
-}
-
-/** Atualiza a confiança da diretoria. Devolve true se o técnico foi demitido. */
+/** Atualiza a confiança da diretoria. Devolve true se o técnico foi demitido. @param {string} res */
 function boardUpdate(res) {
-  const pos = posOf(table(), G.my);
+  const pos = posOf(table(myDiv()), G.my);
   let d = res === 'W' ? 2 : res === 'D' ? -2 : 0;
-  if (G.r >= 5) d += clamp((G.tgt - pos) * 0.4, -3, 3);
+  if (G.lp >= 5) d += clamp((G.tgt - pos) * 0.4, -3, 3);
   G.conf = clamp(Math.round(G.conf + d), 0, 100);
-  if (G.r >= 8 && G.conf <= 5) {
+  if (G.lp >= 8 && G.conf <= 5) {
     G.fired = 1;
     G.fireReason = 'A diretoria perdeu a confiança no seu trabalho depois da sequência de maus resultados.';
     msg('Você foi demitido', G.fireReason);
     return true;
   }
-  if (G.conf <= 20 && G.r % 4 === 0) msg('Recado da diretoria', 'A diretoria está preocupada com a campanha. Os resultados precisam melhorar logo.');
+  if (G.conf <= 20 && G.lp % 4 === 0) msg('Recado da diretoria', 'A diretoria está preocupada com a campanha. Os resultados precisam melhorar logo.');
   return false;
 }
+
+/* ---------- fim de temporada ---------- */
 
 /** Fecha a temporada uma única vez (premiação, veredito) e guarda o resumo em G.se. */
 export function closeSeason() {
   if (G.se) return G.se;
-  const tb = table();
+  const div = myDiv();
+  const tbA = table('A'), tbB = table('B');
+  const tb = div === 'A' ? tbA : tbB;
   const pos = posOf(tb, G.my);
-  const champ = tb[0].i;
-  const prize = (21 - pos) * 900000 + (pos === 1 ? 8000000 : 0);
+  const prize = div === 'A' ? (21 - pos) * 900000 + (pos === 1 ? 8000000 : 0) : (21 - pos) * 300000 + (pos <= 4 ? 3000000 : 0);
   G.cash += prize;
-  const top = Object.values(G.pl).filter((p) => p.t >= 0).sort((a, b) => b.g - a.g)[0];
+  const scorers = Object.values(G.pl).filter((p) => p.t >= 0 && G.teams[p.t].div === div).sort((a, b) => b.g - a.g);
+  const top = scorers[0];
   let verdict, fired = false;
-  if (pos > 16) { verdict = 'O time terminou na zona de rebaixamento. A diretoria decidiu encerrar o seu trabalho.'; fired = true; }
-  else if (pos > G.tgt + 5) { verdict = `Terminar em ${pos}º ficou muito abaixo do objetivo (${TGT[G.tgt].toLowerCase()}). Você foi demitido.`; fired = true; }
+  if (div === 'B' && pos <= 4) { verdict = 'ACESSO CONQUISTADO! O clube volta à Série A e a diretoria está em festa.'; G.conf = clamp(G.conf + 25, 0, 100); }
+  else if (pos > 16) { verdict = div === 'A' ? 'O time foi rebaixado. A diretoria decidiu encerrar o seu trabalho.' : 'O time terminou na zona de rebaixamento da Série B. A diretoria decidiu encerrar o seu trabalho.'; fired = true; }
+  else if (pos > G.tgt + 5) { verdict = `Terminar em ${pos}º ficou muito abaixo do objetivo (${tgtText().toLowerCase()}). Você foi demitido.`; fired = true; }
   else if (pos <= G.tgt) { verdict = 'Objetivo cumprido! A diretoria está satisfeita e conta com você para a próxima temporada.'; G.conf = clamp(G.conf + 20, 0, 100); }
   else { verdict = 'O objetivo não foi cumprido, mas a diretoria vai te dar mais uma chance.'; G.conf = clamp(G.conf - 15, 0, 100); }
-  G.hist.push({ s: G.season, pos, ch: champ, tg: G.tgt, club: G.my });
-  G.se = { pos, prize, champ, top: top ? top.n + ' · ' + top.g : '—', verdict, fired };
-  msg(`Fim da temporada ${G.season}`, `${G.teams[champ].n} foi campeão. O ${G.teams[G.my].n} terminou em ${pos}º e recebeu ${money(prize)} de premiação. Artilheiro: ${top ? top.n + ' (' + top.g + ' gols)' : '—'}. ${verdict}`);
+  const champs = { A: tbA[0].i, B: tbB[0].i, cdb: G.cups.cdb.champ, lib: G.cups.lib.champ, sul: G.cups.sul.champ };
+  const myCups = /** @type {string[]} */ ([]);
+  for (const k of /** @type {('cdb'|'lib'|'sul')[]} */ (['cdb', 'lib', 'sul'])) if (champs[k] === G.my) myCups.push(COMP[k]);
+  G.hist.push({ s: G.season, pos, div, club: G.my, champs, cups: myCups });
+  G.se = {
+    pos, div, prize, champs, top: top ? top.n + ' · ' + top.g : '—', verdict, fired,
+    qual: nextQualifiers(tbA), down: tbA.slice(16).map((r) => r.i), up: tbB.slice(0, 4).map((r) => r.i),
+  };
+  msg(`Fim da temporada ${G.season}`, `${G.teams[champs.A].n} foi campeão da Série A e ${G.teams[champs.B].n}, da Série B. O ${G.teams[G.my].n} terminou em ${pos}º e recebeu ${money(prize)}. ${verdict}`);
   save();
   return G.se;
 }
 
-export const seasonOver = () => G.r >= ROUNDS;
-
 export function newSeason() {
-  G.season++;
+  const se = G.se;
   const my = G.my;
-  const tb = table();
-  tb.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k === 0 ? 4 : k < 4 ? 2 : k > 15 ? -4 : k > 11 ? -1 : 0) + ri(-1, 1), 45, 92); });
+  G.season++;
+  // acesso e rebaixamento
+  se.down.forEach((/** @type {number} */ i) => { G.teams[i].div = 'B'; });
+  se.up.forEach((/** @type {number} */ i) => { G.teams[i].div = 'A'; });
+  G.qual = se.qual;
+  // reputação
+  const tbA = table('A'), tbB = table('B');
+  tbA.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k === 0 ? 4 : k < 4 ? 2 : k > 15 ? -4 : k > 11 ? -1 : 0) + ri(-1, 1), 45, 92); });
+  tbB.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k < 4 ? 3 : k > 15 ? -2 : 0) + ri(-1, 1), 40, 85); });
+  G.teams.forEach((t) => { if (t.div === 'F') t.rep = clamp(t.rep + ri(-2, 2), 55, 90); });
+  const back = returnLoans();
+  /** @type {string[]} */
   const gone = [], ret = [];
   for (const p of Object.values(G.pl)) {
     p.age++;
     if (p.t >= 0) p.c--;
-    if (p.age >= 30) p.ovr -= ri(0, 2) + (p.age >= 33 ? ri(1, 3) : 0);
-    else if (p.age <= 23 && p.ovr < p.pot) p.ovr += ri(0, 3);
-    p.ovr = clamp(p.ovr, 35, 95);
+    if (p.age >= 30) shiftAttrs(p, -3 * (ri(0, 2) + (p.age >= 33 ? ri(1, 3) : 0)));
+    else if (p.age <= 23 && p.ovr < p.pot) shiftAttrs(p, 3 * ri(0, 3));
     if (p.age >= 27 || p.pot < p.ovr) p.pot = Math.max(p.ovr, p.age >= 27 ? p.ovr : p.pot);
-    p.g = p.as = p.ap = p.rs = p.yc = p.sus = 0;
-    p.fit = 100; p.mor = 65; p.lst = 0;
+    p.g = p.gc = p.as = p.ap = p.rs = p.yc = p.sus = 0;
+    p.fit = 100; p.mor = 65; p.lst = 0; delete p.pr; p.unh = 0;
     if (p.age >= 34 && rnd() < (p.age - 33) * 0.3) { if (p.t === my) ret.push(p.n); delete G.pl[p.id]; continue; }
     if (p.t >= 0 && p.c <= 0) {
       if (p.t === my) { gone.push(p.n); p.t = -1; p.c = 0; }
@@ -197,55 +308,74 @@ export function newSeason() {
     }
     if (p.t < 0 && p.age >= 34) delete G.pl[p.id];
   }
+  /** @type {Player[]} */
   const youth = [];
   G.teams.forEach((t, i) => {
+    const nat = t.div === 'F' ? t.cc || 'ARG' : 'BRA';
     const n = ri(2, 3);
     for (let k = 0; k < n; k++) {
-      const p = genPlayer(pick(POS), 40 + t.rep * 0.25, i, ri(16, 17));
+      const p = genPlayer(pick(POS), 40 + t.rep * 0.25, i, ri(16, 17), nat);
       p.pot = clamp(p.ovr + ri(10, 30), p.ovr, 94); p.c = 3; p.w = 1500;
       if (i === my) youth.push(p);
     }
     if (i === my) return;
     let sq = squad(i);
     while (sq.length > 28) { const w = sq.sort((a, b) => value(a) - value(b))[0]; w.t = -1; w.c = 0; sq = squad(i); }
-    while (sq.length < 24) {
-      const fa = Object.values(G.pl).filter((p) => p.t < 0).sort((a, b) => b.ovr - a.ovr)[0];
-      if (fa && fa.ovr > 40 + t.rep * 0.3) { fa.t = i; fa.c = ri(1, 3); } else genPlayer(pick(POS), 46 + t.rep * 0.3, i);
-      sq = squad(i);
-    }
+    if (t.div !== 'F') {
+      while (sq.length < 24) {
+        const fa = Object.values(G.pl).filter((p) => p.t < 0).sort((a, b) => b.ovr - a.ovr)[0];
+        if (fa && fa.ovr > 40 + t.rep * 0.3) { fa.t = i; fa.c = ri(1, 3); } else genPlayer(pick(POS), 46 + t.rep * 0.3, i);
+        sq = squad(i);
+      }
+    } else fillSquad(i, 22, nat);
     t.form = rnd() < 0.3 ? pick(Object.keys(F)) : t.form;
+    t.roles = undefined;
   });
   for (let k = 0; k < 18; k++) genPlayer(pick(POS), ri(52, 70), -1, ri(19, 32)).c = 0;
-  G.r = 0; G.se = null; G.offers = [];
-  genFixtures();
+  G.se = null; G.offers = []; G.scout = [];
+  buildSeason();
   setTarget();
   G.wcap = Math.max(G.wcap, Math.round((wageBill() * 1.08) / 1000) * 1000);
   fixXI();
-  let b = `Nova temporada, novo objetivo: ${TGT[G.tgt].toLowerCase()}. Teto salarial: ${money(G.wcap)}/sem.`;
+  let b = `Nova temporada na ${COMP[/** @type {'A'|'B'} */ (myDiv())]}, novo objetivo: ${tgtText().toLowerCase()}. Teto salarial: ${money(G.wcap)}/sem.`;
   if (gone.length) b += ` Saíram ao fim do contrato: ${gone.join(', ')}.`;
   if (ret.length) b += ` Se aposentaram: ${ret.join(', ')}.`;
+  if (back.length) b += ` Voltaram de empréstimo ou foram devolvidos: ${back.join(', ')}.`;
   if (youth.length) b += ` Subiram da base: ${youth.map((p) => `${p.n} (${p.pos}, ${p.age} anos, potencial ${p.pot})`).join('; ')}.`;
   msg(`Pré-temporada ${G.season}`, b);
+  cupEntryPrizes();
   save();
 }
 
-/** Clubes que oferecem emprego depois de uma demissão. */
+/** Clubes brasileiros que oferecem emprego depois de uma demissão. */
 export function jobOffers() {
   const cur = G.teams[G.my].rep;
-  return G.teams.map((t, i) => i).filter((i) => i !== G.my)
+  return G.teams.map((t, i) => i).filter((i) => i !== G.my && G.teams[i].div !== 'F')
     .sort((a, b) => Math.abs(G.teams[a].rep - cur + 6) - Math.abs(G.teams[b].rep - cur + 6))
-    .slice(0, 5).sort(() => rnd() - 0.5).slice(0, 3);
+    .slice(0, 6).sort(() => rnd() - 0.5).slice(0, 3);
 }
 
+/** @param {number} i */
 export function takeJob(i) {
-  G.my = i; G.fired = 0; G.fireReason = null; G.conf = 55;
+  G.my = i; G.fired = 0; G.fireReason = null; G.conf = 55; G.scout = [];
   setTarget();
   const t = G.teams[i];
   t.ment = 'eq';
-  t.xi = bestXI(i, t.form);
+  t.xi = bestXI(i);
   G.offers = [];
   G.cash = Math.round((t.rep * t.rep * 1500) / 100000) * 100000;
   G.wcap = Math.round((wageBill() * 1.1) / 1000) * 1000;
-  msg('Novo desafio', `${G.mgr} é o novo técnico do ${t.n}. Objetivo: ${TGT[G.tgt].toLowerCase()}.`);
+  msg('Novo desafio', `${G.mgr} é o novo técnico do ${t.n}. Objetivo: ${tgtText().toLowerCase()}.`);
   save();
+}
+
+/** Simula o resto da temporada com o usuário no automático (usado nos testes). */
+export function simulateSeason() {
+  let guard = 0;
+  while (!seasonOver() && guard++ < 500) {
+    advanceToMyMatch();
+    if (seasonOver()) break;
+    const r = quickMyDate();
+    if (r && r.fired) { G.fired = 0; G.conf = 50; }
+  }
 }
