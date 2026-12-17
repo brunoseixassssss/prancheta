@@ -32,6 +32,9 @@
  * @property {number} [talk]    data da última conversa
  * @property {{n:number, s:number, until:number}} [pr] promessa de minutos
  * @property {number} [unh]     insatisfação (rodadas)
+ * @property {number} [nt]      convocado para a Seleção (desfalca o clube)
+ * @property {{ap:number, g:number}} [mc] jogos e gols pelo clube do usuário
+ * @property {{s:number, t:string, ap:number, g:number, as:number, r:number}[]} [car] histórico por temporada
  *
  * @typedef {object} Team
  * @property {string} n
@@ -46,6 +49,7 @@
  * @property {string} ment
  * @property {(number|null)[]|null} xi
  * @property {string[]} [roles]
+ * @property {string} [reg]     regional do clube do interior
  *
  * @typedef {object} Fixture
  * @property {number} h
@@ -58,10 +62,14 @@
  * @property {number|null} [mm] melhor em campo
  * @property {number} [neutral]
  * @property {number[]} [pen]   pênaltis [mandante, visitante]
+ * @property {number} [att]     público
+ * @property {number} [final]
  *
  * @typedef {object} CalDate
  * @property {string} t         L (campeonato) | C (copa)
  * @property {number} [lr]      rodada do campeonato
+ * @property {number} [rr]      rodada dos estaduais (t = R)
+ * @property {number} [fin]     finais dos estaduais
  * @property {string} label
  * @property {Fixture[]} fx
  *
@@ -100,6 +108,25 @@
  * @property {any} [se]
  * @property {number} [wk]
  * @property {number} [t]
+ * @property {number} fans      humor da torcida 0–100
+ * @property {string} focus     foco do treino
+ * @property {{ck:number|null, fk:number|null, pk:number|null, mark:number}} setp cobradores e marcação individual
+ * @property {Record<string, {n:string, lvl:number}>} staff comissão técnica
+ * @property {any} [staffMk]
+ * @property {string[]} ach     conquistas desta carreira
+ * @property {any[]} papers     edições do Diário da Prancheta
+ * @property {Record<string, any>} awards prêmios por temporada
+ * @property {any[]} legends    Hall da Fama
+ * @property {any[]} euSold     vendas para a Europa
+ * @property {number} nt        técnico da Seleção (0/1)
+ * @property {{w:number, d:number, l:number, games:any[]}} ntRec
+ * @property {any} [ntPending]
+ * @property {number} [ntOffer]
+ * @property {number} [ntClear]
+ * @property {{derbyL:number, unbeaten:number, z4at30:number}} stats
+ * @property {any} copinha
+ * @property {any} regional
+ * @property {{id:string, end:number, done?:number}|null} [chal] desafio ativo
  */
 
 export {};

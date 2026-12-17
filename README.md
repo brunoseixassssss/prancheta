@@ -19,6 +19,13 @@ Roda 100% no navegador, sem servidor, e pode ser instalado no celular como app (
 - **Finanças e diretoria**: bilheteria (maior em clássicos e jogos continentais), TV, patrocínio, premiação por fase nas copas, teto salarial, objetivos por divisão e demissão com propostas de outros clubes.
 - **Várias temporadas**: evolução por atributo (mais rápida com treino intenso e empréstimo de jovens), declínio físico com a idade, aposentadorias, fim de contrato e jovens subindo da base.
 - **Editor**: edita clubes (nome, sigla, cores, reputação) e jogadores (atributos, posição, idade, potencial, clube) da carreira atual, e exporta tudo como base de dados.
+- **O futebol brasileiro de verdade**: estaduais e regionais no começo do ano (Paulistão, Carioca, Mineiro, Gaúcho, Copa Sul, Copa do Nordeste e Copa Verde, completados com clubes do interior), Copinha revelando joias do Sub-20, Datas FIFA que tiram convocados dos clubes e convite para comandar a Seleção.
+- **Europa**: propostas milionárias por jovens destaques, com o dilema entre o caixa, o elenco e a torcida. Os rivais também perdem craques para o exterior.
+- **Torcida como personagem**: humor de 0 a 100 que muda com resultados, clássicos, títulos e vendas; mexe no público, no patrocínio, no mando de campo e na paciência da diretoria.
+- **Dia de jogo**: túnel com as escalações em cartas e o duelo da partida, noite com refletores, chuva que muda o jogo, público no estádio, VAR (gol anulado e pênalti revisado), linha de pressão ao vivo, replay dos gols, som de estádio sintetizado, narração falada e modo rádio.
+- **Comissão técnica e treino**: auxiliar, preparador físico e analista de desempenho com níveis, relatório do adversário, foco de treino semanal, cobradores de bola parada e marcação individual.
+- **Memória da carreira**: Diário da Prancheta a cada rodada, prêmios de fim de temporada (craque, revelação, artilheiro e seleção), histórico por jogador, Hall da Fama do clube, 16 conquistas e 6 desafios prontos.
+- **Identidade visual**: escudos e uniformes gerados para cada clube, com estrelas pelos títulos conquistados na carreira e uniforme reserva quando as cores se confundem; radar de atributos e comparação de jogadores.
 - **Bases de dados trocáveis**: Brasileirão 2027 (elencos reais), liga fictícia gerada ou um arquivo `.json` seu.
 
 ## Como rodar
@@ -35,7 +42,7 @@ npm run check      # ESLint + checagem de tipos + testes
 
 ## Testes e qualidade
 
-- `npm test`: testes automatizados com o executor nativo do Node (`node:test`), sem dependências. Eles simulam temporadas inteiras e conferem o calendário (ninguém joga duas vezes na mesma data), as tabelas (pontos somam certo, 38 jogos por clube), a média de gols, os campeões das copas, o acesso e o rebaixamento, a geração de atributos, a escalação e as regras de mercado (janela, multa rescisória, empréstimo).
+- `npm test`: testes automatizados com o executor nativo do Node (`node:test`), sem dependências. Eles simulam temporadas inteiras e conferem o calendário (ninguém joga duas vezes na mesma data), as tabelas (pontos somam certo, 38 jogos por clube), a média de gols, os campeões das copas, o acesso e o rebaixamento, os estaduais, a Copinha, a Data FIFA, as vendas para a Europa, a migração de saves antigos, a reprodutibilidade com semente fixa, a geração de atributos, a escalação e as regras de mercado (janela, multa rescisória, empréstimo).
 - `npm run typecheck`: o TypeScript confere os tipos do código JavaScript através de anotações JSDoc (os tipos principais estão em `src/core/types.js`).
 - `npm run lint`: ESLint.
 

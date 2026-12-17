@@ -1,6 +1,6 @@
 // Calendário da temporada e competições: Séries A e B, Copa do Brasil, Libertadores e Sul-Americana.
 import { G, msg, addResult, sortRows } from './state.js';
-import { CDB_AFTER, CONT_AFTER, CDB_STAGES, CONT_STAGES, COMP, PRIZE, ROUNDS } from './constants.js';
+import { CDB_AFTER, CONT_AFTER, CDB_STAGES, CONT_STAGES, COMP, PRIZE, ROUNDS, REGIONS, REGIONAL_ROUNDS, CITY_UF } from './constants.js';
 import { rnd, money } from './util.js';
 import { bestXI } from './players.js';
 import { shootout } from './engine.js';
@@ -39,7 +39,7 @@ const LETTERS = 'ABCDEFGH';
 export function buildSeason() {
   const A = roundRobin(teamsIn('A')), B = roundRobin(teamsIn('B'));
   /** @type {import('./types.js').CalDate[]} */
-  const cal = [];
+  const cal = regionalDates();
   for (let lr = 0; lr < ROUNDS; lr++) {
     cal.push({ t: 'L', lr, label: `${lr + 1}ª rodada`, fx: [...A[lr].map((f) => ({ ...f, comp: 'A' })), ...B[lr].map((f) => ({ ...f, comp: 'B' }))] });
     const n = lr + 1;
@@ -235,3 +235,77 @@ export function nextQualifiers(tbA) {
   const sul = order.filter((i) => !lib.includes(i)).slice(0, 6);
   return { lib, sul };
 }
+
+/* ---------- estaduais e regionais ---------- */
+
+/** Clubes de cada competição regional (Séries A e B do estado + clubes do interior). */
+export function regionalParticipants() {
+  return REGIONS.map((r) => {
+    const real = G.teams.map((t, i) => i).filter((i) => (G.teams[i].div === 'A' || G.teams[i].div === 'B') && r.uf.includes(/** @type {any} */ (CITY_UF)[G.teams[i].c]));
+    const top = byRep(real).slice(0, r.max);
+    const fill = G.teams.map((t, i) => i).filter((i) => G.teams[i].div === 'E' && /** @type {any} */ (G.teams[i]).reg === r.k);
+    let ids = [...top];
+    for (const f of fill) if (ids.length < r.min || ids.length % 2) ids.push(f);
+    if (ids.length % 2) ids = ids.slice(0, -1);
+    return { k: r.k, n: r.n, teams: ids, champ: -1 };
+  }).filter((c) => c.teams.length >= 4 && c.teams.some((i) => G.teams[i].div !== 'E'));
+}
+
+/** Datas do início da temporada: turno único + final. */
+function regionalDates() {
+  const comps = regionalParticipants();
+  G.regional = { comps };
+  /** @type {any[]} */
+  const dates = Array.from({ length: REGIONAL_ROUNDS }, (_, i) => ({ t: 'R', rr: i, label: `Estaduais e regionais · ${i + 1}ª rodada`, fx: [] }));
+  for (const c of comps) {
+    const rounds = roundRobin(c.teams).slice(0, c.teams.length - 1);
+    rounds.forEach((rd, i) => { if (i < REGIONAL_ROUNDS) rd.forEach((f) => dates[i].fx.push({ ...f, comp: c.k })); });
+  }
+  dates.push({ t: 'R', fin: 1, label: 'Estaduais e regionais · finais', fx: [] });
+  return dates;
+}
+
+/** Classificação de uma competição regional. @param {string} k */
+export function regionalTable(k) {
+  const c = G.regional && G.regional.comps.find((/** @type {any} */ x) => x.k === k);
+  if (!c) return [];
+  /** @type {Record<number, any>} */
+  const rows = {};
+  c.teams.forEach((/** @type {number} */ i) => (rows[i] = { i, P: 0, J: 0, V: 0, E: 0, D: 0, GP: 0, GC: 0, SG: 0, f: [] }));
+  G.cal.forEach((/** @type {any} */ d) => {
+    if (d.t !== 'R' || d.fin) return;
+    d.fx.forEach((/** @type {any} */ f) => { if (f.comp === k && f.done && rows[f.h] && rows[f.a]) addResult(rows[f.h], rows[f.a], f.hg, f.ag); });
+  });
+  return sortRows(Object.values(rows));
+}
+
+/**
+ * Depois de cada data regional: monta as finais e, depois delas, define os campeões.
+ * Devolve a lista de campeões quando a final acontece. @param {any} c
+ */
+export function afterRegionalDate(c) {
+  if (c.rr === REGIONAL_ROUNDS - 1) {
+    const fin = /** @type {any} */ (G.cal.find((/** @type {any} */ d) => d.t === 'R' && d.fin));
+    for (const comp of G.regional.comps) {
+      const tb = regionalTable(comp.k);
+      if (tb.length >= 2) fin.fx.push({ h: tb[0].i, a: tb[1].i, comp: comp.k, final: 1 });
+    }
+    return [];
+  }
+  if (!c.fin) return [];
+  const champs = [];
+  for (const f of c.fx) {
+    const comp = G.regional.comps.find((/** @type {any} */ x) => x.k === f.comp);
+    let w = f.hg > f.ag ? f.h : f.a;
+    if (f.hg === f.ag) {
+      /** @param {number} tid */
+      const side = (tid) => ({ xi: G.teams[tid].xi || bestXI(tid), start: [] });
+      f.pen = shootout(/** @type {any} */ (side(f.h)), /** @type {any} */ (side(f.a)));
+      w = f.pen[0] > f.pen[1] ? f.h : f.a;
+    }
+    comp.champ = w;
+    champs.push({ k: comp.k, n: comp.n, w, l: w === f.h ? f.a : f.h, pen: f.pen });
+  }
+  return champs;
+}
+

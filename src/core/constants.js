@@ -109,6 +109,7 @@ export const PERS = {
 /* ---------- competições ---------- */
 export const COMP = {
   A: 'Série A', B: 'Série B', cdb: 'Copa do Brasil', lib: 'Libertadores', sul: 'Sul-Americana',
+  sp: 'Paulistão', rj: 'Carioca', mg: 'Mineiro', rs: 'Gaúcho', ne: 'Copa do Nordeste', cov: 'Copa Verde', csul: 'Copa Sul', est: 'Estaduais', nt: 'Seleção',
 };
 // Datas de meio de semana: depois de quantas rodadas do campeonato cada jogo acontece.
 export const CDB_AFTER = [3, 5, 9, 11, 16, 18, 24, 26, 31, 33];          // 5 fases de ida e volta
@@ -127,3 +128,74 @@ export const FIRST = ['Lucas', 'Gabriel', 'Matheus', 'Pedro', 'Rafael', 'Felipe'
 export const LAST = ['Silva', 'Santos', 'Oliveira', 'Souza', 'Lima', 'Pereira', 'Costa', 'Ferreira', 'Almeida', 'Ribeiro', 'Carvalho', 'Gomes', 'Martins', 'Araújo', 'Rocha', 'Barbosa', 'Moura', 'Cardoso', 'Teixeira', 'Nunes', 'Mendes', 'Freitas', 'Batista', 'Vieira', 'Dias', 'Moreira', 'Campos', 'Cunha', 'Pinto', 'Ramos', 'Reis', 'Farias', 'Monteiro', 'Andrade', 'Xavier', 'Brito', 'Sampaio', 'Queiroz', 'Macedo', 'Siqueira', 'Tavares', 'Prado', 'Valente', 'Bastos', 'Leite', 'Paiva', 'Assis', 'Matos', 'Fontes', 'Correia', 'Galvão', 'Peixoto', 'Bezerra', 'Coelho', 'Aragão'];
 export const FIRST_ES = ['Juan', 'Matías', 'Santiago', 'Nicolás', 'Facundo', 'Agustín', 'Lucas', 'Joaquín', 'Franco', 'Tomás', 'Diego', 'Sebastián', 'Gonzalo', 'Federico', 'Ignacio', 'Rodrigo', 'Martín', 'Lautaro', 'Ezequiel', 'Brian', 'Cristian', 'Andrés', 'Felipe', 'Camilo', 'Jhon', 'Kevin', 'Luis', 'Carlos', 'Jorge', 'Miguel', 'Alexis', 'Bryan', 'Jefferson', 'Yeferson', 'Renato', 'Paolo', 'Héctor', 'Óscar', 'Raúl', 'Emiliano'];
 export const LAST_ES = ['González', 'Rodríguez', 'Fernández', 'López', 'Martínez', 'Pérez', 'García', 'Sánchez', 'Romero', 'Díaz', 'Álvarez', 'Torres', 'Ruiz', 'Ramírez', 'Flores', 'Benítez', 'Acosta', 'Medina', 'Herrera', 'Suárez', 'Aguirre', 'Giménez', 'Molina', 'Castro', 'Ortiz', 'Silva', 'Rojas', 'Núñez', 'Morales', 'Vargas', 'Cabrera', 'Ríos', 'Sosa', 'Cáceres', 'Paredes', 'Quintero', 'Mosquera', 'Valencia', 'Cuero', 'Vera'];
+
+/* ---------- estaduais e regionais ---------- */
+export const CITY_UF = {
+  'São Paulo': 'SP', Santos: 'SP', 'Bragança Paulista': 'SP', Mirassol: 'SP', 'Novo Horizonte': 'SP', Araraquara: 'SP', Limeira: 'SP',
+  'São Bernardo do Campo': 'SP', 'Ribeirão Preto': 'SP', Campinas: 'SP', 'São José dos Campos': 'SP', 'Rio de Janeiro': 'RJ',
+  'Belo Horizonte': 'MG', 'São João del-Rei': 'MG', 'Juiz de Fora': 'MG', 'Porto Alegre': 'RS', 'Caxias do Sul': 'RS',
+  Curitiba: 'PR', 'Ponta Grossa': 'PR', Maringá: 'PR', Chapecó: 'SC', Criciúma: 'SC', Florianópolis: 'SC', Salvador: 'BA',
+  Recife: 'PE', Fortaleza: 'CE', Maceió: 'AL', Natal: 'RN', 'Campina Grande': 'PB', Goiânia: 'GO', Cuiabá: 'MT', Belém: 'PA', Brasília: 'DF',
+};
+// Competições do início da temporada: quais estados entram, mínimo de clubes (completado com clubes do interior) e máximo.
+export const REGIONS = [
+  { k: 'sp', n: 'Paulistão', uf: ['SP'], min: 6, max: 8, city: 'São Paulo' },
+  { k: 'rj', n: 'Campeonato Carioca', uf: ['RJ'], min: 6, max: 8, city: 'Rio de Janeiro' },
+  { k: 'mg', n: 'Campeonato Mineiro', uf: ['MG'], min: 6, max: 8, city: 'Belo Horizonte' },
+  { k: 'rs', n: 'Campeonato Gaúcho', uf: ['RS'], min: 6, max: 8, city: 'Porto Alegre' },
+  { k: 'csul', n: 'Copa Sul', uf: ['PR', 'SC'], min: 6, max: 8, city: 'Curitiba' },
+  { k: 'ne', n: 'Copa do Nordeste', uf: ['BA', 'PE', 'CE', 'AL', 'RN', 'PB'], min: 6, max: 8, city: 'Salvador' },
+  { k: 'cov', n: 'Copa Verde', uf: ['GO', 'MT', 'PA', 'DF'], min: 6, max: 8, city: 'Goiânia' },
+];
+export const REGIONAL_ROUNDS = 7;
+// Clubes do interior (fictícios) que completam os regionais
+export const INTERIOR = ['Esporte Clube Serra Clara', 'Atlético Vila Serena', 'União Pedra Alta', 'Operário Lagoa Dourada', 'Comercial Bela Aurora', 'Ferroviário Morro Verde', 'América Arraial Velho', 'Associação Cachoeira Alta', 'Grêmio Campo Sereno', 'Nacional Porto das Garças', 'Esporte Clube Barra do Vento', 'Atlético Várzea Bonita'];
+
+/* ---------- comissão técnica e foco de treino ---------- */
+export const STAFF = {
+  aux: { n: 'Auxiliar técnico', d: 'Organiza o time: melhora um pouco a força em campo.' },
+  fis: { n: 'Preparador físico', d: 'Recupera mais a condição física entre os jogos e reduz lesões.' },
+  ana: { n: 'Analista de desempenho', d: 'Relatórios mais precisos do adversário e olheiros mais rápidos.' },
+};
+export const staffWage = (/** @type {number} */ lvl) => 4000 * lvl * lvl;
+export const FOCUS = {
+  eq: { n: 'Equilibrado', a: [] },
+  fin: { n: 'Finalização', a: ['fin', 'cab', 'dri'] },
+  fis: { n: 'Físico', a: ['vel', 'res', 'for'] },
+  bp: { n: 'Bola parada', a: ['cru', 'cab', 'fin'] },
+  def: { n: 'Defensivo', a: ['mar', 'des', 'pos'] },
+  tat: { n: 'Tático', a: ['vis', 'dec', 'pas'] },
+};
+
+/* ---------- Europa e seleções ---------- */
+export const EURO = ['Benfica', 'Porto', 'Sporting', 'Real Madrid', 'Barcelona', 'Atlético de Madrid', 'Manchester City', 'Arsenal', 'Chelsea', 'Liverpool', 'Paris Saint-Germain', 'Juventus', 'Milan', 'Inter de Milão', 'Bayern de Munique', 'Borussia Dortmund', 'Ajax', 'PSV', 'Lyon', 'Monaco', 'Zenit', 'Al-Hilal'];
+export const NATIONS = [['Argentina', 86], ['França', 87], ['Espanha', 87], ['Inglaterra', 85], ['Portugal', 84], ['Alemanha', 84], ['Uruguai', 80], ['Colômbia', 80], ['Itália', 82], ['Holanda', 82], ['Equador', 76], ['Paraguai', 75], ['Chile', 74], ['Peru', 72], ['Japão', 78], ['Marrocos', 79], ['México', 76], ['Estados Unidos', 76], ['Bolívia', 66], ['Venezuela', 70]];
+export const FIFA_AFTER = [9, 21, 31];
+
+/* ---------- conquistas e desafios ---------- */
+export const ACH = {
+  estreia: 'Primeira vitória',
+  classico: 'Vencer um clássico',
+  goleada: 'Vencer por 5 gols de diferença',
+  virada: 'Vencer de virada',
+  regional: 'Ganhar um estadual ou regional',
+  cdb: 'Campeão da Copa do Brasil',
+  lib: 'Campeão da Libertadores',
+  sul: 'Campeão da Sul-Americana',
+  serieA: 'Campeão brasileiro',
+  acesso: 'Subir da Série B',
+  europa: 'Vender um jogador à Europa por R$ 50 mi ou mais',
+  copinha: 'Ganhar a Copinha',
+  selecao: 'Assumir a Seleção Brasileira',
+  invicto: 'Terminar o Brasileirão sem derrotas',
+  triplice: 'Série A, Copa do Brasil e Libertadores na mesma temporada',
+  fenix: 'Escapar do rebaixamento estando no Z4 depois da 30ª rodada',
+};
+export const CHALLENGES = [
+  { id: 'salvacao', club: 'Vila Nova', t: 'Missão salvação', d: 'Assuma o Vila Nova, o elenco mais modesto da Série A, com pouco dinheiro, e termine fora do Z4.', seasons: 1, cash: 1500000 },
+  { id: 'interior', club: 'Novorizontino', t: 'Do interior à América', d: 'Leve o Novorizontino ao top 6 da Série A, a zona da Libertadores, em até 3 temporadas.', seasons: 3 },
+  { id: 'reconstrucao', club: 'Botafogo', t: 'Reconstrução', d: 'O Botafogo caiu e está endividado. Volte à Série A logo na primeira temporada.', seasons: 1, cash: -15000000 },
+  { id: 'triplice', club: 'Flamengo', t: 'Tríplice coroa', d: 'Vença Série A, Copa do Brasil e Libertadores na mesma temporada, em até 3 temporadas.', seasons: 3 },
+  { id: 'bavi', club: 'Bahia', t: 'Dono do Ba-Vi', d: 'Não perca nenhum clássico contra o Vitória na temporada e termine no top 6.', seasons: 1 },
+  { id: 'joia', club: 'Athletic-MG', t: 'Fábrica de joias', d: 'Venda um jogador para a Europa por R$ 30 mi ou mais em até 2 temporadas.', seasons: 2 },
+];

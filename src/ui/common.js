@@ -8,6 +8,8 @@ import { vHome, vSquad, vTactics, vTable, vFixtures, vMarket, vInbox, vClub } fr
 import { vCups } from './cups.js';
 import { vEditor } from './editor.js';
 import { vMatch } from './match.js';
+import { vPaper, vCareer } from './extra.js';
+import { crest } from './crest.js';
 
 /** Estado só da tela (não vai para o save). */
 export const U = {
@@ -23,14 +25,13 @@ export const U = {
   mSel: /** @type {number|null} */ (null),
   edTeam: /** @type {number|null} */ (null),
   show2d: true,
+  paper: /** @type {number|null} */ (null),
+  regTab: /** @type {string|null} */ (null),
 };
 
 /* ---------- componentes ---------- */
 /** @param {any} t @param {number} [sz] */
-export function badgeT(t, sz = 36) {
-  if (!t) return '';
-  return `<svg class="bdg" width="${sz}" height="${Math.round(sz * 1.15)}" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 L38 7 V22 C38 34 29 41 20 45 C11 41 2 34 2 22 V7 Z" fill="${esc(t.c1)}" stroke="${esc(t.c2)}" stroke-width="2.5"/><path d="M3 25 H37 V29 H3Z" fill="${esc(t.c2)}" opacity=".85"/><text x="20" y="19" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="11" fill="${esc(t.c2)}">${esc(t.s)}</text></svg>`;
-}
+export const badgeT = (t, sz = 36) => crest(t, sz);
 /** @param {number} tid @param {number} [sz] */
 export const badge = (tid, sz) => badgeT(G.teams[tid], sz);
 /** @param {number} tid */
@@ -54,6 +55,7 @@ export const moodTxt = (m) => (m >= 75 ? 'Ótima' : m >= 60 ? 'Boa' : m >= 45 ? 
 export function stat(p) {
   if (p.inj) return `<span class="tag">Lesão ${p.inj}r</span>`;
   if (p.sus) return '<span class="tag" style="background:#b8860b">Suspenso</span>';
+  if (p.nt) return '<span class="tag" style="background:#0b7a3e">Seleção</span>';
   if (p.loan && p.loan.from !== G.my) return '<span class="tag" style="background:#6d4c41">Emprestado</span>';
   if (p.lst) return '<span class="tag" style="background:#1f6fb2">À venda</span>';
   return '';
@@ -80,16 +82,19 @@ $('#modal').addEventListener('click', (e) => { if (/** @type {HTMLElement} */ (e
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modal').hidden && !locked) closeModal(); });
 
 /* ---------- casca e navegação ---------- */
-const NAV = [['home', 'Início'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['table', 'Tabelas'], ['cups', 'Copas'], ['fixtures', 'Jogos'], ['market', 'Mercado'], ['inbox', 'Mensagens'], ['club', 'Clube'], ['editor', 'Editor']];
+const NAV = [['home', 'Início'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['table', 'Tabelas'], ['cups', 'Copas'], ['fixtures', 'Jogos'], ['market', 'Mercado'], ['inbox', 'Mensagens'], ['paper', 'Jornal'], ['career', 'Carreira'], ['club', 'Clube'], ['editor', 'Editor']];
 
 export function shell() {
   const t = G.teams[G.my];
   const live = !!U.LM;
   $('#club').innerHTML = `${badge(G.my, 30)}<span>${esc(t.n)}</span>`;
-  $('#hinfo').innerHTML = `<span>Temporada<b>${G.season}</b></span><span>Rodada<b>${Math.min(G.lp + 1, ROUNDS)}/${ROUNDS}</b></span><span>Caixa<b>${money(G.cash)}</b></span>`;
+  const cd = /** @type {any} */ (G.cal[G.d]);
+  const rd = cd && cd.t === 'R' ? '<span>Pré-temporada<b>Estaduais</b></span>' : `<span>Rodada<b>${Math.min(G.lp + 1, ROUNDS)}/${ROUNDS}</b></span>`;
+  $('#hinfo').innerHTML = `<span>Temporada<b>${G.season}</b></span>${rd}<span>Torcida<b>${Math.round(G.fans)}%</b></span><span>Caixa<b>${money(G.cash)}</b></span>`;
   const unread = G.inbox.filter((m) => !m.rd).length;
+  const unreadP = G.papers.filter((x) => !x.rd).length;
   $('#nav').hidden = false;
-  $('#nav').innerHTML = NAV.map(([k, l]) => `<button data-v="${k}" class="${U.view === k ? 'on' : ''}" ${live ? 'disabled' : ''}>${l}${k === 'inbox' && unread ? `<span class="dot">${unread}</span>` : ''}</button>`).join('');
+  $('#nav').innerHTML = NAV.map(([k, l]) => `<button data-v="${k}" class="${U.view === k ? 'on' : ''}" ${live ? 'disabled' : ''}>${l}${k === 'inbox' && unread ? `<span class="dot">${unread}</span>` : ''}${k === 'paper' && unreadP ? `<span class="dot">${unreadP}</span>` : ''}</button>`).join('');
   $$('[data-v]').forEach((b) => (/** @type {HTMLElement} */ (b).onclick = () => go(/** @type {string} */ (/** @type {HTMLElement} */ (b).dataset.v))));
 }
 
@@ -101,7 +106,7 @@ export function go(v) {
   window.scrollTo(0, 0);
 }
 
-const VIEWS = { home: vHome, squad: vSquad, tactics: vTactics, table: vTable, cups: vCups, fixtures: vFixtures, market: vMarket, inbox: vInbox, club: vClub, editor: vEditor, match: vMatch };
+const VIEWS = { home: vHome, squad: vSquad, tactics: vTactics, table: vTable, cups: vCups, fixtures: vFixtures, market: vMarket, inbox: vInbox, paper: vPaper, career: vCareer, club: vClub, editor: vEditor, match: vMatch };
 
 export function render() {
   if (!G) { renderStart(); return; }

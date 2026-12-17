@@ -14,7 +14,7 @@ export const P = (id) => G.pl[id];
 /** @param {number} tid @returns {Player[]} */
 export const squad = (tid) => Object.values(G.pl).filter((p) => p.t === tid);
 /** @param {Player|undefined|null} p */
-export const avail = (p) => !!p && !p.inj && !p.sus;
+export const avail = (p) => !!p && !p.inj && !p.sus && !p.nt;
 export const wageBill = () => squad(G.my).reduce((s, p) => s + p.w, 0);
 export const myDiv = () => G.teams[G.my].div;
 

@@ -6,7 +6,18 @@ export const $$ = (s) => document.querySelectorAll(s);
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const rnd = Math.random;
+// Gerador aleatório com semente (mulberry32): com a mesma semente, o jogo se repete igual.
+let seed = (Date.now() ^ 0x9e3779b9) >>> 0;
+/** @param {number} s */
+export function setSeed(s) { seed = s >>> 0; }
+export const getSeed = () => seed;
+export function rnd() {
+  seed = (seed + 0x6d2b79f5) >>> 0;
+  let t = seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 export const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const pick = (a) => a[Math.floor(rnd() * a.length)];

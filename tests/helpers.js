@@ -2,6 +2,10 @@
 import fs from 'node:fs';
 import { prepareDataset } from '../src/core/datasets.js';
 import { newGame } from '../src/core/career.js';
+import { setSeed } from '../src/core/util.js';
+
+// semente fixa: os testes ficam reproduzíveis
+setSeed(1234);
 
 export function loadBrasil() {
   const raw = JSON.parse(fs.readFileSync(new URL('../public/data/brasil-2027.json', import.meta.url), 'utf8'));

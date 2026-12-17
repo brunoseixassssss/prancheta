@@ -4,6 +4,8 @@ import { $, $$, esc } from '../core/util.js';
 import { loadLocal, valid, parseSave, save, hasOldSave } from '../core/save.js';
 import { fictionalDataset, loadBundled, prepareDataset } from '../core/datasets.js';
 import { newGame } from '../core/career.js';
+import { CHALLENGES } from '../core/constants.js';
+import { doneChallenges } from '../core/awards.js';
 import { U, badgeT, render } from './common.js';
 import { showFired } from './season.js';
 
@@ -42,7 +44,7 @@ export function renderStart() {
     ? `<div class="card" style="margin-top:16px"><h3>Continuar carreira</h3><p class="mut">${esc(sv.mgr)} · ${esc(sv.teams[sv.my].n)} · temporada ${sv.season}, rodada ${sv.lp + 1}</p><button class="pri" id="cont">Continuar</button></div>`
     : hasOldSave() ? '<div class="card" style="margin-top:16px"><p style="margin:0">A carreira salva é de uma versão anterior do jogo, que não tinha atributos, Série B nem copas, e não é compatível com esta. Comece uma carreira nova abaixo.</p></div>' : '';
 
-  let clubs = '';
+  let clubs;
   if (!ds) clubs = `<p class="mut">${S.ds === 'real' ? 'Carregando a base de dados…' : 'Escolha um arquivo .json para ver os clubes.'}</p>`;
   else {
     const off = S.div === 0 ? 0 : ds.divisions[0].clubs.length;
@@ -69,6 +71,7 @@ export function renderStart() {
    <p class="mut" style="margin:10px 0 0;font-size:14px" id="dsinfo">${ds && ds.source ? esc(ds.source) : ''} Mais estrelas = elenco mais forte e cobrança maior da diretoria. Escudos ilustrativos.</p>
    ${clubs}
    <div class="row" style="margin-top:16px"><button class="pri" id="go" ${ds ? '' : 'disabled'}>Assinar contrato</button>${sv ? '<span class="mut">Começar uma nova carreira substitui o save atual.</span>' : ''}</div></div>
+  ${chalHTML(ds)}
   <div class="card" style="margin-top:16px"><h3>Trazer um save</h3><p class="mut" style="margin-top:0">Arquivo exportado pela aba Clube.</p>
    <div class="row"><input type="file" id="svf" accept=".json,application/json" aria-label="Arquivo de save"></div><div id="svx"></div></div>`;
 
@@ -92,6 +95,15 @@ export function renderStart() {
     $('#view').innerHTML = '<p class="mut">Montando o calendário e sorteando as copas…</p>';
     setTimeout(() => { newGame(name, /** @type {number} */ (S.pick), structuredClone(d)); U.view = 'home'; render(); }, 20);
   };
+  $$('[data-chal]').forEach((b) => (/** @type {HTMLElement} */ (b).onclick = () => {
+    const d = dataset();
+    const ch = CHALLENGES.find((c) => c.id === /** @type {HTMLElement} */ (b).dataset.chal);
+    const idx = d && ch ? clubIndex(d, ch.club) : -1;
+    if (!d || !ch || idx < 0) return;
+    const name = /** @type {HTMLInputElement} */ ($('#mgr')).value.trim() || 'Professor';
+    $('#view').innerHTML = '<p class="mut">Preparando o desafio…</p>';
+    setTimeout(() => { newGame(name, idx, structuredClone(d), ch.id); U.view = 'home'; render(); }, 20);
+  }));
   const loadSave = (/** @type {any} */ o) => { setG(o); save(); U.view = 'home'; render(); if (G.fired) showFired(); };
   if (sv) /** @type {HTMLElement} */ ($('#cont')).onclick = () => loadSave(sv);
   const svf = /** @type {HTMLInputElement} */ ($('#svf'));
@@ -100,4 +112,26 @@ export function renderStart() {
     if (!f) return;
     try { loadSave(parseSave(await f.text())); } catch (e) { $('#svx').innerHTML = `<p>${/** @type {Error} */ (e).message === 'versão antiga' ? 'Esse save é de uma versão anterior do jogo e não é compatível.' : 'Esse arquivo não é um save válido.'}</p>`; }
   };
+}
+
+/** Índice do clube na lista combinada (Série A e depois Série B). @param {any} ds @param {string} name */
+function clubIndex(ds, name) {
+  let off = 0;
+  for (const dv of ds.divisions) {
+    const i = dv.clubs.findIndex((/** @type {any} */ c) => c.n === name);
+    if (i >= 0) return off + i;
+    off += dv.clubs.length;
+  }
+  return -1;
+}
+
+/** Cartões dos desafios (só com a base que tem os clubes). @param {any} ds */
+function chalHTML(ds) {
+  if (!ds) return '';
+  const list = CHALLENGES.filter((c) => clubIndex(ds, c.club) >= 0);
+  if (!list.length) return '';
+  const done = doneChallenges();
+  const all = ds.divisions.flatMap((/** @type {any} */ d) => d.clubs);
+  return `<div class="card" style="margin-top:16px"><h3>Desafios</h3><p class="mut" style="margin-top:0">Cenários prontos com objetivo e prazo. Use o nome de treinador acima.</p>
+  <div class="chals">${list.map((c) => `<div class="chal-card ${done.includes(c.id) ? 'done' : ''}">${badgeT(all.find((/** @type {any} */ x) => x.n === c.club), 40)}<div><b>${esc(c.t)}</b>${done.includes(c.id) ? ' <span class="tag" style="background:var(--win)">Cumprido</span>' : ''}<p>${esc(c.d)}</p><button data-chal="${c.id}">Aceitar desafio</button></div></div>`).join('')}</div></div>`;
 }

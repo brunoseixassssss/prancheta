@@ -2,7 +2,7 @@
 import { G, P, msg, myDiv } from './state.js';
 import { ROLES, PN } from './constants.js';
 import { money } from './util.js';
-import { value } from './players.js';
+import { value, bestXI, teamRoles, eff } from './players.js';
 /** @typedef {import('./types.js').Player} Player */
 
 export const SCOUT_SLOTS = [2, 3, 5];          // jogadores observados ao mesmo tempo, por nível do departamento
@@ -14,7 +14,7 @@ function baseKnow(p) {
   if (p.t === G.my) return 100;
   if (p.t < 0) return 20;
   const d = G.teams[p.t].div;
-  return d === myDiv() ? 40 : d === 'F' ? 10 : 25;
+  return d === myDiv() ? 40 : d === 'F' ? 10 : d === 'E' ? 30 : 25;
 }
 /** @param {Player} p */
 export const know = (p) => (p.t === G.my ? 100 : Math.max(G.known[p.id] || 0, baseKnow(p)));
@@ -62,7 +62,7 @@ export function toggleScout(id) {
 
 /** Avança as observações (uma vez por rodada do campeonato). */
 export function scoutTick() {
-  const gain = SCOUT_GAIN[G.scoutLvl];
+  const gain = Math.round(SCOUT_GAIN[G.scoutLvl] * (1 + 0.1 * ((G.staff && G.staff.ana.lvl) || 1) - 0.1));
   for (const id of [...G.scout]) {
     const p = P(id);
     if (!p || p.t === G.my) { G.scout = G.scout.filter((x) => x !== id); continue; }
@@ -103,3 +103,33 @@ export function recommend(pos) {
   msg(`Indicações: ${PN[pos]}`, 'Os olheiros recomendam: ' + list.map((p) => `${p.n} (${p.age} anos, ${p.t >= 0 ? G.teams[p.t].s : 'livre'}, cerca de ${money(value(p))})`).join('; ') + '. Procure os nomes no Mercado.');
 }
 
+
+/**
+ * Relatório do adversário feito pelo analista de desempenho.
+ * Quanto melhor o analista, mais itens e mais precisão.
+ * @param {number} tid
+ */
+export function oppReport(tid) {
+  const t = G.teams[tid];
+  const lvl = (G.staff && G.staff.ana.lvl) || 1;
+  const xi = /** @type {number[]} */ ((t.xi && t.xi.some((x) => x != null) ? t.xi : bestXI(tid)).filter((x) => x != null));
+  const roles = teamRoles(tid);
+  const ps = xi.map((id) => P(id)).filter(Boolean);
+  const threat = ps.slice().sort((a, b) => b.a.fin + b.a.dri + b.a.vel - (a.a.fin + a.a.dri + a.a.vel))[0];
+  const creator = ps.filter((p) => p !== threat).sort((a, b) => b.a.pas + b.a.vis - (a.a.pas + a.a.vis))[0];
+  /** @param {string[]} pos */
+  const sec = (pos) => { const l = ps.filter((p) => pos.includes(p.pos)); return l.length ? l.reduce((s, p) => s + p.ovr, 0) / l.length : 40; };
+  const sectors = [['defesa', sec(['ZAG', 'LAT'])], ['meio-campo', sec(['VOL', 'MEI'])], ['ataque', sec(['ATA'])]].sort((a, b) => /** @type {number} */ (a[1]) - /** @type {number} */ (b[1]));
+  const slow = ps.filter((p) => ['ZAG', 'LAT'].includes(p.pos)).sort((a, b) => a.a.vel - b.a.vel)[0];
+  const air = ps.filter((p) => p.pos !== 'GOL').sort((a, b) => b.a.cab - a.a.cab)[0];
+  const strength = ps.reduce((s, p, i) => s + eff(p, roles[i] || 'mat'), 0) / Math.max(1, ps.length);
+  const items = [
+    { t: 'Esquema provável', b: `${t.form}, mentalidade ${t.ment === 'of' ? 'ofensiva' : t.ment === 'def' ? 'defensiva' : 'equilibrada'}.` },
+    { t: 'Perigo número 1', b: threat ? `${threat.n} (${threat.pos}): ${threat.a.vel >= 75 ? 'muito rápido, ' : ''}finalização ${lvl >= 2 ? threat.a.fin : '~' + Math.round(threat.a.fin / 10) * 10}. Considere marcação individual.` : '—' },
+  ];
+  if (lvl >= 2 && creator) items.push({ t: 'Quem organiza', b: `${creator.n} distribui o jogo. Pressionar a saída dele atrapalha o time.` });
+  items.push({ t: 'Ponto fraco', b: `O setor mais frágil é ${sectors[0][0]}.` + (lvl >= 3 && slow ? ` ${slow.n} é lento: bolas em profundidade nas costas dele funcionam.` : '') });
+  if (lvl >= 3 && air) items.push({ t: 'Bola aérea', b: `${air.n} é o mais forte pelo alto (cabeceio ${air.a.cab}). Cuidado nos escanteios.` });
+  if (lvl >= 4) items.push({ t: 'Sugestão do analista', b: strength > 72 ? 'Time forte: jogue fechado e explore o contra-ataque.' : strength < 62 ? 'Adversário limitado: pressione desde o início.' : 'Jogo equilibrado: controle o meio-campo.' });
+  return { lvl, items, strength: Math.round(strength) };
+}

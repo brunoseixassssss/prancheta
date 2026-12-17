@@ -15,6 +15,7 @@ export function showSeasonEnd() {
   <div class="row" style="margin:10px 0">${badge(ch.A, 48)}<div><b class="num" style="font-size:26px">${esc(G.teams[ch.A].n)}</b><div class="mut">Campeão da Série A</div></div></div>
   <div class="kv"><div>Série B<b style="font-size:17px">${esc(G.teams[ch.B].n)}</b></div>${cups}</div>
   <div class="kv"><div>Sua posição<b>${s.pos}º (${COMP[/** @type {'A'|'B'} */ (s.div)]})</b></div><div>Premiação<b>${money(s.prize)}</b></div><div>Artilheiro<b style="font-size:17px">${esc(s.top)}</b></div></div>
+  ${s.awards ? `<div class="aws">${[['Craque', s.awards.craque], ['Revelação', s.awards.rev], ['Artilheiro', s.awards.art]].filter(([, x]) => x).map(([l, x]) => `<div class="aw"><span class="mut">${l}</span><b>${esc(x.n)}</b><small>${esc(x.t)} · nota ${x.r}</small></div>`).join('')}</div>` : ''}
   <p>${esc(s.verdict)}</p>
   <p class="mut" style="font-size:14px">Sobem para a Série A: ${s.up.map((/** @type {number} */ i) => esc(G.teams[i].n)).join(', ')}. Caem: ${s.down.map((/** @type {number} */ i) => esc(G.teams[i].n)).join(', ')}.</p>
   <div class="row"><button class="pri" id="nxs">${s.fired ? 'Ver propostas de outros clubes' : 'Começar a próxima temporada'}</button></div>`, { locked: true });

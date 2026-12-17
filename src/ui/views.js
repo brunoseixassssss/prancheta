@@ -13,6 +13,10 @@ import { save, exportSave, clearSave, download } from '../core/save.js';
 import { exportDataset } from '../core/datasets.js';
 import { U, badge, tname, formH, ovrB, ovrF, ovrCol, posB, fitB, moodTxt, stat, modal, closeModal, render, shell, go, compTag } from './common.js';
 import { startMatch } from './match.js';
+import { oppModal, ntModal, ntOfferModal, radar, compareModal, careerTable, staffCard, bindStaff, instrCard, bindInstr } from './extra.js';
+import { fansText, staffBill } from '../core/world.js';
+import { regionalTable } from '../core/competitions.js';
+import { challengeOf, challengeStatus } from '../core/awards.js';
 import { showSeasonEnd } from './season.js';
 
 /** @param {string} sel @param {(el:HTMLElement)=>void} fn */
@@ -47,7 +51,7 @@ export function vHome() {
     const opp = f.h === G.my ? f.a : f.h;
     const ot = G.teams[opp];
     const star = squad(opp).filter(avail).sort((a, b) => b.ovr - a.ovr)[0];
-    const otb = ot.div === 'F' ? null : table(ot.div);
+    const otb = ot.div === 'A' || ot.div === 'B' ? table(ot.div) : null;
     const orow = otb ? otb.find((r) => r.i === opp) : null;
     const agg = aggInfo(f, nd);
     const skip = nd - G.d;
@@ -55,7 +59,7 @@ export function vHome() {
     <div class="vs"><div>${badge(f.h, 64)}<div class="nm">${tname(f.h)}</div></div><div class="x">x</div><div>${badge(f.a, 64)}<div class="nm">${tname(f.a)}</div></div></div>
     <p style="margin:0;opacity:.9">${tname(opp)}${otb ? ` é o ${posOf(otb, opp)}º da ${COMP[/** @type {'A'|'B'} */ (ot.div)]}` : ` (${esc(ot.c)})`} e joga no ${esc(ot.form)}. Destaque: ${star ? `${esc(star.n)} (${star.pos}, ${ovrTxt(star)})` : '—'}.${agg ? ` Jogo de ida: ${G.teams[f.a].s} ${agg[1]} x ${agg[0]} ${G.teams[f.h].s}.` : ''}${G.teams[f.h].c === G.teams[f.a].c ? ' <b>É clássico!</b>' : ''}</p>
     ${skip ? `<p style="margin:0;font-size:14px;opacity:.85">Antes, ${skip === 1 ? 'há 1 data' : `há ${skip} datas`} de outras competições sem o seu time; serão simuladas.</p>` : ''}
-    <div class="row"><button class="pri" id="play" style="font-size:18px;padding:0 26px">Ir para o jogo</button><button id="sim">Simular jogo</button><button id="tac">Tática</button>${G.press.pre !== nd ? '<button id="press">Coletiva pré-jogo</button>' : ''}</div></section>`;
+    <div class="row"><button class="pri" id="play" style="font-size:18px;padding:0 26px">Ir para o jogo</button><button id="sim">Simular jogo</button><button id="tac">Tática</button><button id="rep">Relatório do adversário</button>${G.press.pre !== nd ? '<button id="press">Coletiva pré-jogo</button>' : ''}</div></section>`;
   } else next = '<section class="next"><b class="num" style="font-size:26px">Temporada encerrada</b><button class="pri" id="endS">Ver balanço da temporada</button></section>';
 
   /** @type {any[]} */
@@ -66,8 +70,21 @@ export function vHome() {
   const alive = aliveIn(G.my);
   const cupsLine = /** @type {('cdb'|'lib'|'sul')[]} */ (['cdb', 'lib', 'sul']).filter((k) => G.cups[k].teams.includes(G.my))
     .map((k) => `<div class="row" style="padding:4px 0">${compTag(k)}<span>${G.cups[k].champ === G.my ? '<b>Campeão!</b>' : alive.includes(k) ? 'Na disputa' : 'Eliminado'}</span></div>`).join('') || '<p class="mut" style="margin:0">Sem copas nesta temporada.</p>';
-  $('#view').innerHTML = `${next}
+  const paper = G.papers[0];
+  const ch = challengeOf();
+  const regC = G.regional ? G.regional.comps.find((/** @type {any} */ c) => c.teams.includes(G.my)) : null;
+  const inReg = regC && /** @type {any} */ (G.cal[G.d]) && G.cal.slice(G.d).some((/** @type {any} */ c) => c.t === 'R');
+  const alerts = [
+    G.ntOffer ? '<div class="alert"><b>A CBF quer você na Seleção.</b><button class="pri" id="ntoff">Responder</button></div>' : '',
+    G.ntPending ? `<div class="alert"><b>Data FIFA: convoque a Seleção para enfrentar a ${esc(G.ntPending.opp)}.</b><button class="pri" id="ntgo">Convocar</button></div>` : '',
+    G.offers.some((o) => o.eu) ? `<div class="alert eu"><b>Proposta da Europa: ${esc(G.offers.filter((o) => o.eu).map((o) => `${o.eu} quer ${P(o.pid)?.n} por ${money(o.amt)}`).join('; '))}.</b><button id="eugo">Decidir</button></div>` : '',
+  ].join('');
+  $('#view').innerHTML = `${alerts}${next}
   <div class="grid" style="margin-top:14px">
+   <div class="card"><h3>Torcida</h3><div class="fans"><div class="gauge" style="--v:${Math.round(G.fans)}"><span>${Math.round(G.fans)}</span></div><div><b>${fansText()}</b><p class="mut" style="margin:4px 0 0;font-size:14px">${G.fans >= 80 ? 'Estádio cheio e apoio total: o mando de campo pesa mais.' : G.fans >= 60 ? 'A torcida acredita no trabalho.' : G.fans >= 40 ? 'Desconfiada: vitórias em clássicos ajudam a reconquistar.' : 'A torcida protesta: o público cai, a pressão sobre a diretoria aumenta e o patrocínio sente.'}</p></div></div></div>
+   ${paper ? `<div class="card paper-mini" id="pmini" role="button" tabindex="0"><span class="mut" style="font-size:12px">Diário da Prancheta · ${paper.lp}ª rodada</span><h3 style="margin:4px 0 0;font-family:'Playfair Display',Georgia,serif">${esc(paper.head)}</h3><p class="mut" style="margin:4px 0 0;font-size:14px">${esc(paper.sub)}</p></div>` : ''}
+   ${inReg && regC ? `<div class="card"><h3>${esc(regC.n)}</h3><table class="tbl">${regionalTable(regC.k).map((r, k) => `<tr class="${r.i === G.my ? 'me' : ''}"><td style="color:${k < 2 ? 'var(--win)' : 'inherit'};font-weight:700">${k + 1}</td><td>${badge(r.i, 18)} ${tname(r.i)}</td><td>${r.J}</td><td><b>${r.P}</b></td></tr>`).join('')}</table><p class="mut" style="font-size:13px;margin:6px 0 0">Os dois primeiros fazem a final.</p></div>` : ''}
+   ${ch ? `<div class="card chal"><h3>Desafio: ${esc(ch.t)}</h3><p style="margin:0 0 6px">${esc(ch.d)}</p><span class="mut">${esc(challengeStatus())}</span></div>` : ''}
    <div class="card"><h3>Situação</h3><div class="kv" style="margin-top:0"><div>${COMP[/** @type {'A'|'B'} */ (div)]}<b>${pos}º</b></div><div>Pontos<b>${tb[pos - 1].P}</b></div><div>Caixa<b>${money(G.cash)}</b></div></div>
     <div class="mut" style="font-size:14px">Objetivo: ${tgtText()}</div><div class="row" style="margin-top:8px"><span style="font-weight:600">Confiança da diretoria</span><span class="num" style="font-size:20px">${G.conf}%</span></div><div class="bar" style="height:10px"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div></div>
    <div class="card"><h3>Classificação</h3><table class="tbl">${near.map((r) => `<tr class="${r.i === G.my ? 'me' : ''}"><td>${posOf(tb, r.i)}</td><td>${badge(r.i, 20)} ${tname(r.i)}</td><td class="num" style="text-align:right">${r.P}</td></tr>`).join('')}</table></div>
@@ -82,10 +99,15 @@ export function vHome() {
     btn('#play').onclick = () => startMatch();
     btn('#sim').onclick = () => startMatch(true);
     btn('#tac').onclick = () => go('tactics');
+    btn('#rep').onclick = () => oppModal(f.h === G.my ? f.a : f.h);
     if ($('#press')) btn('#press').onclick = () => pressModal(nd);
   } else btn('#endS').onclick = () => showSeasonEnd();
   btn('#ibx').onclick = () => go('inbox');
   btn('#cupsb').onclick = () => go('cups');
+  if ($('#pmini')) btn('#pmini').onclick = () => { U.paper = 0; go('paper'); };
+  if ($('#ntoff')) btn('#ntoff').onclick = ntOfferModal;
+  if ($('#ntgo')) btn('#ntgo').onclick = ntModal;
+  if ($('#eugo')) btn('#eugo').onclick = () => go('market');
 }
 
 /** @param {number} d */
@@ -146,11 +168,12 @@ function playerModal(id) {
   modal(`<div class="row">${p.t >= 0 ? badge(p.t, 40) : ''}<div style="flex:1"><h2 style="margin:0">${esc(p.n)}</h2><div class="mut">${PN[/** @type {keyof typeof PN} */ (p.pos)]} · ${p.age} anos · ${esc(club)}${p.nat && p.nat !== 'BRA' ? ' · ' + esc(p.nat) : ''}${mine || k >= 50 ? ' · ' + PERS[/** @type {keyof typeof PERS} */ (p.per)] : ''}</div></div>${mine ? ovrB(p.ovr) : ovrF(p)}</div>
   ${!mine && k < 100 ? `<p class="mut" style="font-size:13px;margin:8px 0 0">Conhecimento dos olheiros: ${k}%${G.scout.includes(p.id) ? ' (em observação)' : ''}.</p>` : ''}
   <div class="kv"><div>Potencial<b>${potTxt(p)}</b></div><div>Valor<b>${money(value(p))}</b></div><div>Salário<b>${money(p.w)}/sem</b></div><div>Contrato<b>${p.loan ? 'Empréstimo' : p.t >= 0 ? p.c + ' temp.' : 'Livre'}</b></div>${p.cl && (mine || k >= 50) ? `<div>Multa rescisória<b>${money(p.cl)}</b></div>` : ''}${mine ? `<div>Condição<b>${Math.round(p.fit)}%</b></div><div>Moral<b>${moodTxt(p.mor)}</b></div>` : ''}<div>Jogos · Gols<b>${p.ap} · ${p.g + (p.gc || 0)}</b></div><div>Nota média<b>${avgR(p)}</b></div></div>
-  ${attrsBlock(p)}
-  <p style="font-size:14px;margin:10px 0 0"><span class="mut">Funções:</span> ${roles}</p>
+  <div class="pm-attrs">${mine || k >= 75 ? `<div class="pm-radar">${radar(p)}</div>` : ''}${attrsBlock(p)}</div>
+  <p style="font-size:14px;margin:10px 0 0"><span class="mut">Funções:</span> ${roles}</p>${careerTable(p)}${p.mc && p.mc.ap ? `<p class="mut" style="font-size:13px;margin:6px 0 0">Pelo ${esc(G.teams[G.my].s)} na sua gestão: ${p.mc.ap} jogos, ${p.mc.g} gols.</p>` : ''}
   ${p.inj ? `<p>Lesionado: volta em ${p.inj} rodada(s).</p>` : ''}${p.sus ? '<p>Suspenso para o próximo jogo.</p>' : ''}${p.pr ? `<p>Promessa de minutos: titular em ${p.pr.s} de ${p.pr.n} jogos (precisa de 3 em 6).</p>` : ''}
-  <div id="pm-x"></div><div class="row" style="margin-top:10px">${acts}<button id="cls">Fechar</button></div>`);
+  <div id="pm-x"></div><div class="row" style="margin-top:10px">${acts}${mine || k >= 75 ? '<button id="cmpb">Comparar</button>' : ''}<button id="cls">Fechar</button></div>`);
   btn('#cls').onclick = closeModal;
+  if ($('#cmpb')) btn('#cmpb').onclick = () => compareModal(p);
   const x = $('#pm-x');
   if ($('#talk')) btn('#talk').onclick = () => {
     if (!canTalk(p)) { x.innerHTML = '<p>Você já conversou com ele nesta rodada.</p>'; return; }
@@ -240,6 +263,7 @@ export function vTactics() {
     <p class="mut" style="margin:12px 0 6px">Intensidade dos treinos</p><div class="seg">${Object.keys(TR).map((k) => `<button data-t="${k}" class="${G.train === k ? 'on' : ''}">${TR[/** @type {keyof typeof TR} */ (k)].n}</button>`).join('')}</div>
     <div class="kv"><div>Ataque<b>${s.a.toFixed(0)}</b></div><div>Meio-campo<b>${s.m.toFixed(0)}</b></div><div>Defesa<b>${s.d.toFixed(0)}</b></div></div>
     <p class="mut" style="font-size:14px;margin:0">Laterais ofensivos e pontas cruzam; armadores e volantes construtores criam pelo meio; pontas e meias atacantes driblam. Os cruzamentos procuram quem cabeceia bem, os passes procuram quem finaliza e corre. Ofensiva arrisca mais atrás; pressão alta ganha o meio, mas cansa.</p></div>
+   ${instrCard()}
    <div class="plist" style="margin-top:14px">${sq.map((p) => `<button data-p="${p.id}" class="${xi.includes(p.id) ? 'in' : ''} ${sel && sel.pid === p.id ? 'on' : ''}">${posB(p.pos)}<span class="nm">${esc(p.n)} ${stat(p)}</span>${ovrB(p.ovr)}${fitB(p.fit)}</button>`).join('')}</div>
   </div></div>`;
 
@@ -259,6 +283,7 @@ export function vTactics() {
   on('[data-m]', (b) => { t.ment = /** @type {string} */ (b.dataset.m); save(); vTactics(); });
   on('[data-t]', (b) => { G.train = /** @type {string} */ (b.dataset.t); save(); vTactics(); });
   btn('#auto').onclick = () => { t.xi = bestXI(G.my); U.tSel = null; save(); vTactics(); toast('Melhor time escalado para as funções escolhidas'); };
+  bindInstr(vTactics);
 }
 
 /* ---------- Tabelas ---------- */
@@ -317,7 +342,7 @@ export function vMarket() {
   const open = winOpen();
   $('#view').innerHTML = `<h2>Mercado</h2>
   <p style="margin-top:-6px"><span class="tag" style="background:${open ? 'var(--win)' : 'var(--draw)'}">Janela ${open ? 'aberta' : 'fechada'}</span> <span class="mut">${open ? (G.lp < 3 ? 'Fecha depois da 3ª rodada.' : 'Fecha depois da 22ª rodada.') : 'Abre entre a 18ª e a 22ª rodada. Jogadores livres podem ser contratados a qualquer momento.'} Caixa: ${money(G.cash)}.</span></p>
-  ${offs.length ? `<div class="card" style="margin-bottom:14px"><h3>Propostas recebidas</h3>${offs.map((o) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">${badge(o.from, 22)}<span style="flex:1 1 200px">${tname(o.from)} oferece <b>${money(o.amt)}</b> por ${esc(P(o.pid).n)}</span><button class="pri" data-acc="${o.id}">Aceitar</button><button data-rej="${o.id}">Recusar</button></div>`).join('')}</div>` : ''}
+  ${offs.length ? `<div class="card" style="margin-bottom:14px"><h3>Propostas recebidas</h3>${offs.map((o) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">${o.eu ? '<span class="tag" style="background:#1f3fb2">Europa</span>' : badge(o.from, 22)}<span style="flex:1 1 200px">${o.eu ? esc(o.eu) : tname(o.from)} oferece <b>${money(o.amt)}</b> por ${esc(P(o.pid).n)}</span><button class="pri" data-acc="${o.id}">Aceitar</button><button data-rej="${o.id}">Recusar</button></div>`).join('')}</div>` : ''}
   <div class="card" style="margin-bottom:14px"><h3>Olheiros</h3><p class="mut" style="margin-top:0">Observando ${G.scout.length} de ${scoutSlots()} jogadores${G.scout.length ? ': ' + G.scout.map((id) => esc(P(id)?.n || '')).join(', ') : ''}. Jogadores pouco observados aparecem com o geral em faixa.</p>
    <div class="row"><select id="rp" aria-label="Posição para indicações">${POS.map((p) => `<option value="${p}">${PN[/** @type {keyof typeof PN} */ (p)]}</option>`).join('')}</select><button id="rec">Pedir indicações</button></div></div>
   <div class="card"><div class="row">
@@ -367,14 +392,16 @@ export function vClub() {
   <div class="card"><h3>Finanças</h3><div class="kv" style="margin-top:0"><div>Caixa<b>${money(G.cash)}</b></div><div>Folha semanal<b>${money(wageBill())}</b></div><div>Teto salarial<b>${money(G.wcap)}</b></div><div>Reputação<b>${t.rep}</b></div></div>
    <p class="mut" style="font-size:14px;margin:0 0 6px">Receitas e despesas das últimas rodadas</p>
    ${fin.length ? fin.map((f) => `<div class="row" style="gap:6px;margin:4px 0;flex-wrap:nowrap"><span class="mut" style="width:32px;font-size:13px">R${f.lp}</span><div style="flex:1"><div class="bar"><i style="width:${(f.i / mx) * 100}%;background:var(--win)"></i></div><div class="bar" style="margin-top:2px"><i style="width:${(f.o / mx) * 100}%;background:var(--loss)"></i></div></div><span style="font-size:13px;width:74px;text-align:right">${money(f.i - f.o)}</span></div>`).join('') : '<p class="mut">Sem movimentação ainda.</p>'}
-   <p class="mut" style="font-size:13px">Verde: TV, patrocínio e bilheteria. Vermelho: salários. Premiações de copas e transferências entram direto no caixa.</p></div>
+   <p class="mut" style="font-size:13px">Comissão técnica: ${money(staffBill())}/sem. Verde: TV, patrocínio e bilheteria (dependem da torcida). Vermelho: salários. Premiações de copas e transferências entram direto no caixa.</p></div>
   <div class="card"><h3>Diretoria</h3><p style="margin-top:0">Objetivo: <b>${tgtText()}</b></p><div class="row"><span>Confiança</span><b class="num" style="font-size:22px">${G.conf}%</b></div><div class="bar" style="height:10px"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div>
    <h3 style="margin-top:18px">Departamento de olheiros</h3><p class="mut" style="margin-top:0">Nível ${lvl + 1} de 3: observa ${SCOUT_SLOTS[lvl]} jogadores por vez.</p>${nextCost ? `<button id="scup">Melhorar para o nível ${lvl + 2} (${money(nextCost)})</button>` : '<p class="mut">Departamento no nível máximo.</p>'}</div>
   <div class="card"><h3>Histórico</h3>${G.hist.length ? `<table class="tbl">${G.hist.map((h) => `<tr><td>${h.s}</td><td>${esc(G.teams[h.club]?.s || '')}</td><td>${h.pos}º ${COMP[/** @type {'A'|'B'} */ (h.div)] || ''}</td><td class="mut">${h.cups && h.cups.length ? 'Campeão: ' + esc(h.cups.join(', ')) : ''}</td></tr>`).join('')}</table>` : '<p class="mut">Primeira temporada no cargo.</p>'}
    ${G.news.length ? `<h3 style="margin-top:18px">Mercado da bola</h3><ul style="padding-left:18px;margin:0;font-size:14px">${G.news.slice(0, 8).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
+  ${staffCard()}
   <div class="card"><h3>Save e dados</h3><p style="margin-top:0" class="mut">O jogo salva sozinho neste navegador. Exporte o save para guardar uma cópia ou continuar em outro aparelho (a importação fica na tela inicial). A base de dados exportada serve para começar carreiras novas com os elencos e as notas atuais, inclusive o que você mudou no Editor.</p>
    <div class="row"><button id="exp">Exportar save</button><button id="expd">Exportar base de dados</button></div>
    <h3 style="margin-top:18px">Carreira</h3><p class="mut" style="margin-top:0">Técnico: ${esc(G.mgr)}</p><button id="new">Começar nova carreira</button><div id="newx"></div></div></div>`;
+  bindStaff();
   btn('#exp').onclick = () => { exportSave(); toast('Save exportado'); };
   btn('#expd').onclick = () => { download(exportDataset(), `prancheta-base-${G.season}.json`); toast('Base de dados exportada'); };
   if ($('#scup')) btn('#scup').onclick = () => {
