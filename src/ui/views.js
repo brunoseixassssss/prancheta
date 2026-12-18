@@ -89,7 +89,7 @@ export function vHome() {
   <div class="strip">
    <div>Posição na ${COMP[/** @type {'A'|'B'} */ (div)]}<b>${pos}<small>º</small></b><span>${tb[pos - 1].P} ${tb[pos - 1].P === 1 ? 'ponto' : 'pontos'}</span></div>
    <div>Diretoria<b>${G.conf}%</b><span>${esc(tgtText())}</span><div class="bar meter"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div></div>
-   <div>Torcida<b>${Math.round(G.fans)}%</b><span>${esc(fansText())}</span><div class="bar meter"><i style="width:${Math.round(G.fans)}%;background:var(--gramado-2)"></i></div></div>
+   <div>Torcida<b>${Math.round(G.fans)}%</b><span>${esc(fansText())}</span><div class="bar meter"><i style="width:${Math.round(G.fans)}%;background:var(--eletrico)"></i></div></div>
    <div>Caixa<b>${money(G.cash)}</b><span>Folha de ${money(wageBill())}/sem</span></div>
   </div>
   <div class="home"><div class="col">

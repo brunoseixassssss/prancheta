@@ -30,7 +30,7 @@ Roda 100% no navegador, sem servidor, e pode ser instalado no celular como app (
 
 ## Visual
 
-Identidade de "prancheta de vestiário": verde do gramado na estrutura, linhas de giz, amarelo canarinho para as ações e azul anil para informação. Tipografia com [Anton](https://fonts.google.com/specimen/Anton) (placares, números e títulos) e [DM Sans](https://fonts.google.com/specimen/DM+Sans) (textos), embutidas em `src/fonts` sob a licença SIL Open Font License, para o jogo funcionar offline. Tem tema claro e escuro, que seguem o sistema.
+Identidade "noite de estádio": azul-noite na estrutura, luz de refletor como desenho, ouro de taça para as ações e azul elétrico para informação. Tipografia em [DM Sans](https://fonts.google.com/specimen/DM+Sans), pesada e justa nos títulos e números, embutida em `src/fonts` sob a licença SIL Open Font License para o jogo funcionar offline. Tem tema claro e escuro, que seguem o sistema.
 
 ## Como rodar
 

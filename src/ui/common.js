@@ -112,9 +112,9 @@ export function shell() {
   const t = G.teams[G.my];
   const live = !!U.LM;
   const cd = /** @type {any} */ (G.cal[G.d]);
-  const phase = !cd ? 'Fim de temporada' : cd.t === 'R' ? 'Estaduais' : `Rodada ${Math.min(G.lp + 1, ROUNDS)} de ${ROUNDS}`;
+  const phase = !cd ? 'Encerrada' : cd.t === 'R' ? 'Estaduais' : `${Math.min(G.lp + 1, ROUNDS)}/${ROUNDS}`;
   $('#club').innerHTML = `${badge(G.my, 34)}<span class="cn"><b>${esc(t.n)}</b><small>${esc(G.mgr)}, ${G.season}</small></span>`;
-  $('#hinfo').innerHTML = `<span class="hide-m">Calendário<b>${phase.replace(' de ', '/')}</b></span><span class="hide-m">Torcida<b>${Math.round(G.fans)}%</b></span><span>Caixa<b>${money(G.cash)}</b></span><span class="hide-m">Diretoria<b>${G.conf}%</b></span>`;
+  $('#hinfo').innerHTML = `<span class="hide-m">Rodada<b>${phase}</b></span><span class="hide-m">Torcida<b>${Math.round(G.fans)}%</b></span><span>Caixa<b>${money(G.cash)}</b></span><span class="hide-m">Diretoria<b>${G.conf}%</b></span>`;
   const badgeOf = (/** @type {string} */ k) => {
     const n = k === 'inbox' ? G.inbox.filter((m) => !m.rd).length : k === 'paper' ? G.papers.filter((x) => !x.rd).length : 0;
     return n ? `<span class="dot">${n > 99 ? '99+' : n}</span>` : '';
