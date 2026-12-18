@@ -68,8 +68,9 @@ function drawPlayer(ctx, x, y, r, k, num, gk) {
   ctx.restore();
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.lineWidth = 2; ctx.strokeStyle = gk ? '#222' : k.c2; ctx.stroke();
-  ctx.fillStyle = gk ? '#222' : k.c2;
-  ctx.strokeStyle = gk ? '#f2c230' : k.c1; ctx.lineWidth = 2.5;
+  // número sempre legível: branco com contorno escuro (goleiro: escuro sobre amarelo)
+  ctx.fillStyle = gk ? '#222' : '#fff';
+  ctx.strokeStyle = gk ? '#f2c230' : '#0009'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
   ctx.strokeText(String(num), x, y + 1); ctx.fillText(String(num), x, y + 1);
 }
 
@@ -190,7 +191,7 @@ export class Pitch2D {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     const Y = (/** @type {number} */ y) => top + y * ph;
     const r = Math.max(7, W / 62);
-    ctx.font = `700 ${Math.round(r * 1.05)}px Barlow Condensed, sans-serif`;
+    ctx.font = `${Math.round(r * 1.05)}px Anton, Impact, sans-serif`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let near = null, nd = 1e9;
     for (const id in tg) {
@@ -206,7 +207,7 @@ export class Pitch2D {
       const p = this.pos[near];
       const pl = P(near);
       if (pl) {
-        ctx.font = `600 ${Math.round(r * 1.1)}px Barlow, sans-serif`;
+        ctx.font = `600 ${Math.round(r * 1.1)}px 'DM Sans', sans-serif`;
         const txt = pl.n.split(' ').slice(-1)[0];
         const tw = ctx.measureText(txt).width + 10;
         const x = Math.min(W - tw / 2 - 2, Math.max(tw / 2 + 2, p.x * W));
@@ -217,8 +218,8 @@ export class Pitch2D {
     if (this.drops.length && !reduce) drawRain(ctx, W, H, this.drops);
     if (this.flashT > 0) {
       ctx.globalAlpha = Math.min(1, this.flashT / 30);
-      ctx.font = `700 ${Math.round(H * 0.22)}px Barlow Condensed, sans-serif`;
-      ctx.fillStyle = this.flash === 'VAR' ? '#f2c230' : '#ff5a36';
+      ctx.font = `${Math.round(H * 0.22)}px Anton, Impact, sans-serif`;
+      ctx.fillStyle = this.flash === 'VAR' ? '#f2c230' : '#FFCB05';
       ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
       ctx.strokeText(this.flash, W / 2, H / 2); ctx.fillText(this.flash, W / 2, H / 2);
       ctx.globalAlpha = 1;
@@ -274,7 +275,7 @@ export function playReplay(cv, m, e) {
     const ball = lerp(path[seg], path[seg + 1], Math.min(1, st));
     const scorerPos = seg === 0 ? lerp([path[1][0] - 0.08, path[1][1] + 0.1], path[1], st) : seg === 1 ? lerp(path[1], path[2], st) : path[2];
     const r = Math.max(8, W / 50);
-    ctx.font = `700 ${Math.round(r)}px Barlow Condensed, sans-serif`;
+    ctx.font = `${Math.round(r)}px Anton, Impact, sans-serif`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     defs.forEach(([x, y], i) => drawPlayer(ctx, fx(x - (seg ? 0.02 * st : 0)) * W, Y(y), r, def, String(i + 2), false));
     drawPlayer(ctx, fx(0.985) * W, Y(0.5 + (seg === 2 ? (ball[1] - 0.5) * st * 0.6 : 0)), r, def, '1', true);
@@ -287,14 +288,14 @@ export function playReplay(cv, m, e) {
     ctx.lineTo(fx(ball[0]) * W, Y(ball[1])); ctx.stroke(); ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(fx(ball[0]) * W, Y(ball[1]), r * 0.45, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.stroke();
     // legendas
-    ctx.font = `600 ${Math.round(r * 1.05)}px Barlow, sans-serif`;
+    ctx.font = `600 ${Math.round(r * 1.05)}px 'DM Sans', sans-serif`;
     /** @param {string} txt @param {number[]} p */
     const label = (txt, p) => { const tw = ctx.measureText(txt).width + 10; const x = Math.min(W - tw / 2, Math.max(tw / 2, fx(p[0]) * W)); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(x - tw / 2, Y(p[1]) - r * 2.8, tw, r * 1.6); ctx.fillStyle = '#fff'; ctx.fillText(txt, x, Y(p[1]) - r * 2); };
     if (cre && seg === 0 && e.typ !== 'dribble') label(cre.n.split(' ').slice(-1)[0], path[0]);
     if (sco) label(sco.n.split(' ').slice(-1)[0], scorerPos);
     if (t >= 1) {
-      ctx.font = `700 ${Math.round(H * 0.18)}px Barlow Condensed, sans-serif`;
-      ctx.fillStyle = '#ff5a36'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+      ctx.font = `${Math.round(H * 0.18)}px Anton, Impact, sans-serif`;
+      ctx.fillStyle = '#FFCB05'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
       ctx.strokeText('GOL!', W / 2, H / 2); ctx.fillText('GOL!', W / 2, H / 2);
       return;
     }

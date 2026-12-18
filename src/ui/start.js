@@ -18,9 +18,9 @@ function heroSVG() {
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><pattern id="st" width="400" height="50" patternUnits="userSpaceOnUse"><rect width="400" height="25" fill="#17703f"/><rect y="25" width="400" height="25" fill="#14683a"/></pattern></defs>
 <rect width="400" height="300" fill="url(#st)"/><g fill="none" stroke="#e8f5ec" stroke-opacity=".7" stroke-width="2"><rect x="20" y="15" width="360" height="270"/><line x1="200" y1="15" x2="200" y2="285"/><circle cx="200" cy="150" r="38"/><rect x="20" y="85" width="55" height="130"/><rect x="325" y="85" width="55" height="130"/></g>
-<g stroke="#ff5a36" stroke-width="3" fill="none" stroke-linecap="round"><path d="M95 220 Q150 200 175 140" stroke-dasharray="7 6"/><path d="M175 140 L262 92"/><path d="M262 92 Q300 120 335 150"/></g>
-<path d="M330 142 l12 8 -12 8z" fill="#ff5a36"/>
-<g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">${players.map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="13" fill="#0d4a2d" stroke="#fff" stroke-width="2"/><text x="${x}" y="${+y + 5}">${n}</text>`).join('')}</g>
+<g stroke="#FFCB05" stroke-width="3" fill="none" stroke-linecap="round"><path d="M95 220 Q150 200 175 140" stroke-dasharray="7 6"/><path d="M175 140 L262 92"/><path d="M262 92 Q300 120 335 150"/></g>
+<path d="M330 142 l12 8 -12 8z" fill="#FFCB05"/>
+<g font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff" text-anchor="middle">${players.map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="13" fill="#0d4a2d" stroke="#fff" stroke-width="2"/><text x="${x}" y="${+y + 5}">${n}</text>`).join('')}</g>
 <g stroke="#fff" stroke-width="3" stroke-linecap="round">${marks.map(([x, y]) => `<line x1="${x - 8}" y1="${y - 8}" x2="${x + 8}" y2="${y + 8}"/><line x1="${x + 8}" y1="${y - 8}" x2="${x - 8}" y2="${y + 8}"/>`).join('')}</g></svg>`;
 }
 
@@ -31,9 +31,7 @@ function dataset() {
 }
 
 export function renderStart() {
-  $('#nav').hidden = true;
-  $('#club').innerHTML = '';
-  $('#hinfo').innerHTML = '';
+  document.body.classList.add('pre');
   if (!S.real && !S.realErr) {
     loadBundled().then((d) => { S.real = d; }).catch((e) => { S.realErr = e.message; if (S.ds === 'real') S.ds = 'fict'; }).finally(() => { if (!G) renderStart(); });
   }
@@ -60,7 +58,7 @@ export function renderStart() {
   }
   const opt = (/** @type {string} */ k, /** @type {string} */ l) => `<button data-ds="${k}" class="${S.ds === k ? 'on' : ''}">${l}</button>`;
 
-  $('#view').innerHTML = `<section class="hero"><div class="tx"><h1>Prancheta</h1><p style="font-size:19px;margin:0">Modo carreira de treinador. Séries A e B, Copa do Brasil, Libertadores e Sul-Americana. Monte o time, negocie no mercado e segure o emprego temporada após temporada.</p></div>${heroSVG()}</section>
+  $('#view').innerHTML = `<section class="hero"><div class="tx"><h1>Prancheta<b>.</b></h1><p>Você é o técnico. Do estadual em janeiro à final da Libertadores: escale, negocie, aguente a torcida e segure o emprego temporada após temporada.</p></div>${heroSVG()}</section>
   ${prev}
   <div class="card" style="margin-top:16px"><h3>Nova carreira</h3>
    <div class="row"><label for="mgr" class="mut">Seu nome de treinador</label><input id="mgr" maxlength="30" placeholder="Seu nome" style="flex:1 1 220px"></div>

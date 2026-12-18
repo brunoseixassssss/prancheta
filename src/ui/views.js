@@ -55,12 +55,14 @@ export function vHome() {
     const orow = otb ? otb.find((r) => r.i === opp) : null;
     const agg = aggInfo(f, nd);
     const skip = nd - G.d;
-    next = `<section class="next"><div class="row" style="justify-content:space-between">${compTag(f.comp)}<b class="num" style="font-size:20px">${esc(G.cal[nd].label)} · ${f.neutral ? 'campo neutro' : f.h === G.my ? 'em casa' : 'fora de casa'}</b>${orow ? formH(orow.f) : ''}</div>
-    <div class="vs"><div>${badge(f.h, 64)}<div class="nm">${tname(f.h)}</div></div><div class="x">x</div><div>${badge(f.a, 64)}<div class="nm">${tname(f.a)}</div></div></div>
-    <p style="margin:0;opacity:.9">${tname(opp)}${otb ? ` é o ${posOf(otb, opp)}º da ${COMP[/** @type {'A'|'B'} */ (ot.div)]}` : ` (${esc(ot.c)})`} e joga no ${esc(ot.form)}. Destaque: ${star ? `${esc(star.n)} (${star.pos}, ${ovrTxt(star)})` : '—'}.${agg ? ` Jogo de ida: ${G.teams[f.a].s} ${agg[1]} x ${agg[0]} ${G.teams[f.h].s}.` : ''}${G.teams[f.h].c === G.teams[f.a].c ? ' <b>É clássico!</b>' : ''}</p>
-    ${skip ? `<p style="margin:0;font-size:14px;opacity:.85">Antes, ${skip === 1 ? 'há 1 data' : `há ${skip} datas`} de outras competições sem o seu time; serão simuladas.</p>` : ''}
-    <div class="row"><button class="pri" id="play" style="font-size:18px;padding:0 26px">Ir para o jogo</button><button id="sim">Simular jogo</button><button id="tac">Tática</button><button id="rep">Relatório do adversário</button>${G.press.pre !== nd ? '<button id="press">Coletiva pré-jogo</button>' : ''}</div></section>`;
-  } else next = '<section class="next"><b class="num" style="font-size:26px">Temporada encerrada</b><button class="pri" id="endS">Ver balanço da temporada</button></section>';
+    const derby = G.teams[f.h].c === G.teams[f.a].c;
+    /** @param {number} tid */
+    const sideSub = (tid) => { const t2 = G.teams[tid]; const b2 = t2.div === 'A' || t2.div === 'B' ? table(t2.div) : null; return b2 ? `${posOf(b2, tid)}º na ${COMP[/** @type {'A'|'B'} */ (t2.div)]}` : esc(t2.c); };
+    next = `<section class="next"><div class="top">${compTag(f.comp)}<span class="lbl">${esc(G.cal[nd].label)}, ${f.neutral ? 'campo neutro' : f.h === G.my ? 'em casa' : 'fora de casa'}${derby ? ', clássico' : ''}</span>${orow ? formH(orow.f) : ''}</div>
+    <div class="vs"><div>${badge(f.h, 76)}<div class="nm">${tname(f.h)}</div><div class="sub">${sideSub(f.h)}</div></div><div class="x">×</div><div>${badge(f.a, 76)}<div class="nm">${tname(f.a)}</div><div class="sub">${sideSub(f.a)}</div></div></div>
+    <p class="brief">${tname(opp)} joga no ${esc(ot.form)}${star ? ` e tem ${esc(star.n)} (${star.pos}, ${ovrTxt(star)}) como destaque` : ''}.${agg ? ` Na ida: ${G.teams[f.a].s} ${agg[1]} x ${agg[0]} ${G.teams[f.h].s}.` : ''}${skip ? ` Antes, ${skip === 1 ? '1 data' : `${skip} datas`} de outras competições serão simuladas.` : ''}</p>
+    <div class="acts"><button class="pri" id="play">Ir para o jogo</button><button id="sim">Simular</button><button id="rep">Relatório do adversário</button><button id="tac">Tática</button>${G.press.pre !== nd ? '<button id="press">Coletiva</button>' : ''}</div></section>`;
+  } else next = '<section class="next over"><div class="vs" style="grid-template-columns:1fr"><div class="nm">Temporada encerrada</div></div><div class="acts"><button class="pri" id="endS">Ver o balanço da temporada</button></div></section>';
 
   /** @type {any[]} */
   const last = [];
@@ -69,32 +71,40 @@ export function vHome() {
   const near = tb.slice(from, from + 5);
   const alive = aliveIn(G.my);
   const cupsLine = /** @type {('cdb'|'lib'|'sul')[]} */ (['cdb', 'lib', 'sul']).filter((k) => G.cups[k].teams.includes(G.my))
-    .map((k) => `<div class="row" style="padding:4px 0">${compTag(k)}<span>${G.cups[k].champ === G.my ? '<b>Campeão!</b>' : alive.includes(k) ? 'Na disputa' : 'Eliminado'}</span></div>`).join('') || '<p class="mut" style="margin:0">Sem copas nesta temporada.</p>';
+    .map((k) => `<div class="row" style="padding:5px 0;justify-content:space-between">${compTag(k)}<span>${G.cups[k].champ === G.my ? '<b>Campeão</b>' : alive.includes(k) ? 'Na disputa' : '<span class="mut">Eliminado</span>'}</span></div>`).join('') || '<p class="mut" style="margin:0">O clube não disputa copas nesta temporada.</p>';
   const paper = G.papers[0];
   const ch = challengeOf();
   const regC = G.regional ? G.regional.comps.find((/** @type {any} */ c) => c.teams.includes(G.my)) : null;
-  const inReg = regC && /** @type {any} */ (G.cal[G.d]) && G.cal.slice(G.d).some((/** @type {any} */ c) => c.t === 'R');
+  const inReg = regC && G.cal.slice(G.d).some((/** @type {any} */ c) => c.t === 'R');
   const alerts = [
-    G.ntOffer ? '<div class="alert"><b>A CBF quer você na Seleção.</b><button class="pri" id="ntoff">Responder</button></div>' : '',
+    G.ntOffer ? '<div class="alert"><b>A CBF quer você no comando da Seleção.</b><button class="pri" id="ntoff">Responder</button></div>' : '',
     G.ntPending ? `<div class="alert"><b>Data FIFA: convoque a Seleção para enfrentar a ${esc(G.ntPending.opp)}.</b><button class="pri" id="ntgo">Convocar</button></div>` : '',
-    G.offers.some((o) => o.eu) ? `<div class="alert eu"><b>Proposta da Europa: ${esc(G.offers.filter((o) => o.eu).map((o) => `${o.eu} quer ${P(o.pid)?.n} por ${money(o.amt)}`).join('; '))}.</b><button id="eugo">Decidir</button></div>` : '',
+    G.offers.some((o) => o.eu) ? `<div class="alert eu"><b>Proposta da Europa: ${esc(G.offers.filter((o) => o.eu).map((o) => `${o.eu} quer ${P(o.pid)?.n} por ${money(o.amt)}`).join('; '))}.</b><button id="eugo">Decidir no Mercado</button></div>` : '',
   ].join('');
+  const fansLine = G.fans >= 80 ? 'Estádio cheio e apoio total: o mando de campo pesa mais.' : G.fans >= 60 ? 'A torcida acredita no trabalho.' : G.fans >= 40 ? 'Vitórias, principalmente em clássicos, reconquistam a arquibancada.' : 'Protesto: o público cai, o patrocínio sente e a diretoria fica pressionada.';
+  const tableCard = inReg && regC
+    ? `<div class="card"><div class="card-h"><h3>${esc(regC.n)}</h3><button class="link" id="regb">Ver todos os estaduais</button></div><table class="tbl">${regionalTable(regC.k).map((r, k) => `<tr class="${r.i === G.my ? 'me' : ''}"><td style="width:28px;color:${k < 2 ? 'var(--win)' : 'inherit'};font-weight:700">${k + 1}</td><td>${badge(r.i, 18)} ${tname(r.i)}</td><td class="mut">${r.J} j</td><td style="text-align:right"><b>${r.P}</b></td></tr>`).join('')}</table><p class="mut" style="font-size:13px;margin:8px 0 0">Os dois primeiros fazem a final.</p></div>`
+    : `<div class="card"><div class="card-h"><h3>${COMP[/** @type {'A'|'B'} */ (div)]}</h3><button class="link" id="tabb">Tabela completa</button></div><table class="tbl">${near.map((r) => `<tr class="${r.i === G.my ? 'me' : ''}"><td style="width:28px">${posOf(tb, r.i)}</td><td>${badge(r.i, 20)} ${tname(r.i)}</td><td>${formH(r.f)}</td><td style="text-align:right"><b>${r.P}</b></td></tr>`).join('')}</table></div>`;
   $('#view').innerHTML = `${alerts}${next}
-  <div class="grid" style="margin-top:14px">
-   <div class="card"><h3>Torcida</h3><div class="fans"><div class="gauge" style="--v:${Math.round(G.fans)}"><span>${Math.round(G.fans)}</span></div><div><b>${fansText()}</b><p class="mut" style="margin:4px 0 0;font-size:14px">${G.fans >= 80 ? 'Estádio cheio e apoio total: o mando de campo pesa mais.' : G.fans >= 60 ? 'A torcida acredita no trabalho.' : G.fans >= 40 ? 'Desconfiada: vitórias em clássicos ajudam a reconquistar.' : 'A torcida protesta: o público cai, a pressão sobre a diretoria aumenta e o patrocínio sente.'}</p></div></div></div>
-   ${paper ? `<div class="card paper-mini" id="pmini" role="button" tabindex="0"><span class="mut" style="font-size:12px">Diário da Prancheta · ${paper.lp}ª rodada</span><h3 style="margin:4px 0 0;font-family:'Playfair Display',Georgia,serif">${esc(paper.head)}</h3><p class="mut" style="margin:4px 0 0;font-size:14px">${esc(paper.sub)}</p></div>` : ''}
-   ${inReg && regC ? `<div class="card"><h3>${esc(regC.n)}</h3><table class="tbl">${regionalTable(regC.k).map((r, k) => `<tr class="${r.i === G.my ? 'me' : ''}"><td style="color:${k < 2 ? 'var(--win)' : 'inherit'};font-weight:700">${k + 1}</td><td>${badge(r.i, 18)} ${tname(r.i)}</td><td>${r.J}</td><td><b>${r.P}</b></td></tr>`).join('')}</table><p class="mut" style="font-size:13px;margin:6px 0 0">Os dois primeiros fazem a final.</p></div>` : ''}
-   ${ch ? `<div class="card chal"><h3>Desafio: ${esc(ch.t)}</h3><p style="margin:0 0 6px">${esc(ch.d)}</p><span class="mut">${esc(challengeStatus())}</span></div>` : ''}
-   <div class="card"><h3>Situação</h3><div class="kv" style="margin-top:0"><div>${COMP[/** @type {'A'|'B'} */ (div)]}<b>${pos}º</b></div><div>Pontos<b>${tb[pos - 1].P}</b></div><div>Caixa<b>${money(G.cash)}</b></div></div>
-    <div class="mut" style="font-size:14px">Objetivo: ${tgtText()}</div><div class="row" style="margin-top:8px"><span style="font-weight:600">Confiança da diretoria</span><span class="num" style="font-size:20px">${G.conf}%</span></div><div class="bar" style="height:10px"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div></div>
-   <div class="card"><h3>Classificação</h3><table class="tbl">${near.map((r) => `<tr class="${r.i === G.my ? 'me' : ''}"><td>${posOf(tb, r.i)}</td><td>${badge(r.i, 20)} ${tname(r.i)}</td><td class="num" style="text-align:right">${r.P}</td></tr>`).join('')}</table></div>
-   <div class="card"><h3>Copas</h3>${cupsLine}<button id="cupsb" style="margin-top:8px">Ver chaves e grupos</button></div>
-   <div class="card"><h3>Últimos jogos</h3>${last.length ? last.map((x) => {
+  <div class="strip">
+   <div>Posição na ${COMP[/** @type {'A'|'B'} */ (div)]}<b>${pos}<small>º</small></b><span>${tb[pos - 1].P} ${tb[pos - 1].P === 1 ? 'ponto' : 'pontos'}</span></div>
+   <div>Diretoria<b>${G.conf}%</b><span>${esc(tgtText())}</span><div class="bar meter"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div></div>
+   <div>Torcida<b>${Math.round(G.fans)}%</b><span>${esc(fansText())}</span><div class="bar meter"><i style="width:${Math.round(G.fans)}%;background:var(--gramado-2)"></i></div></div>
+   <div>Caixa<b>${money(G.cash)}</b><span>Folha de ${money(wageBill())}/sem</span></div>
+  </div>
+  <div class="home"><div class="col">
+   ${tableCard}
+   <div class="card"><div class="card-h"><h3>Últimos jogos</h3><button class="link" id="fxb">Calendário</button></div>${last.length ? last.map((x) => {
      const r = resFor(x, G.my);
-     return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="form"><i class="f${r.r}">${r.r === 'W' ? 'V' : r.r}</i></span><span style="flex:1">${esc(G.teams[x.h].s)} <b>${x.hg} x ${x.ag}</b> ${esc(G.teams[x.a].s)}</span>${compTag(x.comp)}</div>`;
-   }).join('') : '<p class="mut">Nenhum jogo disputado ainda.</p>'}</div>
-   <div class="card"><h3>Mensagens</h3>${G.inbox.slice(0, 4).map((m) => `<div class="msg ${m.rd ? '' : 'new'}"><b>${esc(m.t)}</b><span class="mut" style="font-size:14px">${esc(m.b.slice(0, 110))}${m.b.length > 110 ? '…' : ''}</span></div>`).join('')}<button id="ibx" style="margin-top:8px">Abrir caixa de entrada</button></div>
-  </div>`;
+     return `<div class="res"><span class="form"><i class="f${r.r}">${r.r === 'W' ? 'V' : r.r}</i></span><span>${badge(x.h, 18)} ${esc(G.teams[x.h].s)} <span class="sc">${x.hg} × ${x.ag}</span> ${esc(G.teams[x.a].s)} ${badge(x.a, 18)}</span>${compTag(x.comp)}</div>`;
+   }).join('') : '<p class="mut" style="margin:0">Nenhum jogo disputado ainda. A estreia está logo acima.</p>'}</div>
+   <div class="card"><div class="card-h"><h3>Mensagens</h3><button class="link" id="ibx">Abrir caixa de entrada</button></div>${G.inbox.slice(0, 4).map((m) => `<div class="msg ${m.rd ? '' : 'new'}"><b>${esc(m.t)}</b><span class="mut" style="font-size:14px">${esc(m.b.slice(0, 120))}${m.b.length > 120 ? '…' : ''}</span></div>`).join('')}</div>
+  </div><div class="col">
+   ${paper ? `<div class="card paper-mini" id="pmini" role="button" tabindex="0"><span class="mut" style="font-size:12.5px">Diário da Prancheta, ${paper.lp}ª rodada</span><h3>${esc(paper.head)}</h3><p class="mut" style="margin:0;font-size:14px">${esc(paper.sub)}</p></div>` : ''}
+   ${ch ? `<div class="card chal"><h3>Desafio: ${esc(ch.t)}</h3><p style="margin:0 0 6px;font-size:14.5px">${esc(ch.d)}</p><span class="mut" style="font-size:14px">${esc(challengeStatus())}</span></div>` : ''}
+   <div class="card"><div class="card-h"><h3>Copas</h3><button class="link" id="cupsb">Chaves e grupos</button></div>${cupsLine}</div>
+   <div class="card"><h3>Torcida</h3><div class="fans"><div class="gauge" style="--v:${Math.round(G.fans)}"><span>${Math.round(G.fans)}</span></div><div><b>${fansText()}</b><p class="mut" style="margin:2px 0 0;font-size:14px">${fansLine}</p></div></div></div>
+  </div></div>`;
   if (f) {
     btn('#play').onclick = () => startMatch();
     btn('#sim').onclick = () => startMatch(true);
@@ -104,7 +114,10 @@ export function vHome() {
   } else btn('#endS').onclick = () => showSeasonEnd();
   btn('#ibx').onclick = () => go('inbox');
   btn('#cupsb').onclick = () => go('cups');
-  if ($('#pmini')) btn('#pmini').onclick = () => { U.paper = 0; go('paper'); };
+  btn('#fxb').onclick = () => go('fixtures');
+  if ($('#tabb')) btn('#tabb').onclick = () => go('table');
+  if ($('#regb')) btn('#regb').onclick = () => { U.cup = 'est'; go('cups'); };
+  if ($('#pmini')) { const pm = btn('#pmini'); pm.onclick = () => { U.paper = 0; go('paper'); }; pm.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pm.click(); } }; }
   if ($('#ntoff')) btn('#ntoff').onclick = ntOfferModal;
   if ($('#ntgo')) btn('#ntgo').onclick = ntModal;
   if ($('#eugo')) btn('#eugo').onclick = () => go('market');
@@ -391,7 +404,7 @@ export function vClub() {
   $('#view').innerHTML = `<h2>${esc(t.n)}</h2><div class="grid">
   <div class="card"><h3>Finanças</h3><div class="kv" style="margin-top:0"><div>Caixa<b>${money(G.cash)}</b></div><div>Folha semanal<b>${money(wageBill())}</b></div><div>Teto salarial<b>${money(G.wcap)}</b></div><div>Reputação<b>${t.rep}</b></div></div>
    <p class="mut" style="font-size:14px;margin:0 0 6px">Receitas e despesas das últimas rodadas</p>
-   ${fin.length ? fin.map((f) => `<div class="row" style="gap:6px;margin:4px 0;flex-wrap:nowrap"><span class="mut" style="width:32px;font-size:13px">R${f.lp}</span><div style="flex:1"><div class="bar"><i style="width:${(f.i / mx) * 100}%;background:var(--win)"></i></div><div class="bar" style="margin-top:2px"><i style="width:${(f.o / mx) * 100}%;background:var(--loss)"></i></div></div><span style="font-size:13px;width:74px;text-align:right">${money(f.i - f.o)}</span></div>`).join('') : '<p class="mut">Sem movimentação ainda.</p>'}
+   ${fin.length ? fin.map((f) => `<div class="row" style="gap:6px;margin:4px 0;flex-wrap:nowrap"><span class="mut" style="width:32px;font-size:13px">${f.lp ? `R${f.lp}` : 'Est'}</span><div style="flex:1"><div class="bar"><i style="width:${(f.i / mx) * 100}%;background:var(--win)"></i></div><div class="bar" style="margin-top:2px"><i style="width:${(f.o / mx) * 100}%;background:var(--loss)"></i></div></div><span style="font-size:13px;width:74px;text-align:right">${money(f.i - f.o)}</span></div>`).join('') : '<p class="mut">Sem movimentação ainda.</p>'}
    <p class="mut" style="font-size:13px">Comissão técnica: ${money(staffBill())}/sem. Verde: TV, patrocínio e bilheteria (dependem da torcida). Vermelho: salários. Premiações de copas e transferências entram direto no caixa.</p></div>
   <div class="card"><h3>Diretoria</h3><p style="margin-top:0">Objetivo: <b>${tgtText()}</b></p><div class="row"><span>Confiança</span><b class="num" style="font-size:22px">${G.conf}%</b></div><div class="bar" style="height:10px"><i style="width:${G.conf}%;background:${confColor(G.conf)}"></i></div>
    <h3 style="margin-top:18px">Departamento de olheiros</h3><p class="mut" style="margin-top:0">Nível ${lvl + 1} de 3: observa ${SCOUT_SLOTS[lvl]} jogadores por vez.</p>${nextCost ? `<button id="scup">Melhorar para o nível ${lvl + 2} (${money(nextCost)})</button>` : '<p class="mut">Departamento no nível máximo.</p>'}</div>

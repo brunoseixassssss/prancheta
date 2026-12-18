@@ -121,7 +121,7 @@ export function radar(p, q, sz = 230) {
   const rings = [25, 50, 75, 99].map((v) => `<polygon points="${poly(Array(n).fill(v))}" fill="none" stroke="currentColor" stroke-opacity=".15"/>`).join('');
   const labels = RADAR.map(([l], i) => { const [x, y] = pt(i, 122); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="currentColor" opacity=".75">${l}</text>`; }).join('');
   const shape = (/** @type {any} */ x, /** @type {string} */ col) => `<polygon points="${poly(radarVals(x))}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="2"/>`;
-  return `<svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" class="radar" aria-label="Radar de atributos">${rings}${labels}${q ? shape(q, '#1f6fb2') : ''}${shape(p, '#ff5a36')}</svg>`;
+  return `<svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" class="radar" aria-label="Radar de atributos">${rings}${labels}${q ? shape(q, '#1B5FA8') : ''}${shape(p, '#C23A2A')}</svg>`;
 }
 
 /** Comparação lado a lado com outro jogador. @param {any} p */
@@ -131,7 +131,7 @@ export function compareModal(p) {
   const draw = () => {
     modal(`<h2>Comparar ${esc(p.n)}</h2><label class="mut">Com <select id="cmp">${opts.map((x) => `<option value="${x.id}" ${q && x.id === q.id ? 'selected' : ''}>${esc(x.n)} (${esc(x.t >= 0 ? G.teams[x.t].s : 'livre')}, ${x.ovr})</option>`).join('')}</select></label>
      <div style="display:flex;justify-content:center;margin:8px 0">${radar(p, q, 260)}</div>
-     <div class="row" style="justify-content:center;gap:18px;font-size:14px"><span><i class="lg" style="background:#ff5a36"></i>${esc(p.n)}</span>${q ? `<span><i class="lg" style="background:#1f6fb2"></i>${esc(q.n)}</span>` : ''}</div>
+     <div class="row" style="justify-content:center;gap:18px;font-size:14px"><span><i class="lg" style="background:#C23A2A"></i>${esc(p.n)}</span>${q ? `<span><i class="lg" style="background:#1B5FA8"></i>${esc(q.n)}</span>` : ''}</div>
      ${q ? `<table class="tbl" style="margin-top:10px"><tr><th></th><th>${esc(short(p.n))}</th><th>${esc(short(q.n))}</th></tr>${['ovr', 'age'].map((k) => `<tr><td class="mut">${k === 'ovr' ? 'Geral' : 'Idade'}</td><td>${p[k]}</td><td>${q[k]}</td></tr>`).join('')}${Object.keys(AN).filter((k) => p.pos === 'GOL' || k !== 'ref').map((k) => `<tr><td class="mut">${AN[/** @type {keyof typeof AN} */ (k)]}</td><td style="color:${ovrCol(p.a[k])};font-weight:${p.a[k] > q.a[k] ? 700 : 400}">${p.a[k]}</td><td style="color:${ovrCol(q.a[k])};font-weight:${q.a[k] > p.a[k] ? 700 : 400}">${q.a[k]}</td></tr>`).join('')}<tr><td class="mut">Nota média</td><td>${avgR(p)}</td><td>${avgR(q)}</td></tr></table>` : '<p class="mut">Nenhum jogador conhecido da mesma posição para comparar. Observe jogadores no Mercado.</p>'}
      <div class="row" style="margin-top:10px"><button id="cls">Fechar</button></div>`);
     const s = /** @type {HTMLSelectElement|null} */ ($('#cmp'));

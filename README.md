@@ -28,6 +28,10 @@ Roda 100% no navegador, sem servidor, e pode ser instalado no celular como app (
 - **Identidade visual**: escudos e uniformes gerados para cada clube, com estrelas pelos títulos conquistados na carreira e uniforme reserva quando as cores se confundem; radar de atributos e comparação de jogadores.
 - **Bases de dados trocáveis**: Brasileirão 2027 (elencos reais), liga fictícia gerada ou um arquivo `.json` seu.
 
+## Visual
+
+Identidade de "prancheta de vestiário": verde do gramado na estrutura, linhas de giz, amarelo canarinho para as ações e azul anil para informação. Tipografia com [Anton](https://fonts.google.com/specimen/Anton) (placares, números e títulos) e [DM Sans](https://fonts.google.com/specimen/DM+Sans) (textos), embutidas em `src/fonts` sob a licença SIL Open Font License, para o jogo funcionar offline. Tem tema claro e escuro, que seguem o sistema.
+
 ## Como rodar
 
 Precisa do [Node.js](https://nodejs.org) 20 ou mais recente.

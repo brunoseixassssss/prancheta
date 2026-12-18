@@ -66,7 +66,7 @@ export function crest(t, sz = 36) {
 <g clip-path="url(#${id})"><rect x="0" y="0" width="40" height="46" fill="${c1}"/>${fill}</g>
 <path d="${d}" fill="none" stroke="${c2}" stroke-width="2.4"/>
 <ellipse cx="20" cy="19" rx="11.5" ry="7.5" fill="${c1}" stroke="${c2}" stroke-width="1.4"/>
-<text x="20" y="22.4" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="10" fill="${c2}">${ini}</text></svg>`;
+<text x="20" y="22.4" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="${c2}">${ini}</text></svg>`;
 }
 
 /* ---------- uniformes ---------- */
@@ -112,5 +112,5 @@ export function shirt(k, sz = 40, num = '') {
     halves: `<rect x="24" y="0" width="24" height="48" fill="${esc(k.c2)}"/>`,
   }[/** @type {'plain'} */ (k.pat)] || '';
   const d = 'M14 4 L20 2 Q24 7 28 2 L34 4 L46 12 L40 21 L35 18 V45 H13 V18 L8 21 L2 12 Z';
-  return `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="48" height="48" fill="${esc(k.c1)}"/>${pat}</g><path d="${d}" fill="none" stroke="#0006" stroke-width="1.2"/>${num ? `<text x="24" y="33" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="${esc(k.c2)}" stroke="${esc(k.c1)}" stroke-width=".6">${esc(num)}</text>` : ''}</svg>`;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="48" height="48" fill="${esc(k.c1)}"/>${pat}</g><path d="${d}" fill="none" stroke="#0006" stroke-width="1.2"/>${num ? `<text x="24" y="33" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff" stroke="#000a" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">${esc(num)}</text>` : ''}</svg>`;
 }

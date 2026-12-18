@@ -82,20 +82,49 @@ $('#modal').addEventListener('click', (e) => { if (/** @type {HTMLElement} */ (e
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modal').hidden && !locked) closeModal(); });
 
 /* ---------- casca e navegação ---------- */
-const NAV = [['home', 'Início'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['table', 'Tabelas'], ['cups', 'Copas'], ['fixtures', 'Jogos'], ['market', 'Mercado'], ['inbox', 'Mensagens'], ['paper', 'Jornal'], ['career', 'Carreira'], ['club', 'Clube'], ['editor', 'Editor']];
+/** Ícones de traço simples (24×24). */
+const I = (/** @type {string} */ d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  home: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  paper: I('<rect x="3" y="4" width="15" height="16" rx="1.5"/><path d="M18 8h3v10a2 2 0 0 1-2 2"/><path d="M6.5 8h8M6.5 12h8M6.5 16h5"/>'),
+  inbox: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'),
+  squad: I('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 5"/>'),
+  tactics: I('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2.5h6V3"/><circle cx="9" cy="11" r="1.3"/><path d="M14 9.5l2.5 2.5M16.5 9.5 14 12"/><path d="M9 15.5c1.5 1.5 4 1.8 6 .5" stroke-dasharray="2 2"/>'),
+  table: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>'),
+  cups: I('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/><path d="M12 14v3M8.5 20h7l-.8-3h-5.4z"/>'),
+  fixtures: I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/>'),
+  market: I('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),
+  career: I('<path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.8z"/>'),
+  club: I('<path d="M12 3 20 6v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6z"/><path d="M8.5 12h7"/>'),
+  editor: I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+  more: I('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+};
+/** Grupos da navegação. O 4º item de cada entrada marca o que aparece na barra do celular. */
+const NAV = /** @type {[string, [string, string, number?][]][]} */ ([
+  ['Jogo', [['home', 'Início', 1], ['paper', 'Jornal'], ['inbox', 'Mensagens', 1]]],
+  ['Time', [['squad', 'Elenco', 1], ['tactics', 'Tática', 1]]],
+  ['Competições', [['table', 'Tabelas'], ['cups', 'Copas'], ['fixtures', 'Jogos']]],
+  ['Gestão', [['market', 'Mercado'], ['club', 'Clube'], ['career', 'Carreira'], ['editor', 'Editor']]],
+]);
 
 export function shell() {
+  document.body.classList.remove('pre');
   const t = G.teams[G.my];
   const live = !!U.LM;
-  $('#club').innerHTML = `${badge(G.my, 30)}<span>${esc(t.n)}</span>`;
   const cd = /** @type {any} */ (G.cal[G.d]);
-  const rd = cd && cd.t === 'R' ? '<span>Pré-temporada<b>Estaduais</b></span>' : `<span>Rodada<b>${Math.min(G.lp + 1, ROUNDS)}/${ROUNDS}</b></span>`;
-  $('#hinfo').innerHTML = `<span>Temporada<b>${G.season}</b></span>${rd}<span>Torcida<b>${Math.round(G.fans)}%</b></span><span>Caixa<b>${money(G.cash)}</b></span>`;
-  const unread = G.inbox.filter((m) => !m.rd).length;
-  const unreadP = G.papers.filter((x) => !x.rd).length;
-  $('#nav').hidden = false;
-  $('#nav').innerHTML = NAV.map(([k, l]) => `<button data-v="${k}" class="${U.view === k ? 'on' : ''}" ${live ? 'disabled' : ''}>${l}${k === 'inbox' && unread ? `<span class="dot">${unread}</span>` : ''}${k === 'paper' && unreadP ? `<span class="dot">${unreadP}</span>` : ''}</button>`).join('');
-  $$('[data-v]').forEach((b) => (/** @type {HTMLElement} */ (b).onclick = () => go(/** @type {string} */ (/** @type {HTMLElement} */ (b).dataset.v))));
+  const phase = !cd ? 'Fim de temporada' : cd.t === 'R' ? 'Estaduais' : `Rodada ${Math.min(G.lp + 1, ROUNDS)} de ${ROUNDS}`;
+  $('#club').innerHTML = `${badge(G.my, 34)}<span class="cn"><b>${esc(t.n)}</b><small>${esc(G.mgr)}, ${G.season}</small></span>`;
+  $('#hinfo').innerHTML = `<span class="hide-m">Calendário<b>${phase.replace(' de ', '/')}</b></span><span class="hide-m">Torcida<b>${Math.round(G.fans)}%</b></span><span>Caixa<b>${money(G.cash)}</b></span><span class="hide-m">Diretoria<b>${G.conf}%</b></span>`;
+  const badgeOf = (/** @type {string} */ k) => {
+    const n = k === 'inbox' ? G.inbox.filter((m) => !m.rd).length : k === 'paper' ? G.papers.filter((x) => !x.rd).length : 0;
+    return n ? `<span class="dot">${n > 99 ? '99+' : n}</span>` : '';
+  };
+  const nav = $('#nav');
+  const open = nav.classList.contains('open');
+  nav.innerHTML = NAV.map(([g, items]) => `<div class="grp"><div class="grp-t">${g}</div>${items.map(([k, l, m]) => `<button data-v="${k}" class="${U.view === k ? 'on' : ''} ${m ? 'main' : ''}" ${live ? 'disabled' : ''} ${U.view === k ? 'aria-current="page"' : ''}>${ICON[/** @type {keyof typeof ICON} */ (k)]}<span>${l}</span>${badgeOf(k)}</button>`).join('')}</div>`).join('')
+    + `<button class="more" id="navmore" aria-expanded="${open}" ${live ? 'disabled' : ''}>${ICON.more}<span>${open ? 'Fechar' : 'Mais'}</span></button>`;
+  $$('[data-v]').forEach((b) => (/** @type {HTMLElement} */ (b).onclick = () => { nav.classList.remove('open'); go(/** @type {string} */ (/** @type {HTMLElement} */ (b).dataset.v)); }));
+  /** @type {HTMLElement} */ ($('#navmore')).onclick = () => { nav.classList.toggle('open'); shell(); };
 }
 
 /** @param {string} v */

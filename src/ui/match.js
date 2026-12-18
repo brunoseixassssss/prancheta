@@ -74,7 +74,7 @@ function tunnel(m) {
 }
 
 function audioToggles() {
-  return `<button data-au="som" class="${AU.som ? 'on' : ''}">${AU.som ? '🔊' : '🔈'} Som do estádio</button>${canSpeak() ? `<button data-au="voz" class="${AU.voz ? 'on' : ''}">🎙 Narração falada</button><button data-au="radio" class="${AU.radio ? 'on' : ''}">📻 Modo rádio</button>` : ''}`;
+  return `<button data-au="som" class="${AU.som ? 'on' : ''}" aria-pressed="${AU.som}" title="Som do estádio">${AU.som ? '🔊' : '🔈'}<span class="tl"> Som do estádio</span></button>${canSpeak() ? `<button data-au="voz" class="${AU.voz ? 'on' : ''}" aria-pressed="${AU.voz}" title="Narração falada">🎙<span class="tl"> Narração falada</span></button><button data-au="radio" class="${AU.radio ? 'on' : ''}" aria-pressed="${AU.radio}" title="Modo rádio">📻<span class="tl"> Modo rádio</span></button>` : ''}`;
 }
 /** @param {()=>void} redraw */
 function bindAudio(redraw) {
@@ -154,7 +154,7 @@ function momentum(m) {
     const h = Math.abs(v) * (H / 2 - 4);
     bars += `<rect x="${i * bw + 1}" y="${v >= 0 ? H / 2 - h : H / 2}" width="${bw - 2}" height="${Math.max(1, h)}" fill="${esc(v >= 0 ? ca : cb)}" rx="1.5"/>`;
   }
-  const goals = m.ev.filter((/** @type {any} */ e) => e.k === 'goal').map((/** @type {any} */ e) => { const x = (Math.min(e.min, 95) / 96) * W; return `<line x1="${x}" x2="${x}" y1="${e.s === 0 ? 0 : H / 2}" y2="${e.s === 0 ? H / 2 : H}" stroke="#ff5a36" stroke-width="2" vector-effect="non-scaling-stroke"/>`; }).join('');
+  const goals = m.ev.filter((/** @type {any} */ e) => e.k === 'goal').map((/** @type {any} */ e) => { const x = (Math.min(e.min, 95) / 96) * W; return `<line x1="${x}" x2="${x}" y1="${e.s === 0 ? 0 : H / 2}" y2="${e.s === 0 ? H / 2 : H}" stroke="#E0A800" stroke-width="2" vector-effect="non-scaling-stroke"/>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="${H}" aria-hidden="true"><line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" stroke="currentColor" stroke-opacity=".3"/><line x1="${W * 45 / 96}" y1="0" x2="${W * 45 / 96}" y2="${H}" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 3"/>${bars}${goals}</svg>`;
 }
 
