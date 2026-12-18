@@ -57,6 +57,7 @@ export function newGame(mgr, my, ds, chal) {
     G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, div: 'F', cc: c.cc || 'ARG', form: pick(Object.keys(F)), ment: 'eq', xi: null });
     fillSquad(i, 22, c.cc || 'ARG');
   }
+  G.teams.forEach((t) => { t.base = t.rep; });
   createInterior(fillSquad);
   for (let i = 0; i < 45; i++) genPlayer(pick(POS), ri(52, 68), -1, ri(19, 33)).c = 0;
   Object.values(G.pl).forEach((p) => { if (p.t >= 0 && p.t !== my) maybeClause(p); });
@@ -157,7 +158,10 @@ export function finishMyDate(m) {
   const d = G.d;
   matchAch(m, res);
   const big = Math.abs(me.g - opp.g) >= 3;
-  fansAdd((res === 'W' ? 3 : res === 'D' ? -3 : 0) * (m.derby ? 2 : 1) * (big ? 1.5 : 1), res === 'D' && m.derby ? 'depois da derrota no clássico' : res === 'W' && m.derby ? 'depois da vitória no clássico' : undefined);
+  const home = m.fx.h === G.my && !m.fx.neutral ? 3 : m.fx.a === G.my && !m.fx.neutral ? -3 : 0;
+  const expct = 1 / (1 + Math.exp(-(G.teams[G.my].rep - G.teams[opp.tid].rep + home) / 8));
+  const got = res === 'W' ? 1 : res === 'E' ? 0.5 : 0;
+  fansAdd((got - expct) * 5 * (m.derby ? 1.6 : 1) * (big ? 1.3 : 1), res === 'D' && m.derby ? 'depois da derrota no clássico' : res === 'W' && m.derby ? 'depois da vitória no clássico' : undefined);
   if (m.derby && res === 'D' && /** @type {any} */ (G.cal[d]).t === 'L') G.stats.derbyL++;
   const fired = closeDate(res);
   return { d, res, fired };
@@ -216,6 +220,9 @@ function midweek() {
   for (const p of Object.values(G.pl)) p.fit = Math.min(100, p.fit + 9);
 }
 
+/** Ritmo da evolução semanal dos jovens (calibrado com tools/balance.mjs). */
+const GROW = 0.2;
+
 function weekly() {
   const tr = TR[/** @type {keyof typeof TR} */ (G.train)] || TR.normal;
   const my = G.my;
@@ -227,7 +234,7 @@ function weekly() {
     if (p.t < 0) continue;
     const loaned = p.loan && p.loan.from === my ? 1.3 : 1;
     const coach = mine ? 1 + 0.06 * (G.staff.aux.lvl - 1) : 1;
-    if (p.age <= 24 && p.ovr < p.pot && rnd() < ((p.pot - p.ovr) / 45) * t.g * loaned * coach * (p.age <= 20 ? 1.3 : 1)) {
+    if (p.age <= 24 && p.ovr < p.pot && rnd() < GROW * ((p.pot - p.ovr) / 45) * t.g * loaned * coach * (p.age <= 20 ? 1.3 : 1)) {
       const before = p.ovr;
       shiftAttrs(p, 3);
       if (p.ovr > p.pot) p.pot = p.ovr;
@@ -342,6 +349,12 @@ export function closeSeason() {
   return G.se;
 }
 
+/** Quanto vale manter o jogador no elenco: o geral, com bônus para jovem de potencial. @param {Player} p */
+const keepScore = (p) => p.ovr + (p.age <= 20 ? Math.max(0, p.pot - p.ovr) * 0.5 : 0);
+
+/** Máximo de jogadores sem clube guardados no save. */
+const FREE_MAX = 250;
+
 export function newSeason() {
   const se = G.se;
   const my = G.my;
@@ -352,8 +365,10 @@ export function newSeason() {
   G.qual = se.qual;
   // reputação
   const tbA = table('A'), tbB = table('B');
-  tbA.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k === 0 ? 4 : k < 4 ? 2 : k > 15 ? -4 : k > 11 ? -1 : 0) + ri(-1, 1), 45, 92); });
-  tbB.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k < 4 ? 3 : k > 15 ? -2 : 0) + ri(-1, 1), 40, 85); });
+  /** @param {any} t */
+  const pull = (t) => Math.round(((t.base ?? t.rep) - t.rep) * 0.25);
+  tbA.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k === 0 ? 3 : k < 4 ? 2 : k > 15 ? -3 : k > 11 ? -1 : 0) + pull(t) + ri(-1, 1), 45, 92); });
+  tbB.forEach((r, k) => { const t = G.teams[r.i]; t.rep = clamp(t.rep + (k < 4 ? 2 : k > 15 ? -2 : 0) + pull(t) + ri(-1, 1), 40, 85); });
   G.teams.forEach((t) => { if (t.div === 'F') t.rep = clamp(t.rep + ri(-2, 2), 55, 90); });
   const back = returnLoans();
   /** @type {string[]} */
@@ -362,7 +377,7 @@ export function newSeason() {
     p.age++;
     if (p.t >= 0) p.c--;
     if (p.age >= 30) shiftAttrs(p, -3 * (ri(0, 2) + (p.age >= 33 ? ri(1, 3) : 0)));
-    else if (p.age <= 23 && p.ovr < p.pot) shiftAttrs(p, 3 * ri(0, 3));
+    else if (p.age <= 23 && p.ovr < p.pot) shiftAttrs(p, 3 * ri(0, 1));
     if (p.age >= 27 || p.pot < p.ovr) p.pot = Math.max(p.ovr, p.age >= 27 ? p.ovr : p.pot);
     p.g = p.gc = p.as = p.ap = p.rs = p.yc = p.sus = 0;
     p.fit = 100; p.mor = 65; p.lst = 0; delete p.pr; p.unh = 0;
@@ -378,15 +393,17 @@ export function newSeason() {
   const youth = [];
   G.teams.forEach((t, i) => {
     const nat = t.div === 'F' ? t.cc || 'ARG' : 'BRA';
-    const n = ri(2, 3);
+    // base: 2 por clube brasileiro, 1 nos estrangeiros e do interior; joia rara (15%) com potencial bem acima
+    const n = t.div === 'A' || t.div === 'B' ? (rnd() < 0.5 ? 2 : 1) : rnd() < 0.4 ? 1 : 0;
     for (let k = 0; k < n; k++) {
       const p = genPlayer(pick(POS), 40 + t.rep * 0.25, i, ri(16, 17), nat);
-      p.pot = clamp(p.ovr + ri(10, 30), p.ovr, 94); p.c = 3; p.w = 1500;
+      p.pot = clamp(p.ovr + ri(6, 18) + (rnd() < 0.15 ? ri(6, 14) : 0), p.ovr, 92); p.c = 3; p.w = 1500;
       if (i === my) youth.push(p);
     }
     if (i === my) return;
     let sq = squad(i);
-    while (sq.length > 28) { const w = sq.sort((a, b) => value(a) - value(b))[0]; w.t = -1; w.c = 0; sq = squad(i); }
+    const br = t.div === 'A' || t.div === 'B';
+    while (sq.length > (br ? 28 : 24)) { const w = sq.sort((a, b) => keepScore(a) - keepScore(b))[0]; if (br) { w.t = -1; w.c = 0; } else delete G.pl[w.id]; sq = squad(i); }
     if (t.div === 'A' || t.div === 'B') {
       while (sq.length < 24) {
         const fa = Object.values(G.pl).filter((p) => p.t < 0).sort((a, b) => b.ovr - a.ovr)[0];
@@ -397,6 +414,9 @@ export function newSeason() {
     t.form = rnd() < 0.3 ? pick(Object.keys(F)) : t.form;
     t.roles = undefined;
   });
+  for (const p of Object.values(G.pl)) if (p.t < 0 && p.age >= 33) delete G.pl[p.id];
+  const free = Object.values(G.pl).filter((p) => p.t < 0).sort((a, b) => value(b) - value(a));
+  free.slice(FREE_MAX).forEach((p) => { delete G.pl[p.id]; });
   for (let k = 0; k < 18; k++) genPlayer(pick(POS), ri(52, 70), -1, ri(19, 32)).c = 0;
   G.se = null; G.offers = []; G.scout = [];
   G.stats = { derbyL: 0, unbeaten: 0, z4at30: 0 };

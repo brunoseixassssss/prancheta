@@ -43,6 +43,7 @@
  * @property {string} c1
  * @property {string} c2
  * @property {number} rep
+ * @property {number} [base]   tamanho histórico do clube (a reputação volta para perto dele)
  * @property {string} div       A | B | F (estrangeiro)
  * @property {string} [cc]      país (clubes estrangeiros)
  * @property {string} form
@@ -50,6 +51,9 @@
  * @property {(number|null)[]|null} xi
  * @property {string[]} [roles]
  * @property {string} [reg]     regional do clube do interior
+ * @property {(number|null)[]} [pref] escalação escolhida pelo usuário
+ * @property {(number|null)[]} [auto] última escalação ajustada pelo jogo
+ * @property {number[]} [out]  titulares fora por lesão ou suspensão no último ajuste
  *
  * @typedef {object} Fixture
  * @property {number} h
@@ -109,6 +113,8 @@
  * @property {number} [wk]
  * @property {number} [t]
  * @property {number} fans      humor da torcida 0–100
+ * @property {number} [rot]     rodízio automático dos cansados (1 ligado, 0 desligado)
+ * @property {string[]} [rested] quem descansou no rodízio da última escalação
  * @property {string} focus     foco do treino
  * @property {{ck:number|null, fk:number|null, pk:number|null, mark:number}} setp cobradores e marcação individual
  * @property {Record<string, {n:string, lvl:number}>} staff comissão técnica

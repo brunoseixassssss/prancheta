@@ -171,17 +171,28 @@ export function makeAIOffer(p, mult) {
 }
 
 /** Negócios entre clubes da IA durante a janela. Devolve as manchetes. */
+/** Quanto acima da média da Série A um time da IA pode estar e ainda comprar. */
+const AI_GAP = 4;
+
 export function aiMarket() {
   /** @type {string[]} */
   const news = [];
   const br = G.teams.map((t, i) => i).filter((i) => i !== G.my && (G.teams[i].div === 'A' || G.teams[i].div === 'B'));
+  /** @param {number} i */
+  const xiOf = (i) => squad(i).sort((a, b) => b.ovr - a.ovr).slice(0, 11);
+  const leagueXI = br.filter((i) => G.teams[i].div === 'A').reduce((s, i) => s + xiOf(i).reduce((a, p) => a + p.ovr, 0) / 11, 0) / Math.max(1, br.filter((i) => G.teams[i].div === 'A').length);
   for (let n = 0; n < 3; n++) {
     const buyer = pick(br);
     const bt = G.teams[buyer];
-    const xiAvg = squad(buyer).sort((a, b) => b.ovr - a.ovr).slice(0, 11).reduce((s, p) => s + p.ovr, 0) / 11;
-    const targets = Object.values(G.pl).filter((p) => p.t >= 0 && p.t !== buyer && p.t !== G.my && !p.loan
-      && G.teams[p.t].rep <= bt.rep - 2 && p.ovr >= xiAvg - 1 && p.age <= 30);
-    if (!targets.length || squad(buyer).length >= 30) continue;
+    const xi = xiOf(buyer);
+    const xiAvg = xi.reduce((s, p) => s + p.ovr, 0) / 11;
+    // time já muito acima da liga não vai às compras (evita supertimes que ganham tudo)
+    if (xiAvg > leagueXI + AI_GAP || squad(buyer).length >= 30) continue;
+    // reforça a posição mais carente: a do titular mais fraco
+    const need = xi.slice().sort((a, b) => a.ovr - b.ovr)[0];
+    const targets = Object.values(G.pl).filter((p) => p.t >= 0 && p.t !== buyer && p.t !== G.my && !p.loan && (!need || p.pos === need.pos)
+      && G.teams[p.t].rep <= bt.rep - 2 && p.ovr >= xiAvg - 1 && p.ovr <= xiAvg + 6 && p.age <= 30);
+    if (!targets.length) continue;
     const p = pick(targets);
     const from = p.t;
     const fee = p.cl && rnd() < 0.3 ? p.cl : Math.round((value(p) * (1 + rnd() * 0.3)) / 10000) * 10000;

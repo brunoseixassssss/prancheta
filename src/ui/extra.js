@@ -8,7 +8,7 @@ import { oppReport } from '../core/scouting.js';
 import { ntMatch, acceptNT, staffMarket, hireStaff, fansText } from '../core/world.js';
 import { globalAch, challengeOf, challengeStatus } from '../core/awards.js';
 import { save } from '../core/save.js';
-import { avgR } from '../core/players.js';
+import { avgR, ROT_FIT } from '../core/players.js';
 import { U, badge, tname, posB, ovrB, ovrCol, modal, closeModal, render, shell } from './common.js';
 
 /** @param {string} sel @param {(el:HTMLElement)=>void} fn */
@@ -170,6 +170,7 @@ export function instrCard() {
     <label class="mut" style="font-size:13px">Escanteios (cruzamento)${sel('ck', (p) => p.a.cru)}</label>
     <label class="mut" style="font-size:13px">Faltas (finalização + passe)${sel('fk', (p) => Math.round((p.a.fin + p.a.pas) / 2))}</label>
     <label class="mut" style="font-size:13px">Pênaltis (finalização + decisão)${sel('pk', (p) => Math.round((p.a.fin + p.a.dec) / 2))}</label></div>
+   <div class="row" style="margin-top:12px;justify-content:space-between"><span><b>Rodízio automático</b><br><span class="mut" style="font-size:13px">Antes de cada jogo, titular com menos de ${ROT_FIT}% de condição física vai para o banco se houver reserva que renda mais naquele dia.</span></span><button id="rot" class="${G.rot !== 0 ? 'pri' : ''}" aria-pressed="${G.rot !== 0}">${G.rot !== 0 ? 'Ligado' : 'Desligado'}</button></div>
    <div class="row" style="margin-top:12px;justify-content:space-between"><span><b>Marcação individual</b><br><span class="mut" style="font-size:13px">Seu melhor marcador cola no destaque do adversário: ele finaliza menos e pior, mas a defesa perde um pouco de cobertura.</span></span><button id="mark" class="${G.setp.mark ? 'pri' : ''}">${G.setp.mark ? 'Ligada' : 'Desligada'}</button></div>
    <p class="mut" style="margin:14px 0 6px">Foco do treino da semana</p><div class="seg">${Object.entries(FOCUS).map(([k, f]) => `<button data-fo="${k}" class="${G.focus === k ? 'on' : ''}">${f.n}</button>`).join('')}</div>
    <p class="mut" style="font-size:13px;margin:8px 0 0">${focusText()}</p></div>`;
@@ -193,5 +194,6 @@ export function bindInstr(redraw) {
     toast('Cobrador definido');
   }));
   /** @type {HTMLElement} */ ($('#mark')).onclick = () => { G.setp.mark = G.setp.mark ? 0 : 1; save(); redraw(); };
+  /** @type {HTMLElement} */ ($('#rot')).onclick = () => { G.rot = G.rot === 0 ? 1 : 0; save(); redraw(); };
   on('[data-fo]', (b) => { G.focus = /** @type {string} */ (b.dataset.fo); save(); redraw(); });
 }

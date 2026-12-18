@@ -161,25 +161,48 @@ export const benchFor = (tid, xi) =>
   squad(tid).filter((p) => avail(p) && !xi.includes(p.id)).sort((a, b) => b.ovr - a.ovr).slice(0, 9).map((p) => p.id);
 
 /** Corrige a escalação do usuário (lesionados, suspensos, vendidos). Devolve quem saiu. */
+/** Abaixo desta condição física o titular entra no rodízio automático. */
+export const ROT_FIT = 72;
+
 export function fixXI() {
   const t = G.teams[G.my];
   const roles = teamRoles(G.my);
-  let xi = (t.xi || []).slice(0, 11);
-  while (xi.length < 11) xi.push(null);
+  const cur = (t.xi || []).slice(0, 11);
+  while (cur.length < 11) cur.push(null);
+  // escalação preferida: a última que o usuário montou. Se t.xi mudou desde o último ajuste automático, foi ele quem mexeu.
+  const edited = !t.auto || cur.some((id, i) => id !== t.auto[i]);
+  if (edited || !t.pref) t.pref = cur.slice();
+  const pref = /** @type {(number|null)[]} */ (t.pref);
   const seen = new Set();
   /** @type {Player[]} */
   const ch = [];
-  xi = xi.map((id) => {
+  /** @type {(number|null)[]} */
+  let xi = pref.map((id) => {
     const p = id == null ? null : P(id);
     if (!p || p.t !== G.my || !avail(p) || seen.has(id)) { if (p && p.t === G.my) ch.push(p); return null; }
     seen.add(id);
     return id;
   });
+  // rodízio automático: titular cansado descansa se houver reserva que renda mais hoje
+  G.rested = [];
+  if (G.rot !== 0) {
+    roles.forEach((r, i) => {
+      const id = xi[i];
+      const p = id == null ? null : P(id);
+      if (!p || p.fit >= ROT_FIT) return;
+      const c = squad(G.my).filter((q) => avail(q) && !xi.includes(q.id) && !pref.includes(q.id)).sort((a, b) => eff(b, r, true) - eff(a, r, true))[0];
+      if (c && eff(c, r, true) > eff(p, r, true)) { xi[i] = c.id; G.rested.push(p.n); }
+    });
+  }
   roles.forEach((r, i) => {
     if (xi[i] !== null) return;
     const c = squad(G.my).filter((p) => avail(p) && !xi.includes(p.id)).sort((a, b) => eff(b, r, true) - eff(a, r, true))[0];
     if (c) xi[i] = c.id;
   });
   t.xi = xi;
-  return ch;
+  t.auto = xi.slice();
+  // avisa só de quem ficou fora pela primeira vez (lesão ou suspensão nova)
+  const fresh = ch.filter((p) => !(t.out || []).includes(p.id));
+  t.out = ch.map((p) => p.id);
+  return fresh;
 }

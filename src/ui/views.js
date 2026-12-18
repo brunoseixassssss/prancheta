@@ -244,6 +244,8 @@ const pitchLines = () => '<svg viewBox="0 0 68 88" preserveAspectRatio="none" ar
 
 export function vTactics() {
   const t = G.teams[G.my];
+  // mostra a escalação escolhida pelo usuário, não a ajustada pelo rodízio
+  if (!U.LM && t.pref && t.auto && t.xi && t.xi.every((id, k) => id === /** @type {any[]} */ (t.auto)[k])) { t.xi = t.pref.slice(); t.auto = t.xi.slice(); }
   const roles = teamRoles(G.my);
   if (!t.xi || t.xi.length !== 11) fixXI();
   const xi = /** @type {(number|null)[]} */ (t.xi);

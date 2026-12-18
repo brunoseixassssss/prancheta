@@ -30,6 +30,7 @@ export function startMatch(quick) {
   U.mSel = null;
   const me = m.sides.find((/** @type {any} */ s) => s.tid === G.my);
   if (me.ch.length) m.ev.push({ min: 0, k: 'inj', tx: `Ajuste automático na escalação: ${me.ch.map((/** @type {any} */ p) => p.n).join(', ')} não ${me.ch.length > 1 ? 'podiam' : 'podia'} jogar.` });
+  if (G.rested && G.rested.length) m.ev.push({ min: 0, k: 'ko', tx: `Rodízio automático: ${G.rested.join(', ')} ${G.rested.length > 1 ? 'começam' : 'começa'} no banco para recuperar o fôlego.` });
   m.ev.push({ min: 0, k: 'ko', tx: `Rola a bola para ${G.teams[m.fx.h].n} x ${G.teams[m.fx.a].n}!` });
   if (quick) {
     m.auto = true;

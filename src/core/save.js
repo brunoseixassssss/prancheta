@@ -66,6 +66,7 @@ async function flush() {
 
 /** Atualiza saves de versões anteriores compatíveis (v3 → v4). @param {any} o */
 export function migrate(o) {
+  if (o && Array.isArray(o.teams)) o.teams.forEach((/** @type {any} */ t) => { t.base ??= t.rep; });
   if (!o || o.v === 4) return o;
   if (o.v !== 3) return o;
   o.v = 4;

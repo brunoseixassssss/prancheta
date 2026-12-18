@@ -175,7 +175,7 @@ export const fansText = () => (G.fans >= 80 ? 'Em festa' : G.fans >= 60 ? 'Confi
 
 /** Efeitos semanais da torcida. */
 export function fansWeek() {
-  G.fans = clamp(G.fans + (55 - G.fans) * 0.03, 0, 100);
+  G.fans = clamp(G.fans + (55 - G.fans) * 0.04, 0, 100);
   if (G.fans < 25) G.conf = clamp(G.conf - 1, 0, 100);
   if (G.fans > 80) squad(G.my).forEach((p) => { p.mor = clamp(p.mor + 1, 0, 100); });
 }

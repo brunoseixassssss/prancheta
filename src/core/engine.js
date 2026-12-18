@@ -198,12 +198,12 @@ function shot(m, X, Y, i, out) {
   if (typ === 'cross') {
     if (rnd() < 0.35) { typ = 'corner'; cre = taker(X, 'ck', f); }
     else cre = wpick(f.filter((x) => CROSSERS.includes(x.r)).concat(outfield.slice(0, 1)), (x) => x.p.a.cru ** 2);
-    sh = wpick(outfield.filter((x) => x !== cre), (x) => mw(x) * (ROLES[x.r].c[0] + (x.r === 'zag' ? (typ === 'corner' ? 0.6 : 0.25) : 0.05)) * x.p.a.cab ** 2);
+    sh = wpick(outfield.filter((x) => x !== cre), (x) => mw(x) * (ROLES[x.r].c[0] + (x.r === 'zag' ? (typ === 'corner' ? 0.6 : 0.25) : 0.12)) * x.p.a.cab ** 1.5);
   } else if (typ === 'through') {
     cre = wpick(f.filter((x) => PASSERS.includes(x.r)).concat(outfield.slice(0, 1)), (x) => (x.p.a.pas + x.p.a.vis) ** 2);
-    sh = wpick(outfield.filter((x) => x !== cre), (x) => mw(x) * (ROLES[x.r].c[0] + 0.05) * ((x.p.a.fin + x.p.a.vel) / 2) ** 2);
+    sh = wpick(outfield.filter((x) => x !== cre), (x) => mw(x) * (ROLES[x.r].c[0] + 0.12) * ((x.p.a.fin + x.p.a.vel) / 2) ** 1.5);
   } else if (typ === 'dribble') {
-    sh = wpick(outfield, (x) => mw(x) * (DRIBBLERS.includes(x.r) ? 1 : 0.15) * x.p.a.dri ** 2);
+    sh = wpick(outfield, (x) => mw(x) * (DRIBBLERS.includes(x.r) ? 1 : 0.2) * x.p.a.dri ** 1.5);
   } else if (typ === 'fk') {
     sh = taker(X, 'fk', f);
   } else {

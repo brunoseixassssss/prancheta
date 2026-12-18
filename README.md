@@ -32,6 +32,18 @@ Roda 100% no navegador, sem servidor, e pode ser instalado no celular como app (
 
 Identidade "noite de estádio": azul-noite na estrutura, luz de refletor como desenho, ouro de taça para as ações e azul elétrico para informação. Tipografia em [DM Sans](https://fonts.google.com/specimen/DM+Sans), pesada e justa nos títulos e números, embutida em `src/fonts` sob a licença SIL Open Font License para o jogo funcionar offline. Tem tema claro e escuro, que seguem o sistema.
 
+## Balanceamento
+
+`npm run balance -- 20 7 4` simula 20 temporadas (semente 7, clube de índice 4) com um técnico automático e imprime, ano a ano, média de gols, mando de campo, campeões, força média dos titulares, idade, tamanho do save, torcida e caixa. Calibração atual, em 4 sementes de 20 temporadas:
+
+- força média dos titulares da Série A estável em torno de 75 (antes subia para 84);
+- 8 a 9 campeões diferentes em 20 anos, campeão com no máximo uns 95 pontos;
+- idade média perto de 25,5, artilheiro médio com uns 27 gols;
+- o clube do usuário termina, em média, perto da posição que o elenco permite;
+- save estável em torno de 1,6 MB antes da compressão (cerca de 170 KB no navegador).
+
+O teste `tests/balance.test.js` vigia esses limites em 4 temporadas.
+
 ## Como rodar
 
 Precisa do [Node.js](https://nodejs.org) 20 ou mais recente.
