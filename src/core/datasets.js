@@ -1,8 +1,9 @@
 // Bases de dados. Formato v2:
 // { name, season, source?, libertadores?: [nomes], sulamericana?: [nomes],
-//   divisions: [{ name, div: 'A'|'B', clubs: [{ n, c, s, c1, c2, rep, players: [{ n, pos, age?, ovr?, pot?, a? }] }] }],
+//   divisions: [{ name, div: 'A'|'B', clubs: [{ n, c, s, c1, c2, k?, c3?, rep, players: [{ n, pos, age?, ovr?, pot?, a? }] }] }],
 //   foreign?: [{ n, c, cc, s, c1, c2, rep }] }
 // O formato antigo ({ clubs: [...] }) também é aceito: vira a Série A, e o resto é gerado.
+import { KIT_PATTERNS } from './kits.js';
 import { NCLUBS, POS, ATTRS, FIRST, LAST } from './constants.js';
 import { G } from './state.js';
 import { ri, clamp, pick, gauss } from './util.js';
@@ -121,6 +122,8 @@ function validateClubs(clubs, name) {
     if (!c || typeof c.n !== 'string' || typeof c.s !== 'string') return `Clube ${nm}: faltam "n" (nome) ou "s" (sigla).`;
     if (!color.test(c.c1 || '') || !color.test(c.c2 || '')) return `Clube ${nm}: "c1" e "c2" devem ser cores como "#c8102e".`;
     if (!(c.rep >= 1 && c.rep <= 100)) return `Clube ${nm}: "rep" deve ir de 1 a 100.`;
+    if (c.k != null && !KIT_PATTERNS.includes(c.k)) return `Clube ${nm}: "k" (uniforme) deve ser um destes: ${KIT_PATTERNS.join(', ')}.`;
+    if (c.c3 != null && !color.test(c.c3)) return `Clube ${nm}: "c3" deve ser uma cor como "#c8102e".`;
     if (c.players != null && !Array.isArray(c.players)) return `Clube ${nm}: "players" deve ser uma lista.`;
     for (const p of c.players || []) {
       if (!p || typeof p.n !== 'string' || !POS.includes(p.pos)) return `Clube ${nm}: jogador com nome ou posição inválida (posições: ${POS.join(', ')}).`;
@@ -139,7 +142,7 @@ export function exportDataset() {
   const club = (i) => {
     const t = G.teams[i];
     return {
-      n: t.n, c: t.c, s: t.s, c1: t.c1, c2: t.c2, rep: t.rep,
+      n: t.n, c: t.c, s: t.s, c1: t.c1, c2: t.c2, ...(t.k ? { k: t.k, ...(t.c3 ? { c3: t.c3 } : {}) } : {}), rep: t.rep,
       players: Object.values(G.pl).filter((p) => (p.t === i && !p.loan) || (p.loan && p.loan.from === i))
         .map((p) => ({ n: p.n, pos: p.pos, age: p.age, ovr: p.ovr, pot: p.pot, a: { ...p.a } })),
     };

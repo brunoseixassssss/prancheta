@@ -88,6 +88,9 @@ body.pre #app{display:block;background:none}body.pre main{margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .bdg{flex:none;vertical-align:middle}
+.bdg-img{display:inline-flex;flex-direction:column;align-items:center}.bdg-img img{display:block;object-fit:contain;width:100%;height:auto;aspect-ratio:40/46}
+.crest-ed{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.crest-ed .prev{display:flex;gap:10px;align-items:flex-end}.crest-ed .prev small{display:block;text-align:center;font-size:11.5px;color:var(--mut)}
+.pack-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));margin-top:10px}.pack-grid div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);text-align:center}
 .tbl{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 .tbl th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}

@@ -60,8 +60,9 @@ function drawPlayer(ctx, x, y, r, k, num, gk) {
   if (!gk && k.pat !== 'plain') {
     ctx.clip();
     ctx.fillStyle = k.c2;
-    if (k.pat === 'vstripes') for (let i = -2; i <= 2; i += 2) ctx.fillRect(x + i * r * 0.35 - r * 0.17, y - r, r * 0.34, 2 * r);
-    else if (k.pat === 'hoops') for (let i = -1; i <= 1; i++) ctx.fillRect(x - r, y + i * r * 0.6 - r * 0.15, 2 * r, r * 0.3);
+    if (k.pat === 'vstripes') for (let i = -2; i <= 2; i += 2) { ctx.fillStyle = k.c2; ctx.fillRect(x + i * r * 0.35 - r * 0.17, y - r, r * 0.34, 2 * r); if (k.c3) { ctx.fillStyle = k.c3; ctx.fillRect(x + i * r * 0.35 - r * 0.1, y - r, r * 0.2, 2 * r); } }
+    else if (k.pat === 'hoops') for (let i = -1; i <= 1; i++) { ctx.fillStyle = k.c3 && i === 0 ? k.c3 : k.c2; ctx.fillRect(x - r, y + i * r * 0.6 - r * 0.15, 2 * r, r * 0.3); }
+    else if (k.pat === 'band') { ctx.fillRect(x - r, y - r * 0.2, 2 * r, r * 0.34); if (k.c3) { ctx.fillStyle = k.c3; ctx.fillRect(x - r, y + r * 0.14, 2 * r, r * 0.2); } }
     else if (k.pat === 'sash') { ctx.beginPath(); ctx.moveTo(x - r, y - r * 0.6); ctx.lineTo(x - r * 0.4, y - r); ctx.lineTo(x + r, y + r * 0.6); ctx.lineTo(x + r * 0.4, y + r); ctx.fill(); }
     else if (k.pat === 'halves') ctx.fillRect(x, y - r, r, 2 * r);
   }

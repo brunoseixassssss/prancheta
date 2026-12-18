@@ -47,14 +47,14 @@ export function newGame(mgr, my, ds, chal) {
   for (const dv of ds.divisions) {
     for (const c of dv.clubs) {
       const i = G.teams.length;
-      G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, div: dv.div, form: pick(Object.keys(F)), ment: 'eq', xi: null });
+      G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, ...(c.k ? { k: c.k, c3: c.c3 } : {}), rep: c.rep, div: dv.div, form: pick(Object.keys(F)), ment: 'eq', xi: null });
       (c.players || []).forEach((/** @type {any} */ p) => addPlayer(p, i, c.rep));
       fillSquad(i, 22, 'BRA');
     }
   }
   for (const c of ds.foreign || []) {
     const i = G.teams.length;
-    G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, rep: c.rep, div: 'F', cc: c.cc || 'ARG', form: pick(Object.keys(F)), ment: 'eq', xi: null });
+    G.teams.push({ n: c.n, c: c.c || '', s: c.s, c1: c.c1, c2: c.c2, ...(c.k ? { k: c.k, c3: c.c3 } : {}), rep: c.rep, div: 'F', cc: c.cc || 'ARG', form: pick(Object.keys(F)), ment: 'eq', xi: null });
     fillSquad(i, 22, c.cc || 'ARG');
   }
   G.teams.forEach((t) => { t.base = t.rep; });

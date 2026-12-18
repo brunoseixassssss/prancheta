@@ -32,6 +32,12 @@ Roda 100% no navegador, sem servidor, e pode ser instalado no celular como app (
 
 Identidade "noite de estádio": azul-noite na estrutura, luz de refletor como desenho, ouro de taça para as ações e azul elétrico para informação. Tipografia em [DM Sans](https://fonts.google.com/specimen/DM+Sans), pesada e justa nos títulos e números, embutida em `src/fonts` sob a licença SIL Open Font License para o jogo funcionar offline. Tem tema claro e escuro, que seguem o sistema.
 
+## Escudos e uniformes
+
+O jogo não inclui escudos oficiais: eles são marcas registradas dos clubes. Os escudos são gerados a partir do uniforme tradicional de cada clube (cores e padrão da camisa, em `src/core/kits.js`), sem copiar nenhum logotipo. Na base de dados, cada clube pode ter `k` (padrão: `plain`, `vstripes`, `hoops`, `sash`, `band`, `halves`) e `c3` (terceira cor).
+
+No Editor, cada clube aceita uma imagem de escudo escolhida pelo jogador. Essas imagens ficam só no navegador de quem importou (não entram no save exportado, na base de dados nem neste repositório) e podem ser levadas para outro aparelho com Exportar/Importar pacote.
+
 ## Balanceamento
 
 `npm run balance -- 20 7 4` simula 20 temporadas (semente 7, clube de índice 4) com um técnico automático e imprime, ano a ano, média de gols, mando de campo, campeões, força média dos titulares, idade, tamanho do save, torcida e caixa. Calibração atual, em 4 sementes de 20 temporadas:

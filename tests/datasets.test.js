@@ -34,3 +34,13 @@ test('rejeita jogador com posição inválida', () => {
   d.divisions[1].clubs[0].players[0].pos = 'PNT';
   assert.match(prepareDataset(d).err, /posição/);
 });
+
+test('uniformes: padrão e terceira cor na base, tabela tradicional como reserva', async () => {
+  const { kitOf } = await import('../src/core/kits.js');
+  assert.equal(kitOf({ n: 'Flamengo', c1: '#c8102e', c2: '#111111' }).k, 'hoops');
+  assert.equal(kitOf({ n: 'Clube Inventado', c1: '#fff', c2: '#000' }), null);
+  assert.equal(kitOf({ n: 'Flamengo', k: 'plain', c1: '#ffffff', c2: '#111111' }).k, 'plain', 'o que o usuário editou vale mais que a tabela');
+  const ds = structuredClone(loadBrasil());
+  ds.divisions[0].clubs[0].k = 'listrado';
+  assert.match(prepareDataset(ds).err || '', /uniforme/);
+});

@@ -51,6 +51,8 @@
  * @property {(number|null)[]|null} xi
  * @property {string[]} [roles]
  * @property {string} [reg]     regional do clube do interior
+ * @property {string} [k]       padrão da camisa (ver core/kits.js); sem ele vale o uniforme tradicional ou o gerado
+ * @property {string} [c3]      terceira cor do uniforme
  * @property {(number|null)[]} [pref] escalação escolhida pelo usuário
  * @property {(number|null)[]} [auto] última escalação ajustada pelo jogo
  * @property {number[]} [out]  titulares fora por lesão ou suspensão no último ajuste
